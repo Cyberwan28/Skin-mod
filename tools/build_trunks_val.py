@@ -11,17 +11,27 @@ Principe
   Val, donc mêmes poses, mais numérotation et cadre différents car basé
   sur un autre skin de base : Synthwave Val).
 * Pour chaque pièce, le contenu visible du dessin source (bbox rendue)
-  est placé dans le cadre TechnoNinja à **échelle uniforme**
-  s = sqrt(sx·sy) (compromis entre remplir en largeur et en hauteur),
-  centré dans le cadre : proportions préservées (aucun étirement),
-  pièces pleines (ni rétrécies comme en min-fit, ni débordant
-  excessivement — max ~25 % en largeur). L'ancrage par le contenu
-  reproduit l'assemblage TechnoNinja dans les placements du jeu.
+  est placé sur le **contenu TechnoNinja correspondant** (sa bbox) à
+  **échelle uniforme** s = sqrt(sx·sy) (compromis entre remplir en
+  largeur et en hauteur), centres alignés : proportions préservées
+  (aucun étirement), pièces pleines (ni rétrécies comme en min-fit,
+  ni débordant excessivement — max ~25 % en largeur). L'ancrage sur le
+  contenu cible reproduit l'assemblage TechnoNinja dans les
+  placements du jeu, y compris quand le cadre TechnoNinja a des
+  marges asymétriques. Deux pièces (641/673, disques d'épaule) sont
+  dessinées tournées de 90° dans le skin source : elles sont pivotées
+  de 90° pour retrouver l'orientation verticale de la pièce Techno
+  (vérifié par IoU des silhouettes, gain +0,11/+0,13 ; toutes les
+  autres pièces sont optimales sans rotation).
   Historique : échelle X/Y indépendante = personnage étiré (v1.0) ;
   min-fit centré = pièces rétrécies inégalement, tête longue sous la
   coupe (v1.1.1) ; alignement par le pivot à échelle 1 = pièces
   désassemblées en jeu, chaque skin plaçant ses origines différemment
-  (v1.1.2, `mod result 3.png`).
+  (v1.1.2, `mod result 3.png`) ; ancrage contenu->cadre à échelle
+  compromis = assemblage correct, mais frange des cheveux trop basse
+  sur les yeux, halo rose des gants devenu blanc, aura cyan parasite
+  sur les poings chargés, disques 641/673 horizontaux (v1.1.3,
+  `mod result 4.png`, comparé à `mod objectif.png`).
 * Une seule palette est utilisée : la 1re couleur en haut à gauche du
   visuel (cheveux lilas, veste violette Capsule Corp, sangle bleue,
   pantalon noir, bottes dorées, peau hâlée, yeux cyan) et, pour l'épée,
@@ -49,6 +59,7 @@ Sortie : TrunksVal/*.svg (80 fichiers) + TrunksVal/mapping.csv
 """
 
 import csv
+import math
 import os
 import re
 import sys
@@ -186,9 +197,17 @@ CATEGORY_MAPS = {
         "#727ba7": "#392d8d",
         "#d66fc3": "#392d8d",
         "#994c75": "#352248",
-        "#ff28b3": "#eef0ff",
+        # Halo rose synthwave -> violet très sombre (gant noir) :
+        # surtout pas blanc lavande, qui produisait un gros poing
+        # blanc en jeu (v1.1.3, mod result 4.png).
+        "#ff28b3": "#2e2a39",
         "#5befff": "#38b6e8",
-        "#ff0000": "#eef0ff",
+        "#ff0000": "#2e2a39",
+        # Reflets blancs des gants -> gris violet d'ombrage : en blanc
+        # pur ils formaient un gros poing blanc en jeu (v1.1.3).
+        "#ffffff": "#767c99",
+        "#f5fcff": "#767c99",
+        "#eef0ff": "#767c99",
     },
     # Torse / épaules / taille : veste violette déjà en place,
     # seul le reflet pervenche devient un reflet violet clair.
@@ -196,7 +215,8 @@ CATEGORY_MAPS = {
         "#99c0eb": "#7a68ff",
         "#5befff": "#38b6e8",
         "#ccffff": "#38b6e8",
-        "#ff28b3": "#eef0ff",
+        # Garniture rose synthwave -> violet veste sombre (pas blanc).
+        "#ff28b3": "#392d8d",
     },
     # Mains nues (depuis TechnoNinja) : peau Trunks + manche violette.
     "bare_hands": {
@@ -216,20 +236,33 @@ CATEGORY_MAPS = {
 
 # Pièces « poing chargé » : dans le mod source, le poing (gant clair
 # pervenche) est entouré d'un halo violet. Pour le 1er colorway, le
-# poing devient un gant noir et le halo une aura d'énergie bleue
-# (même bleu que l'aura de l'épée 49.svg).
+# poing devient un gant noir et le halo devient noir/violet sombre
+# comme le gant (objectif : gant noir uni). L'aura cyan utilisée en
+# v1.1.3 produisait un contour cyan parasite en jeu, ces pièces
+# étant aussi utilisées dans la pose d'attente (mod result 4.png).
 SPECIAL_MAPS = {
     "1208.svg": {
         "#99c0eb": "#1d1d23",
         "#392d8d": "#2e2a39",
-        "#523ee7": "#35bfe8",
+        "#523ee7": "#161221",
     },
     "2156.svg": {
         "#99c0eb": "#2e2a39",
         "#615d9d": "#161221",
         "#392d8d": "#0b0b0b",
-        "#523ee7": "#35bfe8",
+        "#523ee7": "#161221",
     },
+}
+
+# Pièces dessinées tournées de 90° dans le skin source par rapport à
+# la pièce TechnoNinja (disques d'épaule horizontaux dans la source,
+# dômes verticaux chez TechnoNinja). Rotation vérifiée par IoU des
+# silhouettes (rendus resvg) : 641 +0,11, 673 +0,13, toutes les
+# autres pièces optimales à 0°. Angle SVG (positif = sens horaire
+# visuel, système y vers le bas).
+ROTATIONS_DEG = {
+    "641.svg": 90,
+    "673.svg": 90,
 }
 
 
@@ -389,28 +422,43 @@ def main():
         inner = src_text[svg_end: src_text.rindex("</svg>")]
         inner = recolor(inner, cat, target).strip()
 
-        # Échelle uniforme s = sqrt(sx·sy), contenu centré dans le
-        # cadre cible (voir docstring pour l'historique des méthodes).
-        bx0, by0, bx1, by1 = visible_bbox(src_text)
-        sx_fill = tw / (bx1 - bx0) if bx1 > bx0 else 1.0
-        sy_fill = th / (by1 - by0) if by1 > by0 else 1.0
+        # Ancrage sur le contenu cible : le centre de la bbox visible
+        # source (éventuellement tournée) est aligné sur le centre de
+        # la bbox visible TechnoNinja, à échelle uniforme
+        # s = sqrt(sx·sy) du contenu (voir docstring). La rotation
+        # éventuelle (641/673) est appliquée autour du centre source.
+        sb0, sb1, sb2, sb3 = visible_bbox(src_text)
+        tb0, tb1, tb2, tb3 = visible_bbox(techno_text)
+        scx, scy = (sb0 + sb2) / 2, (sb1 + sb3) / 2
+        tcx, tcy = (tb0 + tb2) / 2, (tb1 + tb3) / 2
+        angle = ROTATIONS_DEG.get(target, 0)
+        rad = angle * 3.141592653589793 / 180.0
+        cos_a, sin_a = round(math.cos(rad)), round(math.sin(rad))
+        swd, sht = sb2 - sb0, sb3 - sb1
+        if angle % 180:
+            swd, sht = sht, swd
+        twd, thd = tb2 - tb0, tb3 - tb1
+        sx_fill = twd / swd if swd > 0 and twd > 0 else 1.0
+        sy_fill = thd / sht if sht > 0 and thd > 0 else 1.0
         s = (sx_fill * sy_fill) ** 0.5
-        tx = (tw - (bx1 - bx0) * s) / 2 - bx0 * s
-        ty = (th - (by1 - by0) * s) / 2 - by0 * s
+        a_, b_, c_, d_ = s * cos_a, s * sin_a, -s * sin_a, s * cos_a
+        tx = tcx - (a_ * scx + c_ * scy)
+        ty = tcy - (b_ * scx + d_ * scy)
 
         svg_tag = re.search(r"<svg[^>]*>", techno_text).group(0)
         out_text = (
             '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
             f"{svg_tag}\n"
-            f'  <g transform="matrix({fmt(s)}, 0.0, 0.0, {fmt(s)}, '
-            f'{fmt(tx)}, {fmt(ty)})">\n'
+            f'  <g transform="matrix({fmt(a_)}, {fmt(b_)}, {fmt(c_)}, '
+            f'{fmt(d_)}, {fmt(tx)}, {fmt(ty)})">\n'
             f"    {inner}\n"
             "  </g>\n"
             "</svg>\n"
         )
         open(os.path.join(OUT, target), "w").write(out_text)
+        rot_note = f", tourné {angle}°" if angle else ""
         rows.append((target, origin, tw_s, th_s, cat,
-                     f"échelle uniforme {s:.4f} (centré, compromis)"))
+                     f"ancrage contenu cible, échelle {s:.4f}{rot_note}"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)

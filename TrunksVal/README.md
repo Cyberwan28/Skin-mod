@@ -26,16 +26,20 @@ une aura, mais bleue au lieu du rose synthwave du mod source.
 Les pièces de `../TechnoNinja/` et de `../Trunks inspi/` sont les mêmes
 poses de Val (même personnage, même ordre d'export), mais le mod Trunks
 source est basé sur un **autre skin** (Synthwave Val) : numéros et cadres
-différents. Chaque pièce Trunks est donc placée dans le cadre de la
-pièce TechnoNinja correspondante à **échelle uniforme**
-s = √(sx·sy) (compromis entre remplir en largeur et en hauteur),
-contenu **centré** dans le cadre : proportions préservées (aucun
+différents. Chaque pièce Trunks est donc placée sur le **contenu** de
+la pièce TechnoNinja correspondante (sa bbox rendue) à **échelle
+uniforme** s = √(sx·sy) (compromis entre remplir en largeur et en
+hauteur), centres alignés : proportions préservées (aucun
 étirement), pièces pleines — ni rétrécies comme en min-fit, ni
-débordant excessivement (max ~25 % en largeur). L'ancrage par le
-contenu reproduit en jeu l'assemblage TechnoNinja (positions issues
-des placements du fichier). Le léger débordement est dessiné tel
-quel dans le SWF (Flash dessine au-delà des bornes) ; seul l'aperçu
-SVG rogne au cadre.
+débordant excessivement (max ~25 % en largeur). L'ancrage sur le
+contenu cible reproduit en jeu l'assemblage TechnoNinja (positions
+issues des placements du fichier), même quand le cadre TechnoNinja
+a des marges asymétriques. Deux pièces (`641.svg`, `673.svg`) sont
+dessinées tournées de 90° dans le skin source : elles sont pivotées
+de 90° pour retrouver l'orientation de la pièce Techno (vérifié par
+IoU des silhouettes ; toutes les autres pièces sont optimales sans
+rotation). Le léger débordement est dessiné tel quel dans le SWF
+(Flash dessine au-delà des bornes) ; seul l'aperçu SVG rogne au cadre.
 
 > Historique des corrections : v1.0/v1.1.0 remplissaient le cadre par
 > une échelle X/Y indépendante → personnage étiré verticalement en jeu
@@ -45,9 +49,13 @@ SVG rogne au cadre.
 > coupe, personnage étroit — `../mod result 2.png`). v1.1.2 alignait
 > les pivots à échelle 1 → pièces désassemblées en jeu (chaque skin
 > place ses origines différemment — `../mod result 3.png`). v1.1.3 :
-> ancrage par le contenu (méthode de la v1.1.1, assemblage correct
-> prouvé en jeu) avec l'échelle compromis √(sx·sy) — pièces plus
-> larges/pleines, proportions intactes.
+> ancrage contenu→cadre à échelle compromis → assemblage correct,
+> mais frange des cheveux trop basse sur les yeux, halo rose des
+> gants devenu blanc, aura cyan parasite sur les poings, disques
+> 641/673 horizontaux (`../mod result 4.png`, comparé à
+> `../mod objectif.png`). v1.1.4 : ancrage contenu→contenu cible,
+> rotation 90° de 641/673, halos/reflets des gants en noir/gris
+> violet (gants noirs comme l'objectif).
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 
