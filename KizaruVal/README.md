@@ -22,15 +22,23 @@ pièces d'origine restées vectorielles).
 
 Les textures sont donc **vectorisées** par
 [`tools/build_kizaru_val.py`](../tools/build_kizaru_val.py) : chaque
-texture est quantifiée (≤ 256 couleurs, alpha sur 16 niveaux),
-découpée en rectangles de couleur constante (rectangulation
-horizontale + fusion verticale), puis transportée par
-`T ∘ M_source` comme la silhouette. Le rendu en couleur classique
-reste quasi identique à la texture d'origine, et la pièce reste
-visible sur toutes les palettes (les couleurs sans correspondance
-exacte avec celles du skin de base ne sont simplement pas
-recolorisées, comme pour le mod Trunks). Les pièces réémises sont
-toutes en DefineShape3 pour porter l'alpha.
+texture est quantifiée (≤ 256 couleurs), découpée en rectangles de
+couleur constante (rectangulation horizontale + fusion verticale),
+puis transportée par `T ∘ M_source` comme la silhouette.
+
+**Alpha forcé à pleine opacité** : les texels des textures de
+l'auteur sont très translucides (alpha ≈ 30–70 %), mais le moteur
+ignore l'alpha des bitmaps (en v1.0.0 le skin rendait opaque en
+couleur classique) alors qu'il respecte celui des fills vectoriels
+— sans ça, le skin devient un fantôme à peine visible (constaté en
+v1.0.1). Les texels d'alpha > 8 sont donc rendus opaques avec leur
+couleur d'origine ; seules les textures entièrement transparentes
+(les yeux) restent invisibles, comme dans le mod source.
+
+Le rendu en couleur classique correspond ainsi à celui de la v1.0.0
+(bitmap), et la pièce reste visible sur toutes les palettes (les
+couleurs sans correspondance exacte avec celles du skin de base ne
+sont simplement pas recolorisées, comme pour le mod Trunks).
 
 ## Contenu
 
