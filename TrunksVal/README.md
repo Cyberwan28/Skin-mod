@@ -27,24 +27,27 @@ Les pièces de `../TechnoNinja/` et de `../Trunks inspi/` sont les mêmes
 poses de Val (même personnage, même ordre d'export), mais le mod Trunks
 source est basé sur un **autre skin** (Synthwave Val) : numéros et cadres
 différents. Chaque pièce Trunks est donc placée dans le cadre de la
-pièce TechnoNinja correspondante en **alignant les pivots** (l'origine
-du rig des exports FFDec) à **échelle 1** : les deux skins sont le
-même personnage (Val), mêmes poses, même échelle d'authoring — le
-dessin source est conservé tel quel, proportions et assemblage
-d'origine préservés (vérifié : à échelle 1, les bords du contenu
-source s'alignent sur ceux de la cible au pixel près sur les pièces
-dont les pivots sont directement comparables). Le contenu peut
-déborder du cadre TechnoNinja (rognage plus serré sur certaines
-pièces) : dans le SWF, Flash dessine au-delà des bornes — rien n'est
-perdu en jeu ; seul l'aperçu SVG rogne au cadre.
+pièce TechnoNinja correspondante à **échelle uniforme**
+s = √(sx·sy) (compromis entre remplir en largeur et en hauteur),
+contenu **centré** dans le cadre : proportions préservées (aucun
+étirement), pièces pleines — ni rétrécies comme en min-fit, ni
+débordant excessivement (max ~25 % en largeur). L'ancrage par le
+contenu reproduit en jeu l'assemblage TechnoNinja (positions issues
+des placements du fichier). Le léger débordement est dessiné tel
+quel dans le SWF (Flash dessine au-delà des bornes) ; seul l'aperçu
+SVG rogne au cadre.
 
 > Historique des corrections : v1.0/v1.1.0 remplissaient le cadre par
 > une échelle X/Y indépendante → personnage étiré verticalement en jeu
 > (`../mod result.png`, facteurs jusqu'à 1,57). v1.1.1 centrait à
 > échelle uniforme réduite (min-fit) → pièces rétrécies par des
 > facteurs différents, assemblage cassé (visage trop long sous la
-> coupe, personnage étroit — `../mod result 2.png`). v1.1.2 aligne par
-> le pivot à échelle 1, comme le rig d'origine des deux skins.
+> coupe, personnage étroit — `../mod result 2.png`). v1.1.2 alignait
+> les pivots à échelle 1 → pièces désassemblées en jeu (chaque skin
+> place ses origines différemment — `../mod result 3.png`). v1.1.3 :
+> ancrage par le contenu (méthode de la v1.1.1, assemblage correct
+> prouvé en jeu) avec l'échelle compromis √(sx·sy) — pièces plus
+> larges/pleines, proportions intactes.
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 
