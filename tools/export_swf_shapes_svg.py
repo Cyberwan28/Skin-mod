@@ -63,6 +63,12 @@ def decode_shape(body, pos, tag_type):
     br = R.BitReader(body, pos)
     cid = br.u16()
     bounds = R.read_rect(br)
+    if shape_num == 4:
+        # DefineShape4 : edgeBounds (2e RECT) + reserved(5) +
+        # 3 flags (usesFillWindingRule, usesNonScalingStrokes,
+        # usesScalingStrokes) = 1 octet.
+        R.read_rect(br)
+        br.read(8)
     fills = []
     lines = []
 
@@ -73,36 +79,39 @@ def decode_shape(body, pos, tag_type):
         c = br.bytes(3)
         return (c[0], c[1], c[2], 255)
 
+    def read_one_fill():
+        t = br.u8()
+        if t == 0x00:
+            return ("solid", read_color())
+        if t in (0x10, 0x12, 0x13):
+            mat = R._read_matrix_dec(br)
+            # spread (2 bits), interp (2 bits), nb stops (4 bits)
+            spread = br.read(2)
+            br.read(2)
+            ns = br.read(4)
+            stops = []
+            for _ in range(ns):
+                off = br.u8() / 255.0
+                stops.append((off, read_color()))
+            focal = 0.0
+            if t == 0x13:
+                # FocalPoint : FIXED8 (8.8 signé, 16 bits)
+                focal = br.sread(16) / 256.0
+            kind = "radial" if t in (0x12, 0x13) else "linear"
+            return (kind, mat, focal, stops, spread)
+        if t in (0x40, 0x41, 0x42, 0x43):
+            bid = br.u16()
+            mat = R._read_matrix_dec(br)  # tous les fills bitmap ont une matrice
+            return ("bitmap", t, bid, mat)
+        raise ValueError(f"fill type {t:#x} non supporté")
+
     def read_fills():
         out = []
         n = br.u8()
         if shape_num > 1 and n == 0xFF:
             n = br.u16()
         for _ in range(n):
-            t = br.u8()
-            if t == 0x00:
-                out.append(("solid", read_color()))
-            elif t in (0x10, 0x12, 0x13):
-                mat = R._read_matrix_dec(br)
-                # spread (2 bits), interp (2 bits), nb stops (4 bits)
-                spread = br.read(2)
-                br.read(2)
-                ns = br.read(4)
-                stops = []
-                for _ in range(ns):
-                    off = br.u8() / 255.0
-                    stops.append((off, read_color()))
-                focal = 0
-                if t == 0x13:
-                    focal = br.u8()
-                kind = "radial" if t in (0x12, 0x13) else "linear"
-                out.append((kind, mat, focal, stops, spread))
-            elif t in (0x40, 0x41, 0x42, 0x43):
-                bid = br.u16()
-                mat = R._read_matrix_dec(br)  # tous les fills bitmap ont une matrice
-                out.append(("bitmap", t, bid, mat))
-            else:
-                raise ValueError(f"fill type {t:#x} non supporté")
+            out.append(read_one_fill())
         return out
 
     def read_lines():
@@ -112,9 +121,26 @@ def decode_shape(body, pos, tag_type):
             n = br.u16()
         for _ in range(n):
             w = br.u16() / TW
-            out.append((w, read_color()))
-            if shape_num == 4:  # caps/joins/miter : ignorés à l'export
-                br.u16()
+            if shape_num == 4:
+                # LINESTYLE2 : caps/joins/flags (16 bits), miter
+                # éventuel, puis couleur (ou fill si hasFillFlag).
+                br.read(2)            # startCapStyle
+                join = br.read(2)     # joinStyle
+                has_fill = br.read(1)
+                br.read(1)            # noHScaleFlag
+                br.read(1)            # noVScaleFlag
+                br.read(1)            # pixelHintingFlag
+                br.read(5)            # reserved
+                br.read(1)            # noCloseFlag
+                br.read(2)            # endCapStyle
+                if join == 2:         # miterLimitFactor (UFIXED8)
+                    br.u16()
+                if has_fill:
+                    out.append((w, ("fill", read_one_fill())))
+                else:
+                    out.append((w, read_color()))
+            else:
+                out.append((w, read_color()))
         return out
 
     fills = read_fills()
