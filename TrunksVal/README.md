@@ -59,8 +59,71 @@ complète et les règles de palette ; modifie-le pour changer une couleur.
 ## Utilisation
 
 Remplace les shapes du skin TechnoNinja par ces SVG dans ton outil de
-modding (ex. FFDec / import de shape) : les noms et les dimensions étant
-identiques à l'original, l'alignement des sprites d'origine est conservé.
+modding : les noms et les dimensions étant identiques à l'original,
+l'alignement des sprites d'origine est conservé.
+
+### Remplacement automatique dans le SWF (outil Python, recommandé)
+
+[`../tools/replace_shapes_in_swf.py`](../tools/replace_shapes_in_swf.py)
+réécrit le SWF directement (bibliothèque standard Python uniquement,
+ni FFDec ni Java requis) : chaque `<numero>.svg` remplace le
+DefineShape du même numéro, **pivot et bornes d'origine conservés**,
+les autres tags sont recopiés octet par octet, et le fichier produit
+est relu et décodé en vérification finale.
+
+```bash
+python3 tools/replace_shapes_in_swf.py Gfx_TechnoNinja.swf TrunksVal Gfx_TechnoNinja_Trunks.swf
+# (depuis la racine du repo ; tout autre SWF peut être passé en entrée)
+```
+
+Le résultat déjà généré est commité à la racine du repo :
+[`../Gfx_TechnoNinja_Trunks.swf`](../Gfx_TechnoNinja_Trunks.swf).
+
+> **76 shapes sur 80** dans `Gfx_TechnoNinja.swf` : les numéros
+> `2513`, `2514`, `2546`, `2547` n'existent pas dans ce fichier
+> (vérifié : tags de premier niveau, sprites imbriqués et gros tag
+> binaire — aucune trace). Ces 4 pièces (mains nues + grille FX)
+> viennent sans doute d'un autre fichier Gfx du jeu : si tu nous le
+> fournis, le même outil les remplacera aussi.
+>
+> Validation effectuée sur le SWF généré : 2429 tags inchangés à
+> l'octet près, exactement les 76 shapes attendues modifiées ;
+> couverture géométrique relue par un décodeur indépendant comparée
+> au rendu des SVG (IoU ≥ 0,988 partout) ; couleurs unies et matrices
+> de dégradés vérifiés numériquement.
+
+⚠️ **Teste en jeu avec une copie de sauvegarde de
+`Gfx_TechnoNinja.swf`** tant que tu n'as pas vérifié le résultat
+dans Brawlhalla.
+
+### Alternative : FFDec CLI (bulk)
+
+Pas besoin de remplacer les shapes à la main non plus : FFDec a une
+commande d'import en masse qui associe chaque fichier `<numero>.svg`
+au shape du même numéro dans le SWF. Les lanceurs sont dans
+`../tools/` :
+
+1. Installe **JPEXS Free Flash Decompiler** :
+   https://github.com/jindrapetrik/jpexs-decompiler/releases
+   (Windows : dézippe-le, ou installe-le ; il faut `ffdec-cli.exe` dans
+   le PATH, dans `./ffdec/`, ou `FFDEC_CMD` défini vers l'exécutable)
+2. Mets le SWF du skin de base à la racine du repo sous le nom
+   `skin_base.swf` (garde une copie de l'original !), **ou** glisse-dépose
+   le SWF directement sur le `.bat`
+3. Lance :
+   - Windows : `tools\apply_trunks_to_swf.bat` (ou glisser-déposer le SWF dessus)
+   - Linux/macOS : `./tools/apply_trunks_to_swf.sh [skin_base.swf]`
+4. Ça produit `<nom>_Trunks.swf` à côté du fichier d'entrée, via :
+   `ffdec -importShapes <skin_base.swf> <sortie> TrunksVal`
+
+⚠️ Dans la sortie de FFDec, vérifie **`76 shapes successfully imported`**
+pour `Gfx_TechnoNinja.swf` (les 4 numéros absents du fichier : voir
+ci-dessus). Si le nombre est encore plus petit, c'est que les numéros
+de shapes de TON SWF ne correspondent pas à ceux de `TechnoNinja/` :
+exporte les shapes du
+SWF (`ffdec-cli -export shape <dossier_export> <skin_base.swf>`, les
+fichiers seront dans `<dossier_export>/shapes/`) et compare leurs noms
+à `mapping.csv`, puis garde le log pour debug.
 
 ⚠️ Comme le dessin Trunks vient d'un autre skin de base, quelques pièces
 peuvent demander un ajustement visuel en jeu (surtout tête/cheveux) —
