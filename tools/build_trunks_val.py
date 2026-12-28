@@ -11,10 +11,13 @@ Principe
   Val, donc mêmes poses, mais numérotation et cadre différents car basé
   sur un autre skin de base : Synthwave Val).
 * Pour chaque pièce, le contenu visible du SVG Trunks (bbox rendue,
-  clipping au cadre source inclus) est mis à l'échelle pour remplir
-  exactement le cadre TechnoNinja cible. Le contenu source est conservé
-  tel quel (paths, dégradés) dans un <g> englobant qui applique
-  l'échelle — les dégradés userSpaceOnUse restent donc alignés.
+  clipping au cadre source inclus) est mis à l'échelle dans le cadre
+  TechnoNinja cible avec une échelle UNIFORME (même facteur en X et Y,
+  proportions préservées — aucun étirement) et centré dans le cadre.
+  Le contenu source est conservé tel quel (paths, dégradés) dans un
+  <g> englobant qui applique l'échelle — les dégradés userSpaceOnUse
+  restent donc alignés. (Une échelle X/Y indépendante étirerait le
+  dessin assemblé en jeu : vu et corrigé après le test v1.1.0.)
 * Une seule palette est utilisée : la 1re couleur en haut à gauche du
   visuel (cheveux lilas, veste violette Capsule Corp, sangle bleue,
   pantalon noir, bottes dorées, peau hâlée, yeux cyan) et, pour l'épée,
@@ -371,24 +374,29 @@ def main():
         inner = src_text[svg_end: src_text.rindex("</svg>")]
         inner = recolor(inner, cat, target).strip()
 
-        # Échelle bbox visible source -> cadre cible exact.
+        # Échelle UNIFORME bbox visible source -> cadre cible :
+        # même facteur en X et Y (proportions préservées, aucun
+        # étirement), contenu centré dans le cadre, jamais rogné.
         bx0, by0, bx1, by1 = visible_bbox(src_text)
-        sx = tw / (bx1 - bx0) if bx1 > bx0 else 1.0
-        sy = th / (by1 - by0) if by1 > by0 else 1.0
+        sx_fill = tw / (bx1 - bx0) if bx1 > bx0 else 1.0
+        sy_fill = th / (by1 - by0) if by1 > by0 else 1.0
+        s = min(sx_fill, sy_fill)
+        tx = (tw - (bx1 - bx0) * s) / 2 - bx0 * s
+        ty = (th - (by1 - by0) * s) / 2 - by0 * s
 
         svg_tag = re.search(r"<svg[^>]*>", techno_text).group(0)
         out_text = (
             '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
             f"{svg_tag}\n"
-            f'  <g transform="matrix({fmt(sx)}, 0.0, 0.0, {fmt(sy)}, '
-            f'{fmt(-bx0 * sx)}, {fmt(-by0 * sy)})">\n'
+            f'  <g transform="matrix({fmt(s)}, 0.0, 0.0, {fmt(s)}, '
+            f'{fmt(tx)}, {fmt(ty)})">\n'
             f"    {inner}\n"
             "  </g>\n"
             "</svg>\n"
         )
         open(os.path.join(OUT, target), "w").write(out_text)
         rows.append((target, origin, tw_s, th_s, cat,
-                     f"échelle {sx:.4f} x {sy:.4f}"))
+                     f"échelle uniforme {s:.4f} (centré)"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)

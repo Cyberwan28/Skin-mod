@@ -26,9 +26,18 @@ une aura, mais bleue au lieu du rose synthwave du mod source.
 Les pièces de `../TechnoNinja/` et de `../Trunks inspi/` sont les mêmes
 poses de Val (même personnage, même ordre d'export), mais le mod Trunks
 source est basé sur un **autre skin** (Synthwave Val) : numéros et cadres
-différents. Chaque pièce Trunks a donc été recadrée à l'échelle du cadre
-exact de la pièce TechnoNinja correspondante (le contenu visible remplit
-le nouveau cadre, sans déborder).
+différents. Chaque pièce Trunks a donc été recadrée dans le cadre exact
+de la pièce TechnoNinja correspondante, avec une **échelle uniforme**
+(même facteur en X et en Y : les proportions du dessin d'origine sont
+préservées, aucun étirement) et un centrage dans le cadre — le contenu
+ne déborde jamais, il peut laisser de petites marges transparentes
+quand les proportions diffèrent.
+
+> Correction v1.1.1 : la première version appliquait une échelle X et Y
+> indépendantes pour « remplir » le cadre — le personnage assemblé en
+> jeu apparaissait étiré verticalement (facteurs jusqu'à 1,57 sur le
+> torse, vu dans `../mod result.png`). L'échelle uniforme corrige ce
+> défaut.
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 
@@ -89,7 +98,7 @@ Le résultat déjà généré est commité à la racine du repo :
 > Validation effectuée sur le SWF généré : 2429 tags inchangés à
 > l'octet près, exactement les 76 shapes attendues modifiées ;
 > couverture géométrique relue par un décodeur indépendant comparée
-> au rendu des SVG (IoU ≥ 0,988 partout) ; couleurs unies et matrices
+> au rendu des SVG (IoU médian 0,999) ; couleurs unies et matrices
 > de dégradés vérifiés numériquement.
 
 ⚠️ **Teste en jeu avec une copie de sauvegarde de
