@@ -13,9 +13,9 @@ d'origine — et il IGNORE les fills bitmap, qui deviennent alors
 invisibles (vérifié en jeu : tout le skin disparaît hors couleur
 classique, sauf les pièces vectorielles d'origine). Les textures
 sont donc **vectorisées** ici : chaque texture est quantifiée
-(≤ 256 couleurs, alpha forcé à pleine opacité — le moteur ignore
-l'alpha des bitmaps mais respecte celui des fills vectoriels, et
-les textures de l'auteur sont très translucides) puis découpée en rectangles de
+(≤ 256 couleurs, alpha conserve en 16 seaux — le moteur ignore
+l'alpha des bitmaps mais respecte celui des fills vectoriels)
+puis découpée en rectangles de
 couleur constante (rectangulation des lignes), transformés par
 T ∘ M_source comme la silhouette. Le rendu en couleur classique est
 quasi identique à la texture d'origine, et la pièce reste visible
@@ -48,6 +48,7 @@ TARGET_SWF = os.path.join(ROOT, "Gfx_TechnoNinja.swf")
 OUT = os.path.join(ROOT, "KizaruVal")
 TW = 20.0
 MAX_COLORS = 256
+ALPHA_LEVELS = 16
 
 
 def frame0_placements(body, tags):
@@ -225,13 +226,14 @@ def vectorize_bitmap_run(fill, contours, T_aff, bitmaps):
         row = []
         for xx in range(width):
             if mp[xx, yy] and px[xx, yy][3] > 8:
-                # Alpha force a 255 : le moteur ignore l'alpha des
-                # textures bitmap (le skin v1.0.0 rendait opaque en
-                # classique), mais respecte celui des fills vectoriels
-                # — sans ceci, les textures tres translucides de
-                # l'auteur (alpha ~30-70 %) donnent un skin fantome.
+                # Alpha reel conserve (seaux de 17) : avec le bon
+                # decodage ARGB, les textes mous (bande du front
+                # transparente, halo de l'epee) doivent rester mous.
+                # Forcer l'opacite les transformait en taches noires
+                # / halo jaune solide (v1.0.3).
+                ab = int(round(px[xx, yy][3] / 255 * 15))
                 r, g, b = pal[qp[xx, yy] * 3:qp[xx, yy] * 3 + 3]
-                row.append((r, g, b, 255))
+                row.append((r, g, b, ab * 17))
             else:
                 row.append(None)
         labels.append(row)

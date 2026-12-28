@@ -34,12 +34,13 @@ multiplié par l'alpha) — l'exporteur les dé-prémultiplie
 masse des cheveux et les rayures sombres du costume sont dans les
 texels d'alpha stocké 0/opaque mal interprétés au départ.
 
-**Alpha forcé à pleine opacité** : le moteur ignore l'alpha des
-bitmaps (en v1.0.0 le skin rendait opaque en couleur classique)
-alors qu'il respecte celui des fills vectoriels — les texels mous
-(bords, halo de l'épée) sont donc rendus opaques avec leur couleur
-d'origine, et seules les textures entièrement transparentes (les
-yeux) restent invisibles, comme dans le mod source.
+**Alpha réel conservé** (seaux de 1/255, pas de forçage) : avec le
+bon décodage ARGB, l'alpha des texels est celui voulu par l'auteur
+— zone transparente du front entre les cheveux et les lunettes,
+halo lumineux de l'épée, bords doux. Le forcer à opaque (v1.0.3)
+transformait ces texels mous en taches noires sur le front et en
+halo jaune solide et flou sur l'épée. Les textures entièrement
+transparentes (les yeux) restent invisibles, comme dans le source.
 
 Le rendu en couleur classique correspond ainsi à celui de la v1.0.0
 (bitmap), et la pièce reste visible sur toutes les palettes (les
