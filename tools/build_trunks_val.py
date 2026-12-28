@@ -11,18 +11,22 @@ Principe
   Val, donc mêmes poses, mais numérotation et cadre différents car basé
   sur un autre skin de base : Synthwave Val).
 * Pour chaque pièce, le contenu visible du dessin source (bbox rendue)
-  est placé sur le **contenu TechnoNinja correspondant** (sa bbox) à
-  **échelle uniforme** s = sqrt(sx·sy) (compromis entre remplir en
-  largeur et en hauteur), centres alignés : proportions préservées
-  (aucun étirement), pièces pleines (ni rétrécies comme en min-fit,
-  ni débordant excessivement — max ~25 % en largeur). L'ancrage sur le
-  contenu cible reproduit l'assemblage TechnoNinja dans les
-  placements du jeu, y compris quand le cadre TechnoNinja a des
-  marges asymétriques. Deux pièces (641/673, disques d'épaule) sont
-  dessinées tournées de 90° dans le skin source : elles sont pivotées
-  de 90° pour retrouver l'orientation verticale de la pièce Techno
-  (vérifié par IoU des silhouettes, gain +0,11/+0,13 ; toutes les
-  autres pièces sont optimales sans rotation).
+  est placé sur le **contenu TechnoNinja correspondant** (sa bbox),
+  centres alignés, à **échelle uniforme de remplissage** :
+  s = max(sx, sy) pour la tête, les cheveux, le torse, le pantalon
+  et les bottes (la pièce remplit la bbox cible dans les deux axes,
+  proportions préservées, débordement latéral borné) ; s = sqrt(sx·sy)
+  pour l'épée et les gants. L'ancrage sur le contenu cible reproduit
+  l'assemblage TechnoNinja dans les placements du jeu, y compris
+  quand le cadre TechnoNinja a des marges asymétriques. Deux pièces
+  (641/673, disques d'épaule) sont dessinées tournées de 90° dans le
+  skin source : elles sont pivotées de 90° pour retrouver
+  l'orientation verticale de la pièce Techno (vérifié par IoU des
+  silhouettes, gain +0,11/+0,13 ; toutes les autres pièces sont
+  optimales sans rotation). Quelques décalages ciblés (frange des
+  cheveux 980 relevée au-dessus des yeux, traits 1011-1151 abaissés
+  à la hauteur des yeux TechnoNinja, bouche 851 recentrée) sont
+  mesurés sur les rendus et appliqués dans `OFFSETS`.
   Historique : échelle X/Y indépendante = personnage étiré (v1.0) ;
   min-fit centré = pièces rétrécies inégalement, tête longue sous la
   coupe (v1.1.1) ; alignement par le pivot à échelle 1 = pièces
@@ -31,7 +35,10 @@ Principe
   compromis = assemblage correct, mais frange des cheveux trop basse
   sur les yeux, halo rose des gants devenu blanc, aura cyan parasite
   sur les poings chargés, disques 641/673 horizontaux (v1.1.3,
-  `mod result 4.png`, comparé à `mod objectif.png`).
+  `mod result 4.png`, comparé à `mod objectif.png`) ; ancrage
+  contenu->contenu à échelle compromis = ceinture/épaules/gants
+  corrigés, mais yeux toujours sous la frange, bouche au bord du
+  visage et tête/corps encore trop fins (v1.1.4, `mod result 5.png`).
 * Une seule palette est utilisée : la 1re couleur en haut à gauche du
   visuel (cheveux lilas, veste violette Capsule Corp, sangle bleue,
   pantalon noir, bottes dorées, peau hâlée, yeux cyan) et, pour l'épée,
@@ -218,12 +225,13 @@ CATEGORY_MAPS = {
         # Garniture rose synthwave -> violet veste sombre (pas blanc).
         "#ff28b3": "#392d8d",
     },
-    # Mains nues (depuis TechnoNinja) : peau Trunks + manche violette.
+    # Mains nues (depuis TechnoNinja) : peau Trunks hâlée + dos de
+    # main en gant noir (objectif : gant noir, pas bleu pervenche).
     "bare_hands": {
         "#ffcc99": "#ce8866",
         "#ff926c": "#a46251",
-        "#54abeb": "#523ee7",
-        "#bffffc": "#7a68ff",
+        "#54abeb": "#161221",
+        "#bffffc": "#2e2a39",
     },
     # boots / pants / hair : palette source déjà conforme, on ne
     # retire que les reliquats synthwave éventuels (COMMON).
@@ -263,6 +271,28 @@ SPECIAL_MAPS = {
 ROTATIONS_DEG = {
     "641.svg": 90,
     "673.svg": 90,
+}
+
+# Décalages ciblés (dx, dy) en unités du cadre cible, appliqués après
+# l'ancrage centre-à-centre. Mesurés sur les rendus (resvg) :
+# - 980 : la frange centrale source descend à ~96 % du cadre contre
+#   ~55 % chez TechnoNinja (la bbox Techno est tirée vers le bas par
+#   la queue de cheval latérale, pas par la frange) : on relève les
+#   cheveux de 36 unités pour dégager les yeux.
+# - 1011-1151 : le centroïde des yeux/sourcils source est à ~47 % de
+#   la hauteur du cadre contre ~51 % chez TechnoNinja : on abaisse
+#   les traits de 1,6 unité.
+# - 851 : la bouche est repoussée vers le bord du visage ; on la
+#   recentre de 1,5 unité vers la gauche.
+OFFSETS = {
+    "980.svg": (0.0, -36.0),
+    "851.svg": (-1.5, 0.0),
+    "1011.svg": (0.0, 1.6),
+    "1039.svg": (0.0, 1.6),
+    "1067.svg": (0.0, 1.6),
+    "1095.svg": (0.0, 1.6),
+    "1123.svg": (0.0, 1.6),
+    "1151.svg": (0.0, 1.6),
 }
 
 
@@ -440,10 +470,19 @@ def main():
         twd, thd = tb2 - tb0, tb3 - tb1
         sx_fill = twd / swd if swd > 0 and twd > 0 else 1.0
         sy_fill = thd / sht if sht > 0 and thd > 0 else 1.0
-        s = (sx_fill * sy_fill) ** 0.5
+        # Remplissage max pour tête/cheveux/torse/pantalon/bottes
+        # (pièces plus larges, comme l'objectif) ; compromis sqrt
+        # pour l'épée et les gants.
+        if cat in ("sword", "gloves"):
+            s = (sx_fill * sy_fill) ** 0.5
+        else:
+            s = max(sx_fill, sy_fill)
         a_, b_, c_, d_ = s * cos_a, s * sin_a, -s * sin_a, s * cos_a
         tx = tcx - (a_ * scx + c_ * scy)
         ty = tcy - (b_ * scx + d_ * scy)
+        odx, ody = OFFSETS.get(target, (0.0, 0.0))
+        tx += odx
+        ty += ody
 
         svg_tag = re.search(r"<svg[^>]*>", techno_text).group(0)
         out_text = (
@@ -457,8 +496,9 @@ def main():
         )
         open(os.path.join(OUT, target), "w").write(out_text)
         rot_note = f", tourné {angle}°" if angle else ""
+        off_note = f", décalage ({odx:g}, {ody:g})" if (odx or ody) else ""
         rows.append((target, origin, tw_s, th_s, cat,
-                     f"ancrage contenu cible, échelle {s:.4f}{rot_note}"))
+                     f"ancrage contenu cible, échelle {s:.4f}{rot_note}{off_note}"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)

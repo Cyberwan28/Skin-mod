@@ -27,19 +27,26 @@ Les pièces de `../TechnoNinja/` et de `../Trunks inspi/` sont les mêmes
 poses de Val (même personnage, même ordre d'export), mais le mod Trunks
 source est basé sur un **autre skin** (Synthwave Val) : numéros et cadres
 différents. Chaque pièce Trunks est donc placée sur le **contenu** de
-la pièce TechnoNinja correspondante (sa bbox rendue) à **échelle
-uniforme** s = √(sx·sy) (compromis entre remplir en largeur et en
-hauteur), centres alignés : proportions préservées (aucun
-étirement), pièces pleines — ni rétrécies comme en min-fit, ni
-débordant excessivement (max ~25 % en largeur). L'ancrage sur le
-contenu cible reproduit en jeu l'assemblage TechnoNinja (positions
-issues des placements du fichier), même quand le cadre TechnoNinja
-a des marges asymétriques. Deux pièces (`641.svg`, `673.svg`) sont
+la pièce TechnoNinja correspondante (sa bbox rendue), centres
+alignés, à **échelle uniforme de remplissage** : s = max(sx, sy)
+pour la tête, les cheveux, le torse, le pantalon et les bottes
+(la pièce remplit la bbox cible dans les deux axes, sans étirement) ;
+s = √(sx·sy) pour l'épée et les gants. L'ancrage sur le contenu
+cible reproduit en jeu l'assemblage TechnoNinja (positions issues
+des placements du fichier), même quand le cadre TechnoNinja a des
+marges asymétriques. Deux pièces (`641.svg`, `673.svg`) sont
 dessinées tournées de 90° dans le skin source : elles sont pivotées
 de 90° pour retrouver l'orientation de la pièce Techno (vérifié par
 IoU des silhouettes ; toutes les autres pièces sont optimales sans
-rotation). Le léger débordement est dessiné tel quel dans le SWF
-(Flash dessine au-delà des bornes) ; seul l'aperçu SVG rogne au cadre.
+rotation). Quelques décalages ciblés, mesurés sur les rendus,
+corrigent les repères anatomiques : frange des cheveux (`980.svg`)
+relevée de 36 unités (son bas central passe de ~96 % à ~54 % du
+cadre, comme la frange TechnoNinja, au lieu d'être tirée vers le
+bas par la queue de cheval latérale), traits du visage
+(`1011.svg`…`1151.svg`) abaissés de 1,6 unité à la hauteur des yeux
+TechnoNinja, bouche (`851.svg`) recentrée. Le léger débordement
+est dessiné tel quel dans le SWF (Flash dessine au-delà des
+bornes) ; seul l'aperçu SVG rogne au cadre.
 
 > Historique des corrections : v1.0/v1.1.0 remplissaient le cadre par
 > une échelle X/Y indépendante → personnage étiré verticalement en jeu
@@ -55,7 +62,13 @@ rotation). Le léger débordement est dessiné tel quel dans le SWF
 > 641/673 horizontaux (`../mod result 4.png`, comparé à
 > `../mod objectif.png`). v1.1.4 : ancrage contenu→contenu cible,
 > rotation 90° de 641/673, halos/reflets des gants en noir/gris
-> violet (gants noirs comme l'objectif).
+> violet (gants noirs comme l'objectif). v1.1.5 : remplissage max
+> (tête/corps plus larges), frange 980 relevée, traits abaissés à
+> la hauteur des yeux, bouche recentrée, et ajout des shapes de
+> mains nues 2513/2514/2547 (absentes du Gfx TechnoNinja : le jeu
+> prenait celles du fichier de base, paume bleu clair — d'où le
+> poing blanc en jeu) recolorées peau hâlée + gant noir.
+> (`../mod result 5.png` pour l'état avant v1.1.5.)
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 
