@@ -10,35 +10,31 @@ Principe
 * Le dessin provient du mod Trunks de « Trunks inspi/ » (même personnage,
   Val, donc mêmes poses, mais numérotation et cadre différents car basé
   sur un autre skin de base : Synthwave Val).
-* Pour chaque pièce, le contenu visible du dessin source (bbox rendue)
-  est placé sur le **contenu TechnoNinja correspondant** (sa bbox),
-  centres alignés, à **échelle uniforme de remplissage** :
-  s = max(sx, sy) pour la tête, les cheveux, le torse, le pantalon
-  et les bottes (la pièce remplit la bbox cible dans les deux axes,
-  proportions préservées, débordement latéral borné) ; s = sqrt(sx·sy)
-  pour l'épée et les gants. L'ancrage sur le contenu cible reproduit
-  l'assemblage TechnoNinja dans les placements du jeu, y compris
-  quand le cadre TechnoNinja a des marges asymétriques. Deux pièces
-  (641/673, disques d'épaule) sont dessinées tournées de 90° dans le
-  skin source : elles sont pivotées de 90° pour retrouver
-  l'orientation verticale de la pièce Techno (vérifié par IoU des
-  silhouettes, gain +0,11/+0,13 ; toutes les autres pièces sont
-  optimales sans rotation). Quelques décalages ciblés (frange des
-  cheveux 980 relevée au-dessus des yeux, traits 1011-1151 abaissés
-  à la hauteur des yeux TechnoNinja, bouche 851 recentrée) sont
-  mesurés sur les rendus et appliqués dans `OFFSETS`.
+* Pour chaque pièce, le dessin source est transposé dans les
+  coordonnées de la pièce TechnoNinja par la transformation **exacte**
+  déduite des deux fichiers Gfx complets (voir `PLACEMENT_OFFSETS`) :
+  chaque pièce est placée, dans son skin, par un sprite nommé
+  `a_<Partie>_<Skin>` dont la matrice de couche (frame 0) est
+  l'identité chez TechnoNinja et une translation chez Synthwave
+  pour 11 pièces (cheveux, torse, bottes…). La transformation
+  p_cible = p_source + offset (échelle 1, aucun étirement) garantit
+  que, les os du rig étant communs aux skins de Val, le personnage
+  assemblé en jeu est exactement celui du skin source (l'objectif),
+  avec ses proportions d'origine. Deux pièces (641/673, disques
+  d'épaule) sont en outre pivotées de 90° : dessinées horizontales
+  dans la source, elles doivent retrouver l'orientation verticale
+  de la pièce TechnoNinja (vérifié en jeu, v1.1.4+).
   Historique : échelle X/Y indépendante = personnage étiré (v1.0) ;
   min-fit centré = pièces rétrécies inégalement, tête longue sous la
-  coupe (v1.1.1) ; alignement par le pivot à échelle 1 = pièces
-  désassemblées en jeu, chaque skin plaçant ses origines différemment
-  (v1.1.2, `mod result 3.png`) ; ancrage contenu->cadre à échelle
-  compromis = assemblage correct, mais frange des cheveux trop basse
-  sur les yeux, halo rose des gants devenu blanc, aura cyan parasite
-  sur les poings chargés, disques 641/673 horizontaux (v1.1.3,
-  `mod result 4.png`, comparé à `mod objectif.png`) ; ancrage
-  contenu->contenu à échelle compromis = ceinture/épaules/gants
-  corrigés, mais yeux toujours sous la frange, bouche au bord du
-  visage et tête/corps encore trop fins (v1.1.4, `mod result 5.png`).
+  coupe (v1.1.1) ; alignement par le pivot à échelle 1 sans les
+  offsets de sprite = pièces décalées des offsets (v1.1.2,
+  `mod result 3.png`) ; ancrages par bbox (contenu->cadre puis
+  contenu->contenu, échelles variable) = assemblage approximatif,
+  frange/yeux/bouche/taille jamais exacts (v1.1.3 à v1.1.5,
+  `mod result 4.png` à `mod result 6.png`, comparés à
+  `mod objectif.png`). La v1.1.6 utilise les placements réels,
+  extraits de `Gfx_TechnoNinja_trunk_reference.swf` (skin source
+  complet) et de `Gfx_TechnoNinja.swf`.
 * Une seule palette est utilisée : la 1re couleur en haut à gauche du
   visuel (cheveux lilas, veste violette Capsule Corp, sangle bleue,
   pantalon noir, bottes dorées, peau hâlée, yeux cyan) et, pour l'épée,
@@ -190,10 +186,14 @@ CATEGORY_MAPS = {
         "#994c75": "#1d7fb8",
         "#5befff": "#38b6e8",
     },
-    # Yeux cyan du 1er colorway (jamais roses).
+    # Yeux cyan du 1er colorway (jamais roses) ; sourcils pervenche
+    # clair de la source -> violet sombre (objectif : sourcils fins
+    # et foncés, pas de gros blocs pâles).
     "eye": {
         "#ff28b3": "#22c8dc",
         "#5befff": "#22c8dc",
+        "#99c0eb": "#615d9d",
+        "#615d9d": "#392d8d",
     },
     # Gants noirs + manche veste : le dégradé pervenche synthwave
     # (#99c0eb -> #615d9d) devient le dégradé violet de la veste.
@@ -273,26 +273,30 @@ ROTATIONS_DEG = {
     "673.svg": 90,
 }
 
-# Décalages ciblés (dx, dy) en unités du cadre cible, appliqués après
-# l'ancrage centre-à-centre. Mesurés sur les rendus (resvg) :
-# - 980 : la frange centrale source descend à ~96 % du cadre contre
-#   ~55 % chez TechnoNinja (la bbox Techno est tirée vers le bas par
-#   la queue de cheval latérale, pas par la frange) : on relève les
-#   cheveux de 36 unités pour dégager les yeux.
-# - 1011-1151 : le centroïde des yeux/sourcils source est à ~47 % de
-#   la hauteur du cadre contre ~51 % chez TechnoNinja : on abaisse
-#   les traits de 1,6 unité.
-# - 851 : la bouche est repoussée vers le bord du visage ; on la
-#   recentre de 1,5 unité vers la gauche.
-OFFSETS = {
-    "980.svg": (0.0, -36.0),
-    "851.svg": (-1.5, 0.0),
-    "1011.svg": (0.0, 1.6),
-    "1039.svg": (0.0, 1.6),
-    "1067.svg": (0.0, 1.6),
-    "1095.svg": (0.0, 1.6),
-    "1123.svg": (0.0, 1.6),
-    "1151.svg": (0.0, 1.6),
+# Offsets de placement EXACTS (en px, coordonnées de shape), extraits
+# des matrices de couche (frame 0) des sprites a_<Partie>_<Skin> des
+# deux Gfx complets : Gfx_TechnoNinja_trunk_reference.swf (source,
+# suffixe _Synth01) et Gfx_TechnoNinja.swf (suffixe _TechNinja).
+# Pour chaque pièce appariée (même nom de sprite), la transformation
+# p_cible = p_source + offset vaut T = L_TechNinja^-1 ∘ L_Synth01 ;
+# les os du rig étant communs aux skins de Val, l'assemblage en jeu
+# du mod reproduit celui du skin source. Toutes les matrices sont
+# des translations pures (TechnoNinja : identité, sauf 1880 en
+# échelle 2 des deux côtés, donc identité après inversion). Seules
+# les pièces ci-dessous ont un offset non nul ; toutes les autres
+# sont transposées à l'identique (offset 0).
+PLACEMENT_OFFSETS = {
+    "305.svg": (-20.35, -43.55),
+    "337.svg": (-19.35, -43.55),
+    "369.svg": (-20.35, -43.55),
+    "401.svg": (-18.5, -44.15),
+    "465.svg": (-18.5, -44.15),
+    "705.svg": (-25.15, -50.3),
+    "737.svg": (-25.0, -65.65),
+    "769.svg": (0.0, -5.0),
+    "801.svg": (-12.8, -38.15),
+    "980.svg": (-42.85, -103.4),
+    "1067.svg": (-38.05, -36.85),
 }
 
 
@@ -452,37 +456,31 @@ def main():
         inner = src_text[svg_end: src_text.rindex("</svg>")]
         inner = recolor(inner, cat, target).strip()
 
-        # Ancrage sur le contenu cible : le centre de la bbox visible
-        # source (éventuellement tournée) est aligné sur le centre de
-        # la bbox visible TechnoNinja, à échelle uniforme
-        # s = sqrt(sx·sy) du contenu (voir docstring). La rotation
-        # éventuelle (641/673) est appliquée autour du centre source.
-        sb0, sb1, sb2, sb3 = visible_bbox(src_text)
-        tb0, tb1, tb2, tb3 = visible_bbox(techno_text)
-        scx, scy = (sb0 + sb2) / 2, (sb1 + sb3) / 2
-        tcx, tcy = (tb0 + tb2) / 2, (tb1 + tb3) / 2
+        # Transposition exacte (voir docstring + PLACEMENT_OFFSETS) :
+        # p_cible = p_source + offset, échelle 1. Le <g> interne de
+        # la source rend canvas_s = p_source + ps ; l'encodeur
+        # convertit le canvas cible en coordonnées de shape par
+        # p_cible = canvas_t - pt (pt = pivot cible du wrapper
+        # TechnoNinja). D'où le wrapper externe :
+        #   canvas_t = canvas_s + (offset - ps + pt)
+        # (641/673 : rotation 90° autour du centre du contenu source,
+        # composée avec le même offset.)
+        psx, psy = pivot_of(src_text)
+        ptx, pty = pivot_of(techno_text)
+        odx, ody = PLACEMENT_OFFSETS.get(target, (0.0, 0.0))
         angle = ROTATIONS_DEG.get(target, 0)
-        rad = angle * 3.141592653589793 / 180.0
-        cos_a, sin_a = round(math.cos(rad)), round(math.sin(rad))
-        swd, sht = sb2 - sb0, sb3 - sb1
-        if angle % 180:
-            swd, sht = sht, swd
-        twd, thd = tb2 - tb0, tb3 - tb1
-        sx_fill = twd / swd if swd > 0 and twd > 0 else 1.0
-        sy_fill = thd / sht if sht > 0 and thd > 0 else 1.0
-        # Remplissage max pour tête/cheveux/torse/pantalon/bottes
-        # (pièces plus larges, comme l'objectif) ; compromis sqrt
-        # pour l'épée et les gants.
-        if cat in ("sword", "gloves"):
-            s = (sx_fill * sy_fill) ** 0.5
+        if angle:
+            sb0, sb1, sb2, sb3 = visible_bbox(src_text)
+            scx, scy = (sb0 + sb2) / 2, (sb1 + sb3) / 2
+            csx, csy = scx - psx, scy - psy  # centre en coords shape
+            # R(90°) SVG : (x, y) -> (-y, x)
+            a_, b_, c_, d_ = 0.0, 1.0, -1.0, 0.0
+            tx = odx + csx + ptx + scy
+            ty = ody + csy + pty - scx
         else:
-            s = max(sx_fill, sy_fill)
-        a_, b_, c_, d_ = s * cos_a, s * sin_a, -s * sin_a, s * cos_a
-        tx = tcx - (a_ * scx + c_ * scy)
-        ty = tcy - (b_ * scx + d_ * scy)
-        odx, ody = OFFSETS.get(target, (0.0, 0.0))
-        tx += odx
-        ty += ody
+            a_, b_, c_, d_ = 1.0, 0.0, 0.0, 1.0
+            tx = odx - psx + ptx
+            ty = ody - psy + pty
 
         svg_tag = re.search(r"<svg[^>]*>", techno_text).group(0)
         out_text = (
@@ -496,9 +494,9 @@ def main():
         )
         open(os.path.join(OUT, target), "w").write(out_text)
         rot_note = f", tourné {angle}°" if angle else ""
-        off_note = f", décalage ({odx:g}, {ody:g})" if (odx or ody) else ""
+        off_note = f", offset sprite ({odx:g}, {ody:g})" if (odx or ody) else ""
         rows.append((target, origin, tw_s, th_s, cat,
-                     f"ancrage contenu cible, échelle {s:.4f}{rot_note}{off_note}"))
+                     f"placement exact (réf. Synth01), échelle 1{rot_note}{off_note}"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)
