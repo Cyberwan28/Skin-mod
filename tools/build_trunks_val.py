@@ -10,18 +10,18 @@ Principe
 * Le dessin provient du mod Trunks de « Trunks inspi/ » (même personnage,
   Val, donc mêmes poses, mais numérotation et cadre différents car basé
   sur un autre skin de base : Synthwave Val).
-* Pour chaque pièce, le dessin source est conservé **tel quel**
-  (paths, dégradés, échelle 1) et placé dans le cadre TechnoNinja en
-  alignant les **pivots** (l'origine du rig, `<g>` des exports FFDec) :
-  les deux skins sont le même personnage (Val), mêmes poses, même
-  échelle d'authoring — les proportions et l'assemblage d'origine sont
-  ainsi préservés exactement. Le contenu peut déborder du cadre cible
-  (certaines pièces TechnoNinja sont rognées plus serré) : dans le
-  SWF, Flash dessine au-delà des bornes, rien n'est perdu ; seul
-  l'aperçu SVG rogne au cadre.
-  Historique : remplir le cadre par échelle X/Y indépendante étire le
-  personnage (v1.0/v1.1.0) ; centrer à échelle uniforme min-fit
-  rétrécit les pièces et casse l'assemblage relatif (v1.1.1).
+* Pour chaque pièce, le contenu visible du dessin source (bbox rendue)
+  est placé dans le cadre TechnoNinja à **échelle uniforme**
+  s = sqrt(sx·sy) (compromis entre remplir en largeur et en hauteur),
+  centré dans le cadre : proportions préservées (aucun étirement),
+  pièces pleines (ni rétrécies comme en min-fit, ni débordant
+  excessivement — max ~25 % en largeur). L'ancrage par le contenu
+  reproduit l'assemblage TechnoNinja dans les placements du jeu.
+  Historique : échelle X/Y indépendante = personnage étiré (v1.0) ;
+  min-fit centré = pièces rétrécies inégalement, tête longue sous la
+  coupe (v1.1.1) ; alignement par le pivot à échelle 1 = pièces
+  désassemblées en jeu, chaque skin plaçant ses origines différemment
+  (v1.1.2, `mod result 3.png`).
 * Une seule palette est utilisée : la 1re couleur en haut à gauche du
   visuel (cheveux lilas, veste violette Capsule Corp, sangle bleue,
   pantalon noir, bottes dorées, peau hâlée, yeux cyan) et, pour l'épée,
@@ -389,19 +389,20 @@ def main():
         inner = src_text[svg_end: src_text.rindex("</svg>")]
         inner = recolor(inner, cat, target).strip()
 
-        # Alignement par le pivot à échelle 1 (voir docstring) :
-        # le dessin source garde ses coordonnées d'origine du rig ;
-        # le wrapper translate simplement l'origine source sur
-        # l'origine cible.
-        ps = pivot_of(src_text)
-        pt = pivot_of(techno_text)
-        tx, ty = pt[0] - ps[0], pt[1] - ps[1]
+        # Échelle uniforme s = sqrt(sx·sy), contenu centré dans le
+        # cadre cible (voir docstring pour l'historique des méthodes).
+        bx0, by0, bx1, by1 = visible_bbox(src_text)
+        sx_fill = tw / (bx1 - bx0) if bx1 > bx0 else 1.0
+        sy_fill = th / (by1 - by0) if by1 > by0 else 1.0
+        s = (sx_fill * sy_fill) ** 0.5
+        tx = (tw - (bx1 - bx0) * s) / 2 - bx0 * s
+        ty = (th - (by1 - by0) * s) / 2 - by0 * s
 
         svg_tag = re.search(r"<svg[^>]*>", techno_text).group(0)
         out_text = (
             '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
             f"{svg_tag}\n"
-            f'  <g transform="matrix(1.0, 0.0, 0.0, 1.0, '
+            f'  <g transform="matrix({fmt(s)}, 0.0, 0.0, {fmt(s)}, '
             f'{fmt(tx)}, {fmt(ty)})">\n'
             f"    {inner}\n"
             "  </g>\n"
@@ -409,7 +410,7 @@ def main():
         )
         open(os.path.join(OUT, target), "w").write(out_text)
         rows.append((target, origin, tw_s, th_s, cat,
-                     "pivot aligné, échelle 1"))
+                     f"échelle uniforme {s:.4f} (centré, compromis)"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)
