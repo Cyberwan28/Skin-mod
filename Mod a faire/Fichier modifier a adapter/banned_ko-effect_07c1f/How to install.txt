@@ -1,0 +1,11 @@
+1. Drag SFX_KO.swf to the root of you Brawlhalla directory.
+   - This is most commenly found in: "C:\Program Files (x86)\Steam\steamapps\common".
+   - This will overwrite any other changes made in that file! Be sure to make a backup!
+2. Drag the 'sounds' folder to the root of you Brawlhalla directory.
+3. Buy the "Highscore!" KO-Effect in Malhalla.
+4. Equip "Highscore!" in your inventory.
+5. Have fun!
+
+Known Bugs:
+   - Tilted text on edge of upper/ left/ right screen.
+	- Nothing can be done about it, placement of the effect that causes it.
