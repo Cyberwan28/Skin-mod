@@ -38,3 +38,7 @@ remplissage transposées), en plus de la transposition géométrique
 exacte déjà utilisée pour Trunks. La silhouette et la texture se
 transposent ensemble : même translation pour le contour et pour la
 matrice du bitmap.
+
+## Phase 2 — transposition sur TechnoNinja (faite)
+
+Les 40 pièces sont transposées sur le skin TechnoNinja dans [`../KizaruVal/`](../KizaruVal/) (placement exact de sprites + textures bitmap réémises) et assemblées dans [`../Gfx_TechnoNinja_Kizaru.swf`](../Gfx_TechnoNinja_Kizaru.swf) par [`../tools/build_kizaru_swf.py`](../tools/build_kizaru_swf.py). Voir [`../KizaruVal/README.md`](../KizaruVal/README.md).
