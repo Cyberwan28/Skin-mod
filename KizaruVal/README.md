@@ -10,19 +10,35 @@ sprites** utilisée pour Trunks v1.1.6+ :
 placement (frame 0) des sprites `a_<Partie>_Commando` /
 `a_<Partie>_TechNinja` dans les deux fichiers Gfx complets.
 
+## Textures vectorisées (important)
+
+Les pièces Kizaru sont des silhouettes remplies d'une texture bitmap.
+Or le moteur du jeu recolorise les palettes (couleur d'équipe /
+adversaire) en remplaçant les couleurs de remplissage **vectoriel**
+exactes définies par le skin de base, et il **ignore les fills
+bitmap** : en jeu, un skin à textures bitmap devient invisible dès
+qu'on change de couleur (constaté en test : tout disparaît sauf les
+pièces d'origine restées vectorielles).
+
+Les textures sont donc **vectorisées** par
+[`tools/build_kizaru_val.py`](../tools/build_kizaru_val.py) : chaque
+texture est quantifiée (≤ 256 couleurs, alpha sur 16 niveaux),
+découpée en rectangles de couleur constante (rectangulation
+horizontale + fusion verticale), puis transportée par
+`T ∘ M_source` comme la silhouette. Le rendu en couleur classique
+reste quasi identique à la texture d'origine, et la pièce reste
+visible sur toutes les palettes (les couleurs sans correspondance
+exacte avec celles du skin de base ne sont simplement pas
+recolorisées, comme pour le mod Trunks). Les pièces réémises sont
+toutes en DefineShape3 pour porter l'alpha.
+
 ## Contenu
 
 - **40 SVG** nommés par l'identifiant TechnoNinja (`980.svg` =
   `a_Hair`, `737.svg` = `a_Torso1`, …), aux dimensions exactes des
   pièces TechnoNinja d'origine. `mapping.csv` donne la correspondance.
-- **`bitmaps.json`** — pour les 33 pièces texturées : identifiant du
-  bitmap source, dimensions, et matrice de remplissage transposée
-  (`M_cible = T ∘ M_source`, en twips). Les silhouettes portent le
-  remplissage magenta `#ff00ff` = texture à appliquer.
-- **`bitmapdata/<id>.bin`** — corps des tags `DefineBitsLossless2`
-  source, recopiés tels quels (données zlib + pixels).
-
-Les 7 pièces restantes (les bouches) sont vectorielles pleines.
+- Les 7 bouches sont vectorielles pleines (déjà le cas dans le mod
+  source) ; les 33 autres pièces portent la texture vectorisée.
 
 ## Cas spéciaux
 
@@ -32,8 +48,8 @@ Les 7 pièces restantes (les bouches) sont vectorielles pleines.
   sa boîte englobante avant transposition.
 - **Yeux invisibles** : dans le mod source, les bitmaps des pièces
   yeux sont entièrement transparents (les lunettes sont peintes dans
-  la pièce `a_Hair`). Transposé fidèlement : les yeux TechnoNinja
-  deviennent invisibles sous les lunettes.
+  la pièce `a_Hair`). Transposé fidèlement : silhouettes alpha 0,
+  les yeux TechnoNinja deviennent invisibles sous les lunettes.
 - **38 pièces TechnoNinja sans équivalent Commando** (variantes
   d'arme « poings »/gauntlets `a_WeaponFists*`) : non générées, le
   SWF construit conserve leur dessin d'origine.
@@ -43,8 +59,6 @@ Les 7 pièces restantes (les bouches) sont vectorielles pleines.
 [`tools/build_kizaru_val.py`](../tools/build_kizaru_val.py) régénère
 ce dossier depuis les deux Gfx ; [`tools/build_kizaru_swf.py`](../tools/build_kizaru_swf.py)
 assemble [`../Gfx_TechnoNinja_Kizaru.swf`](../Gfx_TechnoNinja_Kizaru.swf) :
-40 shapes remplacées + 33 tags bitmap ajoutés (nouveaux identifiants
-libres, insérés juste avant la shape utilisatrice), tous les autres
-tags recopiés octet pour octet. Vérification intégrée : écart
-maximal de géométrie 0,025 px, matrices et textures des bitmaps
-conformes au manifest.
+exactement 40 tags shapes remplacés, tous les autres tags recopiés
+octet pour octet. Vérification intégrée : aucun remplissage bitmap
+résiduel, écart maximal de géométrie 0,025 px.
