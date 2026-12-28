@@ -26,14 +26,20 @@ texture est quantifiée (≤ 256 couleurs), découpée en rectangles de
 couleur constante (rectangulation horizontale + fusion verticale),
 puis transportée par `T ∘ M_source` comme la silhouette.
 
-**Alpha forcé à pleine opacité** : les texels des textures de
-l'auteur sont très translucides (alpha ≈ 30–70 %), mais le moteur
-ignore l'alpha des bitmaps (en v1.0.0 le skin rendait opaque en
-couleur classique) alors qu'il respecte celui des fills vectoriels
-— sans ça, le skin devient un fantôme à peine visible (constaté en
-v1.0.1). Les texels d'alpha > 8 sont donc rendus opaques avec leur
-couleur d'origine ; seules les textures entièrement transparentes
-(les yeux) restent invisibles, comme dans le mod source.
+**Décodage des textures** : les `DefineBitsLossless2` du mod source
+stockent des pixels **ARGB prémultipliés** (alpha en tête, RGB déjà
+multiplié par l'alpha) — l'exporteur les dé-prémultiplie
+(`tools/export_swf_shapes_svg.py`). C'était la cause des versions
+1.0.1/1.0.2 ratées (cheveux absents, couleurs fausses partout) : la
+masse des cheveux et les rayures sombres du costume sont dans les
+texels d'alpha stocké 0/opaque mal interprétés au départ.
+
+**Alpha forcé à pleine opacité** : le moteur ignore l'alpha des
+bitmaps (en v1.0.0 le skin rendait opaque en couleur classique)
+alors qu'il respecte celui des fills vectoriels — les texels mous
+(bords, halo de l'épée) sont donc rendus opaques avec leur couleur
+d'origine, et seules les textures entièrement transparentes (les
+yeux) restent invisibles, comme dans le mod source.
 
 Le rendu en couleur classique correspond ainsi à celui de la v1.0.0
 (bitmap), et la pièce reste visible sur toutes les palettes (les

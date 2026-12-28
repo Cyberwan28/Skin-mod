@@ -42,3 +42,11 @@ matrice du bitmap.
 ## Phase 2 — transposition sur TechnoNinja (faite)
 
 Les 40 pièces sont transposées sur le skin TechnoNinja dans [`../KizaruVal/`](../KizaruVal/) (placement exact de sprites + textures bitmap réémises) et assemblées dans [`../Gfx_TechnoNinja_Kizaru.swf`](../Gfx_TechnoNinja_Kizaru.swf) par [`../tools/build_kizaru_swf.py`](../tools/build_kizaru_swf.py). Voir [`../KizaruVal/README.md`](../KizaruVal/README.md).
+> Note de décodage (v1.0.3) : les textures `DefineBitsLossless2` du
+> mod source sont stockées en **ARGB prémultiplié** (alpha en tête de
+> pixel, couleurs déjà multipliées par l'alpha). L'exporteur les
+> dé-prémultiplie désormais ; les PNG de `bitmaps/` et les aperçus de
+> `Kizaru_preview/` ont été régénérés en conséquence (cheveux noirs,
+> costume doré, épée jaune — l'alpha stocké 0 des texels opaques
+> avait été mal interprété dans les premières versions).
+
