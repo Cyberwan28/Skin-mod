@@ -26,27 +26,26 @@ une aura, mais bleue au lieu du rose synthwave du mod source.
 Les pièces de `../TechnoNinja/` et de `../Trunks inspi/` sont les mêmes
 poses de Val (même personnage, même ordre d'export), mais le mod Trunks
 source est basé sur un **autre skin** (Synthwave Val) : numéros et cadres
-différents. Chaque pièce Trunks est donc placée sur le **contenu** de
-la pièce TechnoNinja correspondante (sa bbox rendue), centres
-alignés, à **échelle uniforme de remplissage** : s = max(sx, sy)
-pour la tête, les cheveux, le torse, le pantalon et les bottes
-(la pièce remplit la bbox cible dans les deux axes, sans étirement) ;
-s = √(sx·sy) pour l'épée et les gants. L'ancrage sur le contenu
-cible reproduit en jeu l'assemblage TechnoNinja (positions issues
-des placements du fichier), même quand le cadre TechnoNinja a des
-marges asymétriques. Deux pièces (`641.svg`, `673.svg`) sont
-dessinées tournées de 90° dans le skin source : elles sont pivotées
-de 90° pour retrouver l'orientation de la pièce Techno (vérifié par
-IoU des silhouettes ; toutes les autres pièces sont optimales sans
-rotation). Quelques décalages ciblés, mesurés sur les rendus,
-corrigent les repères anatomiques : frange des cheveux (`980.svg`)
-relevée de 36 unités (son bas central passe de ~96 % à ~54 % du
-cadre, comme la frange TechnoNinja, au lieu d'être tirée vers le
-bas par la queue de cheval latérale), traits du visage
-(`1011.svg`…`1151.svg`) abaissés de 1,6 unité à la hauteur des yeux
-TechnoNinja, bouche (`851.svg`) recentrée. Le léger débordement
-est dessiné tel quel dans le SWF (Flash dessine au-delà des
-bornes) ; seul l'aperçu SVG rogne au cadre.
+différents. Chaque pièce Trunks est transposée dans les coordonnées
+de la pièce TechnoNinja par la transformation **exacte** issue des
+deux fichiers Gfx complets (`Gfx_TechnoNinja.swf` et le fichier du
+skin source `Gfx_TechnoNinja_trunk_reference.swf`) : chaque pièce
+est placée dans son skin par un sprite nommé
+`a_<Partie>_<Skin>` ; la matrice de couche de ce sprite est
+l'identité chez TechnoNinja et une translation chez Synthwave
+pour 11 pièces (cheveux −42,9/−103,4 px, torse −25/−65,7 px,
+bottes…). La transformation retenue est
+`p_cible = p_source + offset` (échelle 1, aucun étirement) : les os
+du rig étant communs aux skins de Val, le personnage assemblé en
+jeu reproduit exactement celui du skin source — proportions,
+frange, yeux et bouche à leur place d'origine. (Vérification
+confortante : les géométries recalées tombent à moins d'un pixel
+des bornes TechnoNinja d'origine.) Deux pièces (`641.svg`,
+`673.svg`) sont en outre pivotées de 90° (disques d'épaule
+horizontaux dans la source, verticaux chez TechnoNinja ; vérifié
+en jeu). Le léger débordement est dessiné tel quel dans le SWF
+(Flash dessine au-delà des bornes) ; seul l'aperçu SVG rogne au
+cadre.
 
 > Historique des corrections : v1.0/v1.1.0 remplissaient le cadre par
 > une échelle X/Y indépendante → personnage étiré verticalement en jeu
@@ -65,10 +64,16 @@ bornes) ; seul l'aperçu SVG rogne au cadre.
 > violet (gants noirs comme l'objectif). v1.1.5 : remplissage max
 > (tête/corps plus larges), frange 980 relevée, traits abaissés à
 > la hauteur des yeux, bouche recentrée, et ajout des shapes de
-> mains nues 2513/2514/2547 (absentes du Gfx TechnoNinja : le jeu
-> prenait celles du fichier de base, paume bleu clair — d'où le
-> poing blanc en jeu) recolorées peau hâlée + gant noir.
-> (`../mod result 5.png` pour l'état avant v1.1.5.)
+> mains nues 2513/2514/2547 (absentes du Gfx TechnoNinja et non
+> placées par ses sprites : le jeu les prend dans le fichier de
+> base — l'ajout n'a aucun effet, constaté sur
+> `../mod result 6.png` ; il a été retiré en v1.1.6).
+> (`../mod result 5.png` pour l'état avant v1.1.5.) v1.1.6 :
+> placement exact par les matrices des sprites
+> `a_<Partie>_<Skin>` des deux Gfx complets (fichier de référence
+> Synth01 fourni) — frange/yeux/bouche/corps aux positions du
+> skin source, sourcils foncés. (`../mod result 6.png` : frange
+> relevée trop haut avec trou bleu sur le front, sourcils pâles.)
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 

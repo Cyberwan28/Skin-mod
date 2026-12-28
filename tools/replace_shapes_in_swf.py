@@ -900,25 +900,11 @@ def main(argv):
         print(f"Ignorés (absents du SWF) : {', '.join(str(c) for c in skipped)}")
     print(f"{len(replacements)} shapes à remplacer...")
 
-    # Mains nues (2513/2514/2547) : absentes du Gfx du skin, elles sont
-    # fournies par le fichier de base du jeu avec les couleurs Techno
-    # d'origine (paume bleu clair) — c'est le « poing blanc » visible
-    # en jeu. On ajoute nos versions recolorées (peau hâlée + gant
-    # noir) comme nouveaux tags de shape à la fin des définitions,
-    # pour que le moteur les trouve dans le fichier du skin.
-    # 2546 (grille FX) n'est volontairement pas ajoutée.
-    ADD_MISSING = {2513, 2514, 2547}
-    added_contents = {}
-    for cid in sorted(ADD_MISSING):
-        if cid in svg_files and cid not in info["shapes"]:
-            svg = parse_svg_shapes(svg_files[cid])
-            w_px, h_px = svg[0], svg[1]
-            bounds_twips = (0, 0, int(round(w_px * TW)), int(round(h_px * TW)))
-            added_contents[cid] = build_shape_content(
-                cid, bounds_twips, 3, svg, svg[2])
-    if added_contents:
-        print(f"{len(added_contents)} shapes ajoutées (mains nues) : "
-              f"{', '.join(str(c) for c in sorted(added_contents))}")
+    # Nota : les mains nues 2513/2514/2547 sont absentes de ce Gfx et
+    # ne sont placées par aucun sprite (vérifié dans le fichier de
+    # référence Synth01) : le jeu les prend dans le fichier de base.
+    # Les ajouter ici n'a aucun effet (testé en v1.1.5) ; on ne les
+    # remplace donc pas dans le SWF produit.
 
     new_contents = {}
     for cid in sorted(replacements):
@@ -934,11 +920,8 @@ def main(argv):
         return (struct.pack("<H", (tag_type << 6) | 0x3F)
                 + struct.pack("<I", len(content)) + content)
 
-    last_shape_idx = max(
-        (i for i, t in enumerate(info["tags"]) if t["type"] in (2, 22, 32)),
-        default=-1)
     out = bytearray(body[:info["header_len"]])
-    for idx, tag in enumerate(info["tags"]):
+    for tag in info["tags"]:
         new_content = None
         if tag["type"] in (2, 22, 32):
             br = BitReader(body, tag["pos"])
@@ -949,9 +932,6 @@ def main(argv):
             out += encode_tag(tag["type"], new_content)
         else:
             out += tag["raw"]
-        if idx == last_shape_idx and added_contents:
-            for cid in sorted(added_contents):
-                out += encode_tag(32, added_contents[cid])
 
     header = b"CWS" + bytes([info["ver"]]) + struct.pack("<I", 8 + len(out))
     with open(out_path, "wb") as f:
@@ -961,18 +941,17 @@ def main(argv):
 
     # Vérification : relecture du fichier produit
     check = parse_swf(out_path)
-    assert len(check["tags"]) == len(info["tags"]) + len(added_contents), \
-        "nombre de tags différent après remplacement/ajout"
+    assert len(check["tags"]) == len(info["tags"]), \
+        "nombre de tags différent après remplacement"
     verified = 0
     for tag in check["tags"]:
         if tag["type"] in (2, 22, 32):
             br = BitReader(check["body"], tag["pos"])
             cid = br.u16()
-            if cid in new_contents or cid in added_contents:
+            if cid in new_contents:
                 decode_shape_content(check["body"], tag["pos"], tag["len"], tag["type"])
                 verified += 1
-    print(f"Vérification : {verified} shapes relues et décodées OK "
-          f"({len(new_contents)} remplacées + {len(added_contents)} ajoutées).")
+    print(f"Vérification : {verified} shapes remplacées relues et décodées OK.")
     return 0
 
 
