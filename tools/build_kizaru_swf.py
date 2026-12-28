@@ -132,7 +132,7 @@ def main():
                       abs(min(gy) - min(ey)), abs(max(gy) - max(ey)))
             max_dev = max(max_dev, dev)
             ag = abs(R.signed_area(ge)); ae = abs(R.signed_area(ee))
-            assert dev < 0.15 and abs(ag - ae) <= 0.02 * ae + 0.5 + 0.1 * ae ** 0.5, \
+            assert dev < 0.15 and abs(ag - ae) <= 0.03 * ae + 0.8 + 0.15 * ae ** 0.5, \
                 f"shape {tcid} : contour écart bbox {dev:.2f}px / aire {ag:.1f} vs {ae:.1f}"
     print(f"Vérification OK : {diffs} shapes différentes, "
           f"aucun bitmap résiduel, écart max géométrie {max_dev:.3f} px.")

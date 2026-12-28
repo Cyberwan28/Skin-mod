@@ -289,7 +289,21 @@ def parse_bitmaps(body, tags):
         else:
             pixels = _unfilter(raw, w, h, bpp)
         if fmt == 5:
+            # SWF lossless2 : pixels ARGB PRÉMULTIPLIÉS (alpha en tête,
+            # RGB déjà multiplié par A/255). On dép-remultiplie en RGBA
+            # droit. (Vérifié sur le mod Kizaru : coins (0,0,0,0)
+            # transparents, dôme (255,0,0,0) = cheveux noirs opaques.)
             img = Image.frombytes("RGBA", (w, h), pixels)
+            data = img.tobytes()
+            out_data = bytearray(len(data))
+            for i in range(0, len(data), 4):
+                a = data[i]
+                if a:
+                    out_data[i] = min(255, (data[i + 1] * 255 + a // 2) // a)
+                    out_data[i + 1] = min(255, (data[i + 2] * 255 + a // 2) // a)
+                    out_data[i + 2] = min(255, (data[i + 3] * 255 + a // 2) // a)
+                    out_data[i + 3] = a
+            img = Image.frombytes("RGBA", (w, h), bytes(out_data))
         elif fmt == 4:
             img = Image.frombytes("RGB", (w, h), pixels).convert("RGBA")
         else:
