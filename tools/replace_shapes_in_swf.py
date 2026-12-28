@@ -546,6 +546,14 @@ def encode_fill_array(fills, use_alpha):
             r, g, b, a = fill[1]
             out.append(0x00)
             out += bytes((r, g, b, a)) if use_alpha else bytes((r, g, b))
+        elif fill[0] == "bitmap":
+            # ("bitmap", type_byte, bitmap_id, (a,b,c,d,tx,ty) linéaire twips)
+            _, type_byte, bid, (a_, b_, c_, d_, tx, ty) = fill
+            out.append(type_byte)
+            out += struct.pack("<H", bid)
+            bw = BitWriter()
+            encode_matrix(bw, a_, b_, c_, d_, tx, ty)
+            out += bw.to_bytes()
         else:
             _, (a_, b_, c_, d_, tx, ty), stops, spread = fill
             out.append(0x10)
@@ -559,7 +567,8 @@ def encode_fill_array(fills, use_alpha):
     return bytes(out)
 
 
-def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients):
+def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients,
+                        bitmap_fills=None, no_clip=False):
     use_alpha = shape_num >= 3
     width, height, grads, paths = svg_path
     pivot = (-orig_bounds_twips[0] / TW, -orig_bounds_twips[2] / TW)
@@ -573,6 +582,10 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients):
     # taille du canevas de chaque côté.
     clip_rect_px = (bounds_rect_px[0] - width - 20, bounds_rect_px[1] + width + 20,
                     bounds_rect_px[2] - height - 20, bounds_rect_px[3] + height + 20)
+    if no_clip:
+        # Géométrie générée programmatiquement (pas d'artefacts d'export) :
+        # le débordement légitime du cadre est conservé tel quel.
+        clip_rect_px = (-1e9, 1e9, -1e9, 1e9)
     spread_map = {"pad": 0, "reflect": 1, "repeat": 2}
 
     # --- styles de remplissage (dédup) ---
@@ -584,6 +597,14 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients):
         opacity = p["opacity"]
         if fill == "none":
             return None
+        if bitmap_fills and fill in bitmap_fills:
+            type_byte, bid, mat = bitmap_fills[fill]
+            key = ("b", type_byte, bid, mat)
+            style = ("bitmap", type_byte, bid, mat)
+            if key not in fill_index:
+                fill_index[key] = len(fills) + 1
+                fills.append(style)
+            return fill_index[key]
         if fill.startswith("url("):
             gid = fill[4:fill.index(")")].lstrip("#")
             grad = grads[gid]
@@ -814,6 +835,10 @@ def decode_shape_content(body, pos, tlen, tag_type):
                 br.bytes(4 if use_alpha else 3)
             if t == 0x13:
                 br.u16()
+            return
+        if t in (0x40, 0x41, 0x42, 0x43):
+            br.u16()
+            _read_matrix_dec(br)
             return
         raise ValueError(f"fill type {t:#x} non géré en vérification")
 
