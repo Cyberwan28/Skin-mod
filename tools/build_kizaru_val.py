@@ -6,13 +6,21 @@ sprites `a_<Partie>_Commando` / `a_<Partie>_TechNinja` des deux
 fichiers Gfx complets (même méthode que le mod Trunks v1.1.6+) :
 `p_cible = T(p_source)` dans l'espace shape, T = M_Techno^-1 ∘ M_Commando.
 
-Contrairement à Trunks, les pièces Kizaru sont des silhouettes
-remplies d'une texture bitmap : le SVG généré contient la silhouette
-transposée (remplissage magenta = placeholder, remplacé par
-l'encodeur) et `bitmaps.json` donne, par pièce, le fichier de données
-bitmap (corps du tag DefineBitsLossless2 source, recopié tel quel),
-ses dimensions et la matrice de remplissage transposée
-(M_cible = T ∘ M_source, en twips).
+Les pièces Kizaru sont des silhouettes remplies d'une texture bitmap.
+Le moteur du jeu recolorise les palettes (équipe/adversaire) en
+remplaçant les couleurs de remplissage vectoriel exactes du skin
+d'origine — et il IGNORE les fills bitmap, qui deviennent alors
+invisibles (vérifié en jeu : tout le skin disparaît hors couleur
+classique, sauf les pièces vectorielles d'origine). Les textures
+sont donc **vectorisées** ici : chaque texture est quantifiée
+(≤ 256 couleurs, alpha en 16 niveaux) puis découpée en rectangles de
+couleur constante (rectangulation des lignes), transformés par
+T ∘ M_source comme la silhouette. Le rendu en couleur classique est
+quasi identique à la texture d'origine, et la pièce reste visible
+sur toutes les palettes (ses couleurs, hors correspondance exacte
+avec les couleurs de base TechnoNinja, ne sont simplement pas
+recolorisées). Les pièces à texture entièrement transparente (les
+yeux dans le mod source) deviennent des silhouettes alpha 0.
 
 Les pièces TechnoNinja sans équivalent Commando (les 38 variantes
 d'arme « poings »/gauntlets) ne sont pas générées : elles gardent
@@ -22,7 +30,6 @@ Usage : python3 tools/build_kizaru_val.py
 """
 
 import csv
-import json
 import os
 import struct
 import sys
@@ -31,12 +38,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import replace_shapes_in_swf as R
 import export_swf_shapes_svg as E
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_SWF = os.path.join(ROOT, "Gfx_Kizaru_CommandoVal.swf")
 TARGET_SWF = os.path.join(ROOT, "Gfx_TechnoNinja.swf")
 OUT = os.path.join(ROOT, "KizaruVal")
 TW = 20.0
+MAX_COLORS = 256
+ALPHA_LEVELS = 16
 
 
 def frame0_placements(body, tags):
@@ -98,42 +108,160 @@ def apply_px(m, x, y):
     return (a * x + c * y + e / TW, b * x + d * y + f / TW)
 
 
-def xform_runs(runs, T_aff, T_tuple):
-    """Transporte contours et matrices de remplissage par T."""
+def apply_tex(m, x, y):
+    """Matrice affine en twips (texel -> twips) : sortie en pixels shape."""
+    a, b, c, d, e, f = m
+    return ((a * x + c * y + e) / TW, (b * x + d * y + f) / TW)
+
+
+def transform_contours(contours, T_aff):
     out = []
-    bitmap_mats = []
-    for f0, f1, ln, contours in runs:
-        new_contours = []
-        for cont in contours:
-            nc = []
-            for seg in cont:
-                if seg[0] == "M":
-                    nc.append(("M", apply_px(T_aff, seg[1][0], seg[1][1])))
-                elif seg[0] == "L":
-                    nc.append(("L", apply_px(T_aff, seg[1][0], seg[1][1]),
-                               apply_px(T_aff, seg[2][0], seg[2][1])))
-                else:
-                    nc.append(("Q", apply_px(T_aff, seg[1][0], seg[1][1]),
-                               apply_px(T_aff, seg[2][0], seg[2][1]),
-                               apply_px(T_aff, seg[3][0], seg[3][1])))
-            new_contours.append(nc)
+    for cont in contours:
+        nc = []
+        for seg in cont:
+            if seg[0] == "M":
+                nc.append(("M", apply_px(T_aff, seg[1][0], seg[1][1])))
+            elif seg[0] == "L":
+                nc.append(("L", apply_px(T_aff, seg[1][0], seg[1][1]),
+                           apply_px(T_aff, seg[2][0], seg[2][1])))
+            else:
+                nc.append(("Q", apply_px(T_aff, seg[1][0], seg[1][1]),
+                           apply_px(T_aff, seg[2][0], seg[2][1]),
+                           apply_px(T_aff, seg[3][0], seg[3][1])))
+        out.append(nc)
+    return out
 
-        def xfill(fill):
-            if fill is None:
-                return None
-            if fill[0] in ("linear", "radial"):
-                kind, mat, focal, stops, spread = fill
-                m2 = R.compose(T_aff, to_aff(mat))
-                return (kind, from_aff(*m2), focal, stops, spread)
-            if fill[0] == "bitmap":
-                m2 = R.compose(T_aff, to_aff(fill[3]))
-                new_mat = from_aff(*m2)
-                bitmap_mats.append((fill[2], new_mat))
-                return ("bitmap", fill[1], fill[2], new_mat)
-            return fill
 
-        out.append((xfill(f0), xfill(f1), ln, new_contours))
-    return out, bitmap_mats
+def silhouette_mask(contours, Ainv, size):
+    """Masque des pixels de la texture couverts par la silhouette.
+
+    `Ainv` ramène les coordonnées shape (px) dans l'espace texture.
+    Remplissage selon la parité de profondeur d'emboîtement."""
+    polys = []
+    for cont in contours:
+        seglist = [s for s in cont if s[0] in ("L", "Q")]
+        pts = [R.apply_affine(Ainv, x * TW, y * TW)
+               for x, y in R.sample_contour(seglist, 16)]
+        if len(pts) >= 3:
+            polys.append(pts)
+    mask = Image.new("L", size, 0)
+    dr = ImageDraw.Draw(mask)
+    for i, pts in enumerate(polys):
+        depth = sum(1 for j, q in enumerate(polys)
+                    if j != i and R.point_in_poly(pts[0], q))
+        dr.polygon(pts, fill=255 if depth % 2 == 0 else 0)
+    return mask
+
+
+def rectangulate(labels):
+    """Rectangles maximaux par fusion verticale de runs horizontaux.
+
+    `labels` : lignes de clefs de remplissage (ou None). Émet
+    (clef, (x0, y0, x1, y1)) en coordonnées pixel."""
+    rects = []
+    active = {}
+    height = len(labels)
+    for y, row in enumerate(labels):
+        new_active = {}
+        x = 0
+        width = len(row)
+        while x < width:
+            key = row[x]
+            if key is None:
+                x += 1
+                continue
+            x0 = x
+            while x < width and row[x] == key:
+                x += 1
+            akey = (x0, x, key)
+            new_active[akey] = active.get(akey) or [x0, y, x, None]
+        for akey, r in active.items():
+            if akey not in new_active:
+                r[3] = y
+                rects.append((akey[2], tuple(r)))
+        active = new_active
+    for akey, r in active.items():
+        r[3] = height
+        rects.append((akey[2], tuple(r)))
+    return rects
+
+
+def vectorize_bitmap_run(fill, contours, T_aff, bitmaps):
+    """Convertit un run à remplissage bitmap en runs vectoriels pleins.
+
+    Les rectangles de couleur constante (issus de la texture
+    quantifiée) sont transportés par P = T ∘ M_source."""
+    _kind, _type, bid, mat = fill
+    img = bitmaps[bid]
+    if img.mode != "RGBA":
+        img = img.convert("RGBA")
+    M = to_aff(mat)
+    P = R.compose(T_aff, M)
+    mask = silhouette_mask(contours, R.invert(M), img.size)
+    width, height = img.size
+    px = img.load()
+    mp = mask.load()
+    masked = Image.new("RGB", (width, height), (0, 0, 0))
+    mpx = masked.load()
+    uniques = set()
+    for yy in range(height):
+        for xx in range(width):
+            if mp[xx, yy] and px[xx, yy][3] > 8:
+                c = px[xx, yy][:3]
+                uniques.add(c)
+                mpx[xx, yy] = c
+    if not uniques:
+        # Texture entièrement transparente (ex. les yeux du mod
+        # source) : silhouette pleine en alpha 0, invisible partout.
+        return [(("solid", (0, 0, 0, 0)), None, None,
+                 transform_contours(contours, T_aff))]
+    q = masked.quantize(colors=min(MAX_COLORS, len(uniques)),
+                        method=Image.MEDIANCUT, dither=Image.NONE)
+    pal = q.getpalette()
+    qp = q.load()
+    labels = []
+    for yy in range(height):
+        row = []
+        for xx in range(width):
+            if mp[xx, yy] and px[xx, yy][3] > 8:
+                ab = int(round(px[xx, yy][3] / 255 * (ALPHA_LEVELS - 1)))
+                r, g, b = pal[qp[xx, yy] * 3:qp[xx, yy] * 3 + 3]
+                a = int(round(ab * 255 / (ALPHA_LEVELS - 1)))
+                row.append((r, g, b, a))
+            else:
+                row.append(None)
+        labels.append(row)
+    groups = {}
+    for rgba, (x0, y0, x1, y1) in rectangulate(labels):
+        corners = [apply_tex(P, x0, y0), apply_tex(P, x1, y0),
+                   apply_tex(P, x1, y1), apply_tex(P, x0, y1)]
+        segs = [("M", corners[0])]
+        segs += [("L", corners[i], corners[(i + 1) % 4]) for i in range(4)]
+        groups.setdefault(rgba, []).append(segs)
+    return [(("solid", rgba), None, None, cs) for rgba, cs in groups.items()]
+
+
+def xform_fill(fill, T_aff):
+    if fill is None or fill[0] == "solid":
+        return fill
+    if fill[0] in ("linear", "radial"):
+        kind, mat, focal, stops, spread = fill
+        return (kind, from_aff(*R.compose(T_aff, to_aff(mat))), focal, stops, spread)
+    raise ValueError(f"remplissage non géré hors vectorisation : {fill[0]}")
+
+
+def convert_runs(sruns, T_aff, bitmaps):
+    out = []
+    vectorized = False
+    for f0, f1, ln, contours in sruns:
+        fill = f0 if f0 is not None else f1
+        if fill is not None and fill[0] == "bitmap":
+            out.extend(vectorize_bitmap_run(fill, contours, T_aff, bitmaps))
+            vectorized = True
+        else:
+            out.append((xform_fill(f0, T_aff), xform_fill(f1, T_aff), ln,
+                        transform_contours(contours, T_aff)))
+    return out, vectorized
 
 
 def main():
@@ -150,22 +278,18 @@ def main():
               if n.endswith("_TechNinja")}
     bitmaps = E.parse_bitmaps(sbody, src["tags"])
 
-    # Corps bruts des tags bitmap source (après le cid u16), recopiés tels quels.
-    bitmap_bodies = {}
-    for t in src["tags"]:
-        if t["type"] in (20, 36):
-            br = R.BitReader(sbody, t["pos"])
-            bid = br.u16()
-            bitmap_bodies[bid] = sbody[br.pos:t["pos"] + t["len"]]
-
-    os.makedirs(os.path.join(OUT, "bitmapdata"), exist_ok=True)
-    manifest = {}
+    os.makedirs(OUT, exist_ok=True)
     rows = []
     for part in sorted(set(sparts) & set(tparts)):
         s_layers = sorted(spl.get(sparts[part], {}).items())
         t_layers = sorted(tpl.get(tparts[part], {}).items())
         for (sd, (scid, smat)), (td, (tcid, tmat)) in zip(s_layers, t_layers):
+            ssh = src["shapes"][scid]
+            tsh = tgt["shapes"][tcid]
+            _c, sbounds, sfills, slines, sruns = E.decode_shape(
+                sbody, ssh["tag"]["pos"], ssh["tag"]["type"])
             T_aff = R.compose(R.invert(to_aff(tmat)), to_aff(smat))
+            special = ""
             if part == "a_WeaponSwordLand":
                 # Cas spécial (vérifié par superposition des silhouettes) :
                 # Commando dessine cette pièce à l'horizontale, TechnoNinja
@@ -182,42 +306,18 @@ def main():
                 rot = (0.0, 1.0, -1.0, 0.0, TW * (cx + cy), TW * (cy - cx))
                 T_aff = R.compose(T_aff, rot)
                 special = "rotation 90° (convention TechnoNinja) + "
-            else:
-                special = ""
-            T_tuple = from_aff(*T_aff)
-            ssh = src["shapes"][scid]
-            tsh = tgt["shapes"][tcid]
-            _c, sbounds, sfills, slines, sruns = E.decode_shape(
-                sbody, ssh["tag"]["pos"], ssh["tag"]["type"])
-            runs, bitmap_mats = xform_runs(sruns, T_aff, T_tuple)
-            svg, _notes = E.shape_to_svg(
-                tcid, tsh["bounds"], [], [], runs,
-                bitmaps=bitmaps, embed=False)
+            runs, vectorized = convert_runs(sruns, T_aff, bitmaps)
+            svg, _notes = E.shape_to_svg(tcid, tsh["bounds"], [], [], runs)
             with open(os.path.join(OUT, f"{tcid}.svg"), "w") as f:
                 f.write(svg)
             tw = (tsh["bounds"][1] - tsh["bounds"][0]) / TW
             th = (tsh["bounds"][3] - tsh["bounds"][2]) / TW
-            kind = "bitmap" if bitmap_mats else "vectoriel"
+            kind = "texture vectorisée" if vectorized else "vectoriel"
             adapt = f"placement exact (réf. Commando), {special}{kind}"
-            if bitmap_mats:
-                bid, mat = bitmap_mats[0]
-                img = bitmaps.get(bid)
-                data_name = f"bitmapdata/{bid}.bin"
-                with open(os.path.join(OUT, data_name), "wb") as f:
-                    f.write(bitmap_bodies[bid])
-                manifest[str(tcid)] = {
-                    "source_bitmap": bid,
-                    "data": data_name,
-                    "w": img.width, "h": img.height,
-                    "matrix": [round(float(v), 6) for v in mat],
-                }
-                adapt += f" bitmap#{bid}"
             rows.append((f"{tcid}.svg", f"Kizaru/{scid}.svg", E.fmt(tw),
                          E.fmt(th), part, adapt))
             print(f"{tcid}.svg : {part} (source {scid}), {kind}")
 
-    with open(os.path.join(OUT, "bitmaps.json"), "w") as f:
-        json.dump(manifest, f, indent=1)
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         wr = csv.writer(f)
         wr.writerow(["fichier (TechnoNinja)", "source du dessin", "width",
