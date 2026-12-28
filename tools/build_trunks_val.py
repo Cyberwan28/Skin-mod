@@ -10,14 +10,18 @@ Principe
 * Le dessin provient du mod Trunks de « Trunks inspi/ » (même personnage,
   Val, donc mêmes poses, mais numérotation et cadre différents car basé
   sur un autre skin de base : Synthwave Val).
-* Pour chaque pièce, le contenu visible du SVG Trunks (bbox rendue,
-  clipping au cadre source inclus) est mis à l'échelle dans le cadre
-  TechnoNinja cible avec une échelle UNIFORME (même facteur en X et Y,
-  proportions préservées — aucun étirement) et centré dans le cadre.
-  Le contenu source est conservé tel quel (paths, dégradés) dans un
-  <g> englobant qui applique l'échelle — les dégradés userSpaceOnUse
-  restent donc alignés. (Une échelle X/Y indépendante étirerait le
-  dessin assemblé en jeu : vu et corrigé après le test v1.1.0.)
+* Pour chaque pièce, le dessin source est conservé **tel quel**
+  (paths, dégradés, échelle 1) et placé dans le cadre TechnoNinja en
+  alignant les **pivots** (l'origine du rig, `<g>` des exports FFDec) :
+  les deux skins sont le même personnage (Val), mêmes poses, même
+  échelle d'authoring — les proportions et l'assemblage d'origine sont
+  ainsi préservés exactement. Le contenu peut déborder du cadre cible
+  (certaines pièces TechnoNinja sont rognées plus serré) : dans le
+  SWF, Flash dessine au-delà des bornes, rien n'est perdu ; seul
+  l'aperçu SVG rogne au cadre.
+  Historique : remplir le cadre par échelle X/Y indépendante étire le
+  personnage (v1.0/v1.1.0) ; centrer à échelle uniforme min-fit
+  rétrécit les pièces et casse l'assemblage relatif (v1.1.1).
 * Une seule palette est utilisée : la 1re couleur en haut à gauche du
   visuel (cheveux lilas, veste violette Capsule Corp, sangle bleue,
   pantalon noir, bottes dorées, peau hâlée, yeux cyan) et, pour l'épée,
@@ -313,6 +317,17 @@ def svg_size(text):
     return w, h
 
 
+def pivot_of(text):
+    """Pivot (origine du rig) d'un export FFDec : la translation du
+    `<g>` englobant, en coordonnées canvas. (0, 0) si absent."""
+    m = re.search(r'<g transform="matrix\(([^)]+)\)">', text)
+    if not m:
+        return (0.0, 0.0)
+    parts = [float(v.strip()) for v in m.group(1).split(",")]
+    assert parts[0] == parts[3] == 1.0 and parts[1] == parts[2] == 0.0, parts
+    return (parts[4], parts[5])
+
+
 def visible_bbox(text):
     """BBox du contenu visible : points des paths (transform du <g>
     inclus), clippés au rectangle du cadre [0..W]x[0..H]."""
@@ -374,21 +389,19 @@ def main():
         inner = src_text[svg_end: src_text.rindex("</svg>")]
         inner = recolor(inner, cat, target).strip()
 
-        # Échelle UNIFORME bbox visible source -> cadre cible :
-        # même facteur en X et Y (proportions préservées, aucun
-        # étirement), contenu centré dans le cadre, jamais rogné.
-        bx0, by0, bx1, by1 = visible_bbox(src_text)
-        sx_fill = tw / (bx1 - bx0) if bx1 > bx0 else 1.0
-        sy_fill = th / (by1 - by0) if by1 > by0 else 1.0
-        s = min(sx_fill, sy_fill)
-        tx = (tw - (bx1 - bx0) * s) / 2 - bx0 * s
-        ty = (th - (by1 - by0) * s) / 2 - by0 * s
+        # Alignement par le pivot à échelle 1 (voir docstring) :
+        # le dessin source garde ses coordonnées d'origine du rig ;
+        # le wrapper translate simplement l'origine source sur
+        # l'origine cible.
+        ps = pivot_of(src_text)
+        pt = pivot_of(techno_text)
+        tx, ty = pt[0] - ps[0], pt[1] - ps[1]
 
         svg_tag = re.search(r"<svg[^>]*>", techno_text).group(0)
         out_text = (
             '<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n'
             f"{svg_tag}\n"
-            f'  <g transform="matrix({fmt(s)}, 0.0, 0.0, {fmt(s)}, '
+            f'  <g transform="matrix(1.0, 0.0, 0.0, 1.0, '
             f'{fmt(tx)}, {fmt(ty)})">\n'
             f"    {inner}\n"
             "  </g>\n"
@@ -396,7 +409,7 @@ def main():
         )
         open(os.path.join(OUT, target), "w").write(out_text)
         rows.append((target, origin, tw_s, th_s, cat,
-                     f"échelle uniforme {s:.4f} (centré)"))
+                     "pivot aligné, échelle 1"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)

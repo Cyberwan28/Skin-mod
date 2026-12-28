@@ -565,6 +565,14 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients):
     pivot = (-orig_bounds_twips[0] / TW, -orig_bounds_twips[2] / TW)
     bounds_rect_px = (orig_bounds_twips[0] / TW, orig_bounds_twips[1] / TW,
                       orig_bounds_twips[2] / TW, orig_bounds_twips[3] / TW)
+    # Les pièces sont alignées par le pivot à échelle 1 : le dessin
+    # peut légitimement déborder du cadre d'origine (rognage plus
+    # serré sur certaines pièces TechnoNinja) et Flash dessine au-delà
+    # des bornes. On ne rogne donc que les points très éloignés
+    # (artefacts d'export), au-delà d'un cadre élargi d'une fois la
+    # taille du canevas de chaque côté.
+    clip_rect_px = (bounds_rect_px[0] - width - 20, bounds_rect_px[1] + width + 20,
+                    bounds_rect_px[2] - height - 20, bounds_rect_px[3] + height + 20)
     spread_map = {"pad": 0, "reflect": 1, "repeat": 2}
 
     # --- styles de remplissage (dédup) ---
@@ -651,18 +659,19 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients):
                     else:
                         rev.append(("Q", seg[3], seg[2], seg[1]))
                 contours[i] = rev
-        # Clipping si le contour dépasse les bornes d'origine
+        # Clipping uniquement pour les contours partant très loin
+        # (artefacts) ; le débordement légitime du cadre est conservé.
         result = []
         for segs in contours:
             poly = sample_contour(segs)
-            outside = any(x < bounds_rect_px[0] - 0.02 or x > bounds_rect_px[1] + 0.02 or
-                          y < bounds_rect_px[2] - 0.02 or y > bounds_rect_px[3] + 0.02
+            outside = any(x < clip_rect_px[0] or x > clip_rect_px[1] or
+                          y < clip_rect_px[2] or y > clip_rect_px[3]
                           for x, y in poly)
             if not outside:
                 result.append(segs)
             else:
                 clipped = clip_polygon(poly[:-1] if len(poly) > 1 and poly[0] == poly[-1] else poly,
-                                       bounds_rect_px)
+                                       clip_rect_px)
                 if len(clipped) >= 3:
                     lsegs = [("L", clipped[i], clipped[(i + 1) % len(clipped)])
                              for i in range(len(clipped))]
