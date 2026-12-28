@@ -1,0 +1,41 @@
+fichier,shape_id,sprites,dimensions_px,nb_paths,remplissages,notes
+1.svg,1,a_Hair_Commando,83x85,1,bitmap,bitmap#3 (83x85)
+4.svg,4,a_EyesTurn_Commando,38.85x28.6,1,bitmap,bitmap#6 (90x103)
+7.svg,7,a_EyesKO_Commando,23.4x29.35,1,bitmap,bitmap#9 (90x103)
+10.svg,10,a_EyesHit_Commando,21.25x28.6,1,bitmap,bitmap#12 (90x103)
+13.svg,13,a_EyesDown_Commando,21.4x28.6,1,bitmap,bitmap#15 (90x103)
+16.svg,16,a_EyesAngry_Commando,21.3x28.65,1,bitmap,bitmap#18 (90x103)
+19.svg,19,a_Eyes_Commando,21.4x28.6,1,bitmap,bitmap#21 (90x103)
+22.svg,22,a_WeaponSword_Commando,36.4x214.95,1,bitmap,bitmap#24 (36x214)
+25.svg,25,a_Jaw_Commando,56.5x62,1,bitmap,bitmap#27 (56x62)
+28.svg,28,a_ForearmAway2_Commando,32.65x23.7,1,bitmap,bitmap#30 (32x23)
+31.svg,31,a_ForearmAway_Commando,32.65x24.1,1,bitmap,bitmap#33 (32x23)
+34.svg,34,a_Forearm2_Commando,41.95x26.7,1,bitmap,bitmap#36 (41x26)
+37.svg,37,a_Forearm_Commando,42.5x26.75,1,bitmap,bitmap#39 (41x26)
+40.svg,40,a_ShinSideStraight_Commando,32.1x45.85,1,bitmap,bitmap#42 (32x45)
+43.svg,43,a_ShinSideBend_Commando,30.75x45.85,1,bitmap,bitmap#45 (32x45)
+46.svg,46,a_ShinSide_Commando,32.1x45.85,1,bitmap,bitmap#48 (32x45)
+49.svg,49,a_ShinFrontAngle_Commando,35.35x49.45,1,bitmap,bitmap#51 (35x49)
+52.svg,52,a_ShinBack_Commando,34.5x44.55,1,bitmap,bitmap#54 (34x44)
+55.svg,55,a_WeaponSwordLand_Commando,146.95x37,1,bitmap,bitmap#57 (36x214)
+58.svg,58,a_Shin_Commando,35.35x49.45,1,bitmap,bitmap#60 (35x49)
+61.svg,61,a_Waist1_Commando,26.7x21.7,1,bitmap,bitmap#63 (26x21)
+64.svg,64,a_Leg1_Commando,17.6x29.7,1,bitmap,bitmap#66 (17x29)
+67.svg,67,a_Foot1Side_Commando,22.1x11.4,1,bitmap,bitmap#69 (24x12)
+70.svg,70,a_Foot1Bent_Commando,25x12.5,1,bitmap,bitmap#72 (24x12)
+73.svg,73,a_Foot1_Commando,24.15x12.5,1,bitmap,bitmap#75 (24x12)
+76.svg,76,a_Torso2Back_Commando,27.55x33.1,1,bitmap,bitmap#78 (27x33)
+79.svg,79,a_Torso2_Commando,27.6x32.45,1,bitmap,bitmap#81 (27x32)
+82.svg,82,a_Torso1Back_Commando,45.2x51.2,1,bitmap,bitmap#84 (45x51)
+85.svg,85,a_Torso1_Commando,47.8x69.25,1,bitmap,bitmap#87 (47x69)
+88.svg,88,a_Shoulder1_Commando,22.85x16.7,1,bitmap,bitmap#90 (22x16)
+91.svg,91,a_Arm1_Commando,18.45x38.1,1,bitmap,bitmap#93 (18x38)
+94.svg,94,a_MouthWarCry_Commando,24.35x12.1,2,solid,
+96.svg,96,a_MouthSmile_Commando,21.85x8,1,solid,
+98.svg,98,a_MouthKO_Commando,13.35x1.85,1,solid,
+100.svg,100,a_MouthHit_Commando,21.85x6.25,2,solid,
+102.svg,102,a_MouthGrowl_Commando,17.75x3.05,1,solid,
+104.svg,104,a_MouthBlow_Commando,6.55x10.4,1,solid,
+106.svg,106,a_WeaponSwordAttack_Commando,39.55x217.95,1,bitmap,bitmap#108 (36x214)
+109.svg,109,a_Mouth_Commando,18.2x2.5,1,solid,
+111.svg,111,a_HairBack_Commando,78.7x97.9,1,bitmap,bitmap#113 (78x97)
