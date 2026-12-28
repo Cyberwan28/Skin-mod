@@ -300,6 +300,109 @@ PLACEMENT_OFFSETS = {
 }
 
 
+def apply_surgery(inner, target, src_path):
+    """Chirurgies ciblées validées sur les rendus en jeu :
+
+    - 737.svg (cou) : suppression des mini-paths sombres de la zone
+      du cou (collier/gribouillis qui rendent comme un trou flou
+      sur le cou en jeu, `mod result 7.png`).
+    - 149.svg (oreille) : épaississement des aplats noirs internes
+      de l'oreille par offset polygonal (+0,55 px), pour que le
+      détail reste lisible à la taille d'affichage en jeu (en
+      result 7, il se perd en un aplat flou). NB : une première
+      tentative par homothétie était boguée (un « M » par segment)
+      et a été retirée ; ici le contour est réémis en polyline
+      fermée unique.
+
+    Décisions prises sur les contours parsés (coordonnées canvas
+    source) ; l'opération se fait par index d'élément <path> dans
+    le texte. Retourne (texte, modifié?)."""
+    if target not in ("737.svg", "149.svg") or not src_path:
+        return inner, False
+    try:
+        import replace_shapes_in_swf as enc
+    except Exception as e:  # pragma: no cover
+        print(f"attention: chirurgie ignorée pour {target} ({e})")
+        return inner, False
+    _w, _h, _grads, paths = enc.parse_svg_shapes(src_path)
+    elems = list(re.finditer(r"<path\b[^>]*?(?:/>|>)", inner, flags=re.S))
+    if len(elems) != len(paths):
+        print(f"attention: {target} : {len(elems)} paths texte vs "
+              f"{len(paths)} parsés, chirurgie ignorée")
+        return inner, False
+
+    def bbox(p):
+        xs, ys = [], []
+        for segs in p["contours"]:
+            for seg in segs:
+                for pt in seg[1:]:
+                    xs.append(pt[0])
+                    ys.append(pt[1])
+        return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+    def offset_polygon(pts, k):
+        """Élargit un polygone fermé de k px (offset vers l'extérieur,
+        normales lissées). Le signe est choisi pour augmenter l'aire."""
+        n = len(pts)
+        if n < 3:
+            return pts
+
+        def area(P):
+            return abs(sum(P[i][0] * P[(i + 1) % n][1]
+                           - P[(i + 1) % n][0] * P[i][1] for i in range(n))) / 2
+
+        def shifted(sign):
+            out = []
+            for i in range(n):
+                x0, y0 = pts[(i - 2) % n]
+                x1, y1 = pts[(i + 2) % n]
+                dx, dy = x1 - x0, y1 - y0
+                L = (dx * dx + dy * dy) ** 0.5 or 1.0
+                nx, ny = -dy / L * sign, dx / L * sign
+                out.append((pts[i][0] + nx * k, pts[i][1] + ny * k))
+            return out
+
+        p_plus, p_minus = shifted(1), shifted(-1)
+        return p_plus if area(p_plus) >= area(p_minus) else p_minus
+
+    out = inner
+    changed = False
+    for idx in range(len(paths) - 1, -1, -1):
+        p = paths[idx]
+        b = bbox(p)
+        if b is None:
+            continue
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        bw, bh = b[2] - b[0], b[3] - b[1]
+        elem = elems[idx]
+        if target == "737.svg":
+            if (p["fill"] in ("#08090d", "#161221", "#392d8d")
+                    and 10 <= cx <= 34 and 30 <= cy <= 52
+                    and bw < 6 and bh < 7):
+                out = out[:elem.start()] + out[elem.end():]
+                changed = True
+        else:  # 149.svg : détail interne noir de l'oreille
+            if (p["fill"] == "#000000" and cx < 26 and 4 < cy < 60
+                    and bw < 24 and bh < 44):
+                inv = enc.invert(p["transform"])
+                dparts = []
+                for segs in p["contours"]:
+                    pts = enc.sample_contour(segs, 24)
+                    if len(pts) > 1 and pts[0] == pts[-1]:
+                        pts = pts[:-1]
+                    pts = offset_polygon(pts, 0.55)
+                    dd = ""
+                    for j, pt in enumerate(pts):
+                        x, y = enc.apply_affine(inv, pt[0], pt[1])
+                        dd += (f"{'M' if j == 0 else 'L'}{fmt(x)} {fmt(y)} ")
+                    dparts.append(dd + "Z")
+                new_elem = re.sub(r'd="[^"]*"', f'd="{"".join(dparts)}"',
+                                  elem.group(0), count=1)
+                out = out[:elem.start()] + new_elem + out[elem.end():]
+                changed = True
+    return out, changed
+
+
 def recolor(svg_text, cat, target=""):
     mapping = dict(COMMON)
     mapping.update(CATEGORY_MAPS.get(cat, {}))
@@ -455,6 +558,9 @@ def main():
         svg_end = re.search(r"<svg[^>]*>", src_text).end()
         inner = src_text[svg_end: src_text.rindex("</svg>")]
         inner = recolor(inner, cat, target).strip()
+        inner, surg_changed = apply_surgery(
+            inner, target,
+            os.path.join(TRUNKS, source_name) if source_name else None)
 
         # Transposition exacte (voir docstring + PLACEMENT_OFFSETS) :
         # p_cible = p_source + offset, échelle 1. Le <g> interne de
@@ -495,8 +601,9 @@ def main():
         open(os.path.join(OUT, target), "w").write(out_text)
         rot_note = f", tourné {angle}°" if angle else ""
         off_note = f", offset sprite ({odx:g}, {ody:g})" if (odx or ody) else ""
+        surg_note = ", chirurgie cou/oreille (v1.1.7)" if surg_changed else ""
         rows.append((target, origin, tw_s, th_s, cat,
-                     f"placement exact (réf. Synth01), échelle 1{rot_note}{off_note}"))
+                     f"placement exact (réf. Synth01), échelle 1{rot_note}{off_note}{surg_note}"))
 
     with open(os.path.join(OUT, "mapping.csv"), "w", newline="") as f:
         w = csv.writer(f)

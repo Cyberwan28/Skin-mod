@@ -74,6 +74,11 @@ cadre.
 > Synth01 fourni) — frange/yeux/bouche/corps aux positions du
 > skin source, sourcils foncés. (`../mod result 6.png` : frange
 > relevée trop haut avec trou bleu sur le front, sourcils pâles.)
+> v1.1.7 (retour sur `../mod result 7.png`) : deux retouches
+> locales uniquement — cou (737) : suppression des mini-traits
+> sombres du col qui se réduisaient en un « trou flou » sur la
+> peau ; oreille (149) : épaississement de +0,55 px des aplats
+> noirs internes, qui se perdaient à la taille d'affichage en jeu.
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 
