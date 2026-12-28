@@ -26,18 +26,25 @@ une aura, mais bleue au lieu du rose synthwave du mod source.
 Les pièces de `../TechnoNinja/` et de `../Trunks inspi/` sont les mêmes
 poses de Val (même personnage, même ordre d'export), mais le mod Trunks
 source est basé sur un **autre skin** (Synthwave Val) : numéros et cadres
-différents. Chaque pièce Trunks a donc été recadrée dans le cadre exact
-de la pièce TechnoNinja correspondante, avec une **échelle uniforme**
-(même facteur en X et en Y : les proportions du dessin d'origine sont
-préservées, aucun étirement) et un centrage dans le cadre — le contenu
-ne déborde jamais, il peut laisser de petites marges transparentes
-quand les proportions diffèrent.
+différents. Chaque pièce Trunks est donc placée dans le cadre de la
+pièce TechnoNinja correspondante en **alignant les pivots** (l'origine
+du rig des exports FFDec) à **échelle 1** : les deux skins sont le
+même personnage (Val), mêmes poses, même échelle d'authoring — le
+dessin source est conservé tel quel, proportions et assemblage
+d'origine préservés (vérifié : à échelle 1, les bords du contenu
+source s'alignent sur ceux de la cible au pixel près sur les pièces
+dont les pivots sont directement comparables). Le contenu peut
+déborder du cadre TechnoNinja (rognage plus serré sur certaines
+pièces) : dans le SWF, Flash dessine au-delà des bornes — rien n'est
+perdu en jeu ; seul l'aperçu SVG rogne au cadre.
 
-> Correction v1.1.1 : la première version appliquait une échelle X et Y
-> indépendantes pour « remplir » le cadre — le personnage assemblé en
-> jeu apparaissait étiré verticalement (facteurs jusqu'à 1,57 sur le
-> torse, vu dans `../mod result.png`). L'échelle uniforme corrige ce
-> défaut.
+> Historique des corrections : v1.0/v1.1.0 remplissaient le cadre par
+> une échelle X/Y indépendante → personnage étiré verticalement en jeu
+> (`../mod result.png`, facteurs jusqu'à 1,57). v1.1.1 centrait à
+> échelle uniforme réduite (min-fit) → pièces rétrécies par des
+> facteurs différents, assemblage cassé (visage trop long sous la
+> coupe, personnage étroit — `../mod result 2.png`). v1.1.2 aligne par
+> le pivot à échelle 1, comme le rig d'origine des deux skins.
 
 Le détail pièce par pièce est dans [`mapping.csv`](mapping.csv).
 
@@ -76,7 +83,8 @@ l'alignement des sprites d'origine est conservé.
 [`../tools/replace_shapes_in_swf.py`](../tools/replace_shapes_in_swf.py)
 réécrit le SWF directement (bibliothèque standard Python uniquement,
 ni FFDec ni Java requis) : chaque `<numero>.svg` remplace le
-DefineShape du même numéro, **pivot et bornes d'origine conservés**,
+DefineShape du même numéro, **pivot d'origine conservé** (bornes
+élargies au besoin pour contenir le dessin complet),
 les autres tags sont recopiés octet par octet, et le fichier produit
 est relu et décodé en vérification finale.
 
