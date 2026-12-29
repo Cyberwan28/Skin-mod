@@ -314,7 +314,6 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     bw = R.BitWriter()
     bw.write(nfb, 4)
     bw.write(0, 4)
-    state0 = state1 = 0
 
     def flush_bits():
         content.extend(bw.to_bytes())
@@ -323,32 +322,41 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     for f0idx, f1idx, contours in runs:
         t0, t1 = f0idx or 0, f1idx or 0
         for segs in contours:
-            need_reset = (t0 == 0 and state0 != 0) or (t1 == 0 and state1 != 0)
-            set0 = (t0 != 0 and (t0 != state0 or need_reset))
-            set1 = (t1 != 0 and (t1 != state1 or need_reset))
+            # Record A : NewStyles PUR (aucun index, aucun moveTo),
+            # comme les shapes Flash IDE du mod source. Le moteur
+            # semble regrouper/peindre par frontière NewStyles et
+            # mal traiter les records combinés NewStyles+index
+            # (dents transparentes dans les cheveux, capture 19) :
+            # on imite donc la structure source à l'identique —
+            # un groupe par contour, état toujours explicite.
+            bw.write(0, 1)  # typeFlag
+            bw.write(1, 1)  # newStyles
+            bw.write(0, 1)  # lineStyle
+            bw.write(0, 1)  # fillStyle1
+            bw.write(0, 1)  # fillStyle0
+            bw.write(0, 1)  # moveTo
+            flush_bits()
+            content += fill_bytes
+            content.append(0)
+            bw.write(nfb, 4)
+            bw.write(0, 4)
+            # Record B : fills du contour + moveTo
             first = segs[0][1]
             mx, my = int(round(first[0] * R.TW)), int(round(first[1] * R.TW))
             mb = max(R.signed_bits_needed(mx), R.signed_bits_needed(my), 1)
             bw.write(0, 1)  # typeFlag
-            bw.write(1 if need_reset else 0, 1)  # newStyles
+            bw.write(0, 1)  # newStyles
             bw.write(0, 1)  # lineStyle
-            bw.write(1 if set1 else 0, 1)  # fillStyle1 (ordre du fil)
-            bw.write(1 if set0 else 0, 1)  # fillStyle0
+            bw.write(1 if t1 else 0, 1)  # fillStyle1 (ordre du fil)
+            bw.write(1 if t0 else 0, 1)  # fillStyle0
             bw.write(1, 1)  # moveTo
             bw.write(mb, 5)
             bw.write_signed(mx, mb)
             bw.write_signed(my, mb)
-            if set0:
+            if t0:
                 bw.write(t0, nfb)
-            if set1:
+            if t1:
                 bw.write(t1, nfb)
-            if need_reset:
-                flush_bits()
-                content += fill_bytes
-                content.append(0)
-                bw.write(nfb, 4)
-                bw.write(0, 4)
-            state0, state1 = t0, t1
             cur = (mx, my)
             for seg in segs[1:]:
                 if seg[0] == 'L':
@@ -489,7 +497,10 @@ def main():
         elif cid in _SWORDS:
             rgbs, runs = transplant_runs(JJK, 212, target_bbox(cid, 'all'), tb,
                                          mode='fit', pad=True)
-        elif cid in B.GLOVE_CIDS:
+        elif cid in B.GLOVE_CIDS or cid in (1530, 1532, 1534):
+            # 1530/1532/1534 : variantes gant sombres oubliees par la
+            # liste historique (capture 19 : gant gauche bleu = shape
+            # non remappee dont les fills sentinel sont recolores).
             rgbs, runs = glove_runs(cid)
         else:
             continue
