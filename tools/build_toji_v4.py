@@ -192,7 +192,8 @@ def mouth_filter(contour, fill_rgb, ymin_px, h_px):
 # ----------------------------------------------------------------------
 def transplant_runs(src_path, src_cid, dst_bbox, target_bounds_twips,
                     mode='fill', v_anchor='top', contour_filter=None,
-                    recolor=None, pad=False, flip_small_positive=False):
+                    recolor=None, pad=False, flip_small_positive=False,
+                    dy=0.0):
     _tag, bounds, fills, runs = decode(src_path, src_cid)
     ymin_px = bounds[2] / R.TW
     h_px = (bounds[3] - bounds[2]) / R.TW
@@ -257,7 +258,7 @@ def transplant_runs(src_path, src_cid, dst_bbox, target_bounds_twips,
     by = target_bounds_twips[2] / R.TW
 
     def fn(x, y):
-        return (x * sx + tx + bx, y * sy + ty + by)
+        return (x * sx + tx + bx, y * sy + ty + by + dy)
 
     seed = [resolve(f) for f in fills]
     if pad:
@@ -432,8 +433,11 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
 # ----------------------------------------------------------------------
 _SIMPLE = [
     (149, 214, 'fill', {'recolor': JAW_MAP}),
-    (980, 264, 'uniform-w', {'v_anchor': 'top', 'inset': 0.05, 'flip': True}),
-    (948, 262, 'uniform-w', {'v_anchor': 'top'}),
+    # Cheveux baissés de +5 (capture 23 : frange trop haute sur le
+    # crâne ; pointes à -35.9, sourcils à -29.7 -> écart visé ~1.2).
+    # Avant et arrière ensemble pour garder l'alignement latéral.
+    (980, 264, 'uniform-w', {'v_anchor': 'top', 'inset': 0.05, 'flip': True, 'dy': 5.0}),
+    (948, 262, 'uniform-w', {'v_anchor': 'top', 'dy': 5.0}),
     (737, 254, 'fill', {}),
     (705, 252, 'fill', {}),
     (673, 250, 'fill', {'recolor': DARK_MAP}),
@@ -503,7 +507,8 @@ def main():
                 JJK, src, bb, tb, mode=mode,
                 v_anchor=opts.get('v_anchor', 'top'),
                 recolor=opts.get('recolor'),
-                flip_small_positive=opts.get('flip', False))
+                flip_small_positive=opts.get('flip', False),
+                dy=opts.get('dy', 0.0))
             if opts.get('brassard'):
                 # sangle sombre : contours bonus depuis les contours
                 # transplantés (bande découpée sur la silhouette)
