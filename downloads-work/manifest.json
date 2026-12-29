@@ -126,6 +126,17 @@
         "bones/Bones_Sword.swf",
         "bones/Bones_Unarmed.swf"
       ]
+    },
+    {
+      "file": "black-light-sword-current-base-TRIAL.zip",
+      "bytes": 5752484,
+      "sha256": "b584e0730c73fbfd27712d73bb02d472468d7fedf29d40b7e91327c8b071dc2d",
+      "contents": [
+        "README.txt",
+        "bones/Bones_Sword.swf",
+        "selection.json",
+        "validation.json"
+      ]
     }
   ],
   "source_and_protected_sha256": {
@@ -133,7 +144,8 @@
     "Mod a faire/Fichier modifier a adapter/dash/SFX_1.swf": "eb84fce4ab91eb9b2347056f1638919d84fe83ae738fac2dcbec9b9033adf3e8",
     "Mod a faire/Fichier modifier a adapter/brawlhalla_black_hit_fx/Brawlhalla Black Hit FX/SFX_1.swf": "a741b448d670a84b13cf5a764a3d4da8b01d13ab1d318b0e85c77b50e6506f3e",
     "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/SFX_KO.swf": "1ef742a5d1c5cb8ed2aeb26f47cb081909bf0c8d8d5f69fcceec58e1aadcc029",
-    "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/sounds/Sound.swf": "fb16590a7b819d2357383dbbb0af6ba2899d6480b5f145ad71a8b5d124b35849"
+    "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/sounds/Sound.swf": "fb16590a7b819d2357383dbbb0af6ba2899d6480b5f145ad71a8b5d124b35849",
+    "Mod a faire/Fichiers du jeu de base/bones/Bones_Sword.swf": "eb6b781a702dc0996a5b7e43c88bd1b6de5c882e225de692d9be4c72a9fed407"
   },
   "validation": "validation.json",
   "notes": [
@@ -148,6 +160,7 @@
     "all-five-mods-COMPLETE-TEST.zip is a complete five-mod test bundle using the final files from the five existing releases.",
     "Shared SFX_1 and Bones_Fists/Bones_Sword final blobs are included once; no new merge was performed for the bundle.",
     "KO sounds/Sound.swf is included read-only from the preserved banned_ko-effect_07c1f folder.",
-    "blacklight-sword-fists-unarmed-TEST.zip isolates only Black Light Sword, Fists and Unarmed; Unarmed is identical to base."
+    "blacklight-sword-fists-unarmed-TEST.zip isolates only Black Light Sword, Fists and Unarmed; Unarmed is identical to base.",
+    "black-light-sword-current-base-TRIAL.zip is a separate current-base Sword color-only trial: 9 candidate effects, 50 shapes, 208 darker RGB records; Fists, Unarmed and RainbowVal are excluded; no installation or gameplay validation."
   ]
 }

@@ -9,6 +9,7 @@
 - `black-hit-dash-gold-combined-TRIALS.zip` — **COMBINÉ POUR TEST** : Black Hit hybride dash + Dash Gold sélectif ou générique. Choisir une seule variante `SFX_1.swf`. Voir `review_black_hit/combined/`.
 - `dash-gold-TRIALS.zip` — deux essais Gold pour `SFX_1.swf` : générique (83 couleurs) et sélectif (63 couleurs, 20 conservés). Voir `review_dash/REVIEW.md`.
 - `black-light-dry-run-TRIAL.zip` — sept dry-run Black Light sur les `Bones` (82 effets, 240 shapes, 712 couleurs). Voir `review_black_light/REVIEW.md`.
+- `black-light-sword-current-base-TRIAL.zip` — **NOUVEL ESSAI Sword current-base, couleurs uniquement** : 9 effets `candidate`, 50 shapes, 208 couleurs assombries. Fists et Unarmed sont exclus car aucune correction current-base sûre n'a été établie. Voir `review_black_light/CORRECTION_TRIAL.md`. Trial non approuvé, non installé et non validé en jeu.
 - `black-hit-provisional-TRIAL.zip` — **DO NOT INSTALL** : expérience générique de silhouette, pas une adaptation fidèle de l'ancien mod. Voir `review_black_hit/REVIEW.md` et les planches incluses.
 - `black-hit-coherent-TRIALS.zip` — **À TESTER UNIQUEMENT** : candidat hybride cohérent pour les variantes base et dash. Six effets, formes vectorielles anciennes transférées sélectivement et recoloration des formes actuelles lorsque nécessaire. Voir `review_black_hit/hybrid/` et les planches incluses.
 
