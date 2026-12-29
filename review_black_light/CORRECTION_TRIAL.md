@@ -2,6 +2,8 @@
 
 **Statut : trial de revue uniquement. Aucun fichier de jeu n'a été installé ou modifié. Aucune validation en jeu.**
 
+> Note : cet archive est volontairement limitée au Sword. Un essai distinct `black-light-fists-unarmed-current-base-TRIAL.zip` a ensuite été produit pour les attaques de base Fists et Unarmed ; consulte `FISTS_UNARMED_TRIAL.md`. Les exclusions ci-dessous décrivent donc le périmètre de cette archive Sword, pas l'absence totale d'essai Fists/Unarmed.
+
 ## Archive
 
 `downloads-work/black-light-sword-current-base-TRIAL.zip`
@@ -40,18 +42,12 @@ Seuls les octets RGB des shapes sélectionnées sont changés. Les contours, la 
 
 Ces contrôles sont structurels, **pas une validation visuelle en jeu**.
 
-## Pourquoi Fists et Unarmed ne sont pas inclus
+## Fists et Unarmed — hors de cette archive Sword
 
-### Fists
+Les diagnostics initiaux ne trouvaient pas de correspondance locale assez sûre pour inclure Fists ou Unarmed dans le trial Sword de recoloration. Cette archive ne les contient donc toujours pas. Un essai séparé, fondé sur une allowlist explicite de noms `SymbolClass` et sur la recréation des définitions old manquantes, a ensuite été produit : voir `FISTS_UNARMED_TRIAL.md` et `fists_unarmed_validation.json`.
 
-La comparaison frame/depth avec le parseur complet ne trouve aucun sprite commun dont la source old soit sensiblement plus sombre que la base actuelle. Les sprites sombres propres à l'ancienne version ont des noms différentes (`MOD`, `ADD…`, anciens préfixes) et ne donnent pas de correspondance géométrique exacte suffisamment fiable pour une transplantation ou une recoloration sûre. Plusieurs noms du fichier actuel sont seulement des entrées `SymbolClass`, sans sprite local à patcher.
-
-Aucun candidat Fists n'est donc affirmé corrigé. Une sélection explicite d'effets actuels reste nécessaire.
-
-### Unarmed
-
-La base actuelle contient 7 tags, **0 shape et 0 sprite local**, 343 noms `SymbolClass` et une `DefineBinaryData`. La source old contient 88 tags, 60 shapes et 21 sprites avec des identifiants incompatibles. Il n'existe donc pas de shape current-base à recolorer sans importer une structure ancienne. Le prototype de remappe n'est pas inclus.
+Cet essai distinct ne rend pas le trial Sword plus complet et ne constitue pas une validation que tous les effets du mod fonctionnent en jeu. Les sources et les effets non sélectionnés restent hors périmètre.
 
 ## Suite nécessaire
 
-Pour élargir l'essai, il faut soit des noms exacts d'effets Fists actuellement présents à approuver, soit une décision explicite sur une adaptation structurelle Unarmed distincte. Ne pas utiliser ce trial comme preuve que le mod complet fonctionne en jeu.
+Tester sur une copie le nouvel archive Fists + Unarmed et vérifier le rendu ainsi que le chargement en jeu. Ne pas utiliser l'un ou l'autre trial comme preuve que le mod complet fonctionne sans cette validation.

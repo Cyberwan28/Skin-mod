@@ -1736,9 +1736,83 @@
       "selected_color_changes_not_darker": 0
     },
     "excluded_scope": [
-      "Fists: no safe current-base mapping established",
-      "Unarmed: current base has no local shapes/sprites; only SymbolClass and DefineBinaryData",
+      "Fists and Unarmed are excluded from this Sword-only archive; see black_light_fists_unarmed_current_base_trial",
       "RainbowVal: not merged or changed"
     ]
+  },
+  "black_light_fists_unarmed_current_base_trial": {
+    "status": "review-only structural trial; not approved, installed, or gameplay validated",
+    "archive": {
+      "file": "black-light-fists-unarmed-current-base-TRIAL.zip",
+      "bytes": 6508200,
+      "sha256": "d5c6ae9afb00b6dd76039c3ec3934f35cbefb8ba788dff9ebf7d1e1c6f676319",
+      "contents": [
+        "README.txt",
+        "selection.json",
+        "bones/Bones_Fists.swf",
+        "bones/Bones_Unarmed.swf",
+        "validation.json"
+      ]
+    },
+    "files": [
+      {
+        "label": "Fists",
+        "source": "Mod a faire/Fichiers du jeu de base/bones/Bones_Fists.swf",
+        "source_sha256": "11010d3e04dd83b323ee16de150256d9accb59562eeff6539115618dc9c7caec",
+        "old_source": "Mod a faire/Fichier modifier a adapter/black_light_attacks_v003/black_light_attacks_v0.0.3/bones/Bones_Fists.swf",
+        "old_source_sha256": "9ee74e0e39ccb860b34c10af7b767d323bf37428e5e271c0ccc95abe4db2c0f2",
+        "output_sha256": "c5b4d34f1ef79614143b0cbb86e92ef2de40cc4ff0f7c3c1ef9d8289f47a3560",
+        "imported_sprites": 15,
+        "local_recolored_sprites": 4,
+        "selected_shapes": 69,
+        "rgb_records_changed": 113,
+        "rgb_records_examined": 193,
+        "output_tags": 2920,
+        "output_shapes": 2464,
+        "output_sprites": 444
+      },
+      {
+        "label": "Unarmed",
+        "source": "Mod a faire/Fichiers du jeu de base/bones/Bones_Unarmed.swf",
+        "source_sha256": "cc2a1b16e9ac25eb15815caea40b4c9fcd077e2d7c859c40a85ab7b1f66cfa73",
+        "old_source": "Mod a faire/Fichier modifier a adapter/black_light_attacks_v003/black_light_attacks_v0.0.3/bones/Bones_Unarmed.swf",
+        "old_source_sha256": "7202ce7abecb3bc22adbf89a40724ba5c84731e2785c5aa786d35b2291da2213",
+        "output_sha256": "8e245ca811edeadc5004f5e44a045dedfc261a2b6fc8359ac2c5cdea63db018c",
+        "imported_sprites": 18,
+        "local_recolored_sprites": 0,
+        "selected_shapes": 49,
+        "rgb_records_changed": 16,
+        "rgb_records_examined": 148,
+        "output_tags": 74,
+        "output_shapes": 49,
+        "output_sprites": 18
+      }
+    ],
+    "validation": {
+      "passed": true,
+      "all_shape_decode_errors": [],
+      "all_shape_color_parser_errors": [],
+      "non_target_tag_errors": [],
+      "geometry_or_style_errors": [],
+      "alpha_errors": [],
+      "unresolved_imported_shape_references": [],
+      "zip_crc_errors": [],
+      "checks": [
+        "all 2,464 Fists and 49 Unarmed output shapes decoded",
+        "all output shape color/style records parsed",
+        "non-target original tags preserved byte-for-byte",
+        "imported placement references remapped and resolved",
+        "base SymbolClass and DefineBinaryData preserved",
+        "ZIP CRC and member content verified"
+      ]
+    },
+    "excluded_scope": [
+      "Fists special effects and character artwork",
+      "Unarmed item/Horn sprites: a_SwooshKItemHornb, a_SwooshKItemHorna, a_Horn",
+      "Sword and other mods are separate trials"
+    ],
+    "gameplay_validated": false,
+    "installed": false,
+    "details": "review_black_light/fists_unarmed_validation.json and the archive selection.json/validation.json"
   }
 }

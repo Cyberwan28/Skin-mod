@@ -1,5 +1,5 @@
 {
-  "status": "temporary review artifacts and a complete five-mod test bundle; no gameplay validation or installation",
+  "status": "temporary review artifacts and test bundles; the current-base Fists/Unarmed trial is structural only, not installed or gameplay validated",
   "archives": [
     {
       "file": "dash-gold-TRIALS.zip",
@@ -137,6 +137,18 @@
         "selection.json",
         "validation.json"
       ]
+    },
+    {
+      "file": "black-light-fists-unarmed-current-base-TRIAL.zip",
+      "bytes": 6508200,
+      "sha256": "d5c6ae9afb00b6dd76039c3ec3934f35cbefb8ba788dff9ebf7d1e1c6f676319",
+      "contents": [
+        "README.txt",
+        "selection.json",
+        "bones/Bones_Fists.swf",
+        "bones/Bones_Unarmed.swf",
+        "validation.json"
+      ]
     }
   ],
   "source_and_protected_sha256": {
@@ -145,13 +157,17 @@
     "Mod a faire/Fichier modifier a adapter/brawlhalla_black_hit_fx/Brawlhalla Black Hit FX/SFX_1.swf": "a741b448d670a84b13cf5a764a3d4da8b01d13ab1d318b0e85c77b50e6506f3e",
     "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/SFX_KO.swf": "1ef742a5d1c5cb8ed2aeb26f47cb081909bf0c8d8d5f69fcceec58e1aadcc029",
     "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/sounds/Sound.swf": "fb16590a7b819d2357383dbbb0af6ba2899d6480b5f145ad71a8b5d124b35849",
-    "Mod a faire/Fichiers du jeu de base/bones/Bones_Sword.swf": "eb6b781a702dc0996a5b7e43c88bd1b6de5c882e225de692d9be4c72a9fed407"
+    "Mod a faire/Fichiers du jeu de base/bones/Bones_Sword.swf": "eb6b781a702dc0996a5b7e43c88bd1b6de5c882e225de692d9be4c72a9fed407",
+    "Mod a faire/Fichiers du jeu de base/bones/Bones_Fists.swf": "11010d3e04dd83b323ee16de150256d9accb59562eeff6539115618dc9c7caec",
+    "Mod a faire/Fichiers du jeu de base/bones/Bones_Unarmed.swf": "cc2a1b16e9ac25eb15815caea40b4c9fcd077e2d7c859c40a85ab7b1f66cfa73",
+    "Mod a faire/Fichier modifier a adapter/black_light_attacks_v003/black_light_attacks_v0.0.3/bones/Bones_Fists.swf": "9ee74e0e39ccb860b34c10af7b767d323bf37428e5e271c0ccc95abe4db2c0f2",
+    "Mod a faire/Fichier modifier a adapter/black_light_attacks_v003/black_light_attacks_v0.0.3/bones/Bones_Unarmed.swf": "7202ce7abecb3bc22adbf89a40724ba5c84731e2785c5aa786d35b2291da2213"
   },
   "validation": "validation.json",
   "notes": [
     "Originals are not overwritten.",
     "The earlier black-hit-provisional-TRIAL.zip remains a generic silhouette experiment; black-hit-coherent-TRIALS.zip is a separate selective hybrid review candidate, not an approved final adaptation.",
-    "Unarmed prototype is not packaged.",
+    "The earlier /tmp Unarmed remapping prototype is not packaged. The separate current-base Fists/Unarmed trial is review-only and is not installed or gameplay validated.",
     "banned_ko-effect_07c1f is preserved.",
     "black-hit-coherent-TRIALS.zip is the selected hybrid review candidate; it is not approved or installed.",
     "Black Hit Dragon is a current-geometry fallback because the old mod has no Dragon sprite.",
@@ -161,6 +177,6 @@
     "Shared SFX_1 and Bones_Fists/Bones_Sword final blobs are included once; no new merge was performed for the bundle.",
     "KO sounds/Sound.swf is included read-only from the preserved banned_ko-effect_07c1f folder.",
     "blacklight-sword-fists-unarmed-TEST.zip isolates only Black Light Sword, Fists and Unarmed; Unarmed is identical to base.",
-    "black-light-sword-current-base-TRIAL.zip is a separate current-base Sword color-only trial: 9 candidate effects, 50 shapes, 208 darker RGB records; Fists, Unarmed and RainbowVal are excluded; no installation or gameplay validation."
+    "black-light-sword-current-base-TRIAL.zip remains a Sword-only color trial; Fists and Unarmed are in the separate black-light-fists-unarmed-current-base-TRIAL.zip review trial."
   ]
 }
