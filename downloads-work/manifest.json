@@ -1,0 +1,85 @@
+{
+  "status": "temporary review artifacts only; no installation, approval, merge, or release",
+  "archives": [
+    {
+      "file": "dash-gold-TRIALS.zip",
+      "bytes": 8212149,
+      "sha256": "9fa7912a0e66d56a5e61009150c076c3abda1a97a94c3047a36f7f4fdab633d1",
+      "contents": [
+        "README.txt",
+        "SFX_1.gold-generic-TRIAL.swf",
+        "SFX_1.gold-selective-TRIAL.swf",
+        "validation.json",
+        "selective_trial_report.json"
+      ]
+    },
+    {
+      "file": "black-light-dry-run-TRIAL.zip",
+      "bytes": 28680113,
+      "sha256": "7548fd63019c7f15d56f99311fc9a6d3b71b8185c2ed18abbd84e2317ddad64a",
+      "contents": [
+        "README.txt",
+        "bones/Bones_Axe.swf",
+        "bones/Bones_Bow.swf",
+        "bones/Bones_Cannon.swf",
+        "bones/Bones_GreatSword.swf",
+        "bones/Bones_Hammer.swf",
+        "bones/Bones_Orb.swf",
+        "bones/Bones_Sword.swf",
+        "validation.json",
+        "byte_validation.json",
+        "structural_texture_report.json",
+        "approval_review.json"
+      ]
+    },
+    {
+      "file": "black-hit-provisional-TRIAL.zip",
+      "bytes": 4456091,
+      "sha256": "9d086c28e60246436e23d02ad50d9bfbd2f99224145ad4d598fe677a0240052d",
+      "contents": [
+        "README.txt",
+        "SFX_1.provisional-silhouette-TRIAL.swf",
+        "reports/validation.json",
+        "reports/review.json",
+        "preview/sheet_01.png",
+        "preview/sheet_02.png",
+        "preview/sheet_03.png",
+        "preview/sheet_04.png"
+      ]
+    },
+    {
+      "file": "black-hit-coherent-TRIALS.zip",
+      "bytes": 9368564,
+      "sha256": "833039dae7ff6baa1bebf842b4f6dfde96dac5e6bf2945c61aa825ffced9602f",
+      "contents": [
+        "README.txt",
+        "base/SFX_1.black-hit-hybrid-TRIAL.swf",
+        "dash/SFX_1.black-hit-hybrid-TRIAL.swf",
+        "pixel-comparison.json",
+        "preview/a_Explosion01.png",
+        "preview/a_Explosion02.png",
+        "preview/a_Explosion02Dragon.png",
+        "preview/a_FlashBangExplosion2.png",
+        "preview/a_JumpDust02.png",
+        "preview/a_Snowball_Impact.png",
+        "validation.json"
+      ]
+    }
+  ],
+  "source_and_protected_sha256": {
+    "Mod a faire/Fichiers du jeu de base/SFX_1.swf": "d7f9e3c9653ca4922032a06dab61e3aaa2aaec835359c5aea78313a0ae532c4b",
+    "Mod a faire/Fichier modifier a adapter/dash/SFX_1.swf": "eb84fce4ab91eb9b2347056f1638919d84fe83ae738fac2dcbec9b9033adf3e8",
+    "Mod a faire/Fichier modifier a adapter/brawlhalla_black_hit_fx/Brawlhalla Black Hit FX/SFX_1.swf": "a741b448d670a84b13cf5a764a3d4da8b01d13ab1d318b0e85c77b50e6506f3e",
+    "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/SFX_KO.swf": "1ef742a5d1c5cb8ed2aeb26f47cb081909bf0c8d8d5f69fcceec58e1aadcc029",
+    "Mod a faire/Fichier modifier a adapter/banned_ko-effect_07c1f/sounds/Sound.swf": "fb16590a7b819d2357383dbbb0af6ba2899d6480b5f145ad71a8b5d124b35849"
+  },
+  "validation": "validation.json",
+  "notes": [
+    "Originals are not overwritten.",
+    "The earlier black-hit-provisional-TRIAL.zip remains a generic silhouette experiment; black-hit-coherent-TRIALS.zip is a separate selective hybrid review candidate, not an approved final adaptation.",
+    "Unarmed prototype is not packaged.",
+    "banned_ko-effect_07c1f is preserved.",
+    "black-hit-coherent-TRIALS.zip is the selected hybrid review candidate; it is not approved or installed.",
+    "Black Hit Dragon is a current-geometry fallback because the old mod has no Dragon sprite."
+  ]
+}

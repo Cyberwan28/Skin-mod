@@ -1,0 +1,637 @@
+{
+  "scope": "Black Hit hybrid trial; review only; not approved, installed, or gameplay-validated",
+  "method": "Compare the dash hybrid candidate with the old recolored reference for effects with an equivalent old source, and with the current recolored reference for Dragon.",
+  "frames_compared": 86,
+  "all_pixel_identical": true,
+  "absolute_error_metric": "ImageMagick AE; zero means every compared pixel is identical.",
+  "comparisons": [
+    {
+      "name": "a_Explosion01",
+      "frame": 1,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 2,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 3,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 4,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 5,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 6,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 7,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 8,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 9,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 10,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 11,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 12,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 13,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 14,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 15,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 16,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 17,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 18,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 1,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 2,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 3,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 4,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 5,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 6,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 7,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 8,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 9,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 10,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 11,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 12,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 13,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 14,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 1,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 2,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 3,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 4,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 5,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 6,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 7,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 8,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 9,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 10,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Explosion02Dragon",
+      "frame": 11,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 1,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 2,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 3,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 4,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 5,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 6,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 7,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 8,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 9,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 10,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 11,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 1,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 2,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 3,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 4,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 5,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 6,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 7,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 8,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 9,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 10,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 11,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 12,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 13,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 14,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 15,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 16,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 1,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 2,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 3,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 4,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 5,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 6,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 7,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 8,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 9,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 10,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 11,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 12,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 13,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 14,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 15,
+      "AE": "0",
+      "returncode": 0
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 16,
+      "AE": "0",
+      "returncode": 0
+    }
+  ],
+  "selected_frame_sheet_report": [
+    {
+      "name": "a_Explosion01",
+      "frame": 1,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 5,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 9,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 14,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion01",
+      "frame": 18,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 1,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 4,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 8,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 11,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Explosion02",
+      "frame": 14,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 1,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 4,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 8,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_FlashBangExplosion2",
+      "frame": 11,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 1,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 6,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 11,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_Snowball_Impact",
+      "frame": 16,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 1,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 6,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 11,
+      "candidate_vs_oldref_AE": "0"
+    },
+    {
+      "name": "a_JumpDust02",
+      "frame": 16,
+      "candidate_vs_oldref_AE": "0"
+    }
+  ]
+}

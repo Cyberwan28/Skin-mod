@@ -1,0 +1,989 @@
+[
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAxeAD",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 2677,
+    "direct_shapes": [
+      2673,
+      2674,
+      2675,
+      2676
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeADH2",
+    "status": "candidate",
+    "frame": 3,
+    "base_sprite_id": 2666,
+    "direct_shapes": [
+      2651,
+      2664,
+      2665
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeADH3",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 2663,
+    "direct_shapes": [
+      2653,
+      2654,
+      2655,
+      2660,
+      2661,
+      2662
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeADH1",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2658,
+    "direct_shapes": [
+      2657
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeADH4",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2656,
+    "direct_shapes": [
+      2650,
+      2651,
+      2652,
+      2653,
+      2654,
+      2655
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAGP2",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2638,
+    "direct_shapes": [
+      2635,
+      2636,
+      2637
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAGP3",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2634,
+    "direct_shapes": [
+      2631,
+      2632,
+      2633
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAxeAS",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2619,
+    "direct_shapes": [
+      2617,
+      2618
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAxeAS4",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 2616,
+    "direct_shapes": [
+      2613,
+      2614,
+      2615
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAD7",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2605,
+    "direct_shapes": [
+      2603,
+      2604
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeAN",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2601,
+    "direct_shapes": [
+      2598,
+      2599,
+      2600
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeAN2",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2597,
+    "direct_shapes": [
+      2594,
+      2595,
+      2596
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAXEFL2",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2591,
+    "direct_shapes": [
+      2587,
+      2588,
+      2589,
+      2590
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAxeFL",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2586,
+    "direct_shapes": [
+      2583,
+      2584,
+      2585
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeFH2",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2581,
+    "direct_shapes": [
+      2577,
+      2578,
+      2579,
+      2580
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_SwooshAxeFH3",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2576,
+    "direct_shapes": [
+      2572,
+      2573,
+      2574,
+      2575
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAxe100",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2671,
+    "direct_shapes": [
+      2668,
+      2669,
+      2670
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAxeRec2",
+    "status": "candidate",
+    "frame": 4,
+    "base_sprite_id": 2629,
+    "direct_shapes": [
+      2621,
+      2622,
+      2623,
+      2624,
+      2625,
+      2626,
+      2627,
+      2628
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshMinoAirN",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2690,
+    "direct_shapes": [
+      2687,
+      2688,
+      2689
+    ]
+  },
+  {
+    "file": "bones/Bones_Axe.swf",
+    "name": "a_swooshAD6",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 2609,
+    "direct_shapes": [
+      2606,
+      2607,
+      2608
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBAttackAir3a",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 2161,
+    "direct_shapes": [
+      2159,
+      2160
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBAttackAirHeavy3",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2148,
+    "direct_shapes": [
+      2142,
+      2145,
+      2146,
+      2147
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBAttackAirHeavyHit",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2143,
+    "direct_shapes": [
+      2142
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBAttackAir3b",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2138,
+    "direct_shapes": [
+      2137
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBAttackSide",
+    "status": "candidate",
+    "frame": 3,
+    "base_sprite_id": 2128,
+    "direct_shapes": [
+      2120,
+      2126,
+      2127
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBowAttackAirSide",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2121,
+    "direct_shapes": [
+      2120
+    ]
+  },
+  {
+    "file": "bones/Bones_Bow.swf",
+    "name": "a_SwooshBAttackAirSide",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2135,
+    "direct_shapes": [
+      2133,
+      2134
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase14",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1496,
+    "direct_shapes": [
+      1494,
+      1495
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase10c",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 1491,
+    "direct_shapes": [
+      1489,
+      1490
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase10b",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1467,
+    "direct_shapes": [
+      1466
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase10a",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1465,
+    "direct_shapes": [
+      1464
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_SwooshCannonBase30",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1462,
+    "direct_shapes": [
+      1458,
+      1459,
+      1460,
+      1461
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonAttackGround20a",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1446,
+    "direct_shapes": [
+      1443,
+      1444,
+      1445
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase36",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1456,
+    "direct_shapes": [
+      1453,
+      1454,
+      1455
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase28a",
+    "status": "hold",
+    "frame": 3,
+    "base_sprite_id": 1506,
+    "direct_shapes": [
+      1504,
+      1505
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase28",
+    "status": "hold",
+    "frame": 1,
+    "base_sprite_id": 1508,
+    "direct_shapes": [
+      1507
+    ]
+  },
+  {
+    "file": "bones/Bones_Cannon.swf",
+    "name": "a_swooshCannonBase27",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1471,
+    "direct_shapes": [
+      1469,
+      1470
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_GSFXAttackSpecial20HitSlash",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1721,
+    "direct_shapes": [
+      1719,
+      1720
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGSDair01",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1472,
+    "direct_shapes": [
+      1471
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGreatswordNair02",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1463,
+    "direct_shapes": [
+      1462
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGSSair01",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1457,
+    "direct_shapes": [
+      1456
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGSSN1",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1385,
+    "direct_shapes": [
+      1384
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGSDOpen02",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1284,
+    "direct_shapes": [
+      1283
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGSDOpen03",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1282,
+    "direct_shapes": [
+      1281
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGSDOpen04",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1280,
+    "direct_shapes": [
+      1279
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshNO01",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1275,
+    "direct_shapes": [
+      1274
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshNO02",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 1272,
+    "direct_shapes": [
+      1271
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_SwooshOpenS1a",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1269,
+    "direct_shapes": [
+      1268
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_SwooshOpenS1c",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1267,
+    "direct_shapes": [
+      1266
+    ]
+  },
+  {
+    "file": "bones/Bones_GreatSword.swf",
+    "name": "a_swooshGreatswordNair01",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 1467,
+    "direct_shapes": [
+      1465,
+      1466
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHAttackAirUp2",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2489,
+    "direct_shapes": [
+      2488
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHAttackAirUpHeavy",
+    "status": "candidate",
+    "frame": 3,
+    "base_sprite_id": 2482,
+    "direct_shapes": [
+      2479,
+      2480,
+      2481
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHammerAttackDash",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2466,
+    "direct_shapes": [
+      2464,
+      2465
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHammerAttackDash2",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2463,
+    "direct_shapes": [
+      2460,
+      2461,
+      2462
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHAttackAirSideb",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2495,
+    "direct_shapes": [
+      2492,
+      2493,
+      2494
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHAttackAirSide",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 2500,
+    "direct_shapes": [
+      2497,
+      2498,
+      2499
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHAttackAirUpHit",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2477,
+    "direct_shapes": [
+      2475,
+      2476
+    ]
+  },
+  {
+    "file": "bones/Bones_Hammer.swf",
+    "name": "a_SwooshHAttackCombo3",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 2469,
+    "direct_shapes": [
+      2468
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAir10",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2761,
+    "direct_shapes": [
+      2759,
+      2760
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown03",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2753,
+    "direct_shapes": [
+      2738,
+      2751,
+      2752
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown04b",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2749,
+    "direct_shapes": [
+      2748
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown02",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2746,
+    "direct_shapes": [
+      2744,
+      2745
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown01",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2743,
+    "direct_shapes": [
+      2742
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown06",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2739,
+    "direct_shapes": [
+      2736,
+      2737,
+      2738
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown01b",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2734,
+    "direct_shapes": [
+      2733
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOrbGroundImpact",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2732,
+    "direct_shapes": [
+      2728,
+      2729,
+      2730,
+      2731
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown04",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2727,
+    "direct_shapes": [
+      2725,
+      2726
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirDown07b",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 2724,
+    "direct_shapes": [
+      2723
+    ]
+  },
+  {
+    "file": "bones/Bones_Orb.swf",
+    "name": "a_SwooshOAttackAirSide3",
+    "status": "review",
+    "frame": 2,
+    "base_sprite_id": 2704,
+    "direct_shapes": [
+      2691,
+      2692,
+      2693,
+      2694,
+      2695,
+      2696,
+      2697,
+      2698,
+      2699,
+      2700,
+      2701,
+      2702,
+      2703
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_DownwardAttack",
+    "status": "review",
+    "frame": 1,
+    "base_sprite_id": 3722,
+    "direct_shapes": [
+      3718,
+      3719,
+      3720,
+      3721
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackAirSidea",
+    "status": "candidate",
+    "frame": 4,
+    "base_sprite_id": 3709,
+    "direct_shapes": [
+      3704,
+      3705,
+      3706,
+      3707,
+      3708
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackRecoverRear",
+    "status": "review",
+    "frame": 6,
+    "base_sprite_id": 3702,
+    "direct_shapes": [
+      3691,
+      3692,
+      3693,
+      3694,
+      3695,
+      3696,
+      3697,
+      3698,
+      3699,
+      3700,
+      3701
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackRecoverFront",
+    "status": "candidate",
+    "frame": 8,
+    "base_sprite_id": 3690,
+    "direct_shapes": [
+      3677,
+      3678,
+      3679,
+      3680,
+      3681,
+      3682,
+      3683,
+      3684,
+      3685,
+      3686,
+      3687,
+      3688,
+      3689
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_Combo3a",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 3656,
+    "direct_shapes": [
+      3653,
+      3654,
+      3655
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_Combo3b",
+    "status": "candidate",
+    "frame": 2,
+    "base_sprite_id": 3652,
+    "direct_shapes": [
+      3650,
+      3651
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackDown2",
+    "status": "candidate",
+    "frame": 1,
+    "base_sprite_id": 3647,
+    "direct_shapes": [
+      3642,
+      3643,
+      3644,
+      3645,
+      3646
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackDown2Hit",
+    "status": "review",
+    "frame": 5,
+    "base_sprite_id": 3639,
+    "direct_shapes": [
+      3634,
+      3635,
+      3636,
+      3637,
+      3638
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackSideb",
+    "status": "candidate",
+    "frame": 6,
+    "base_sprite_id": 3624,
+    "direct_shapes": [
+      3616,
+      3617,
+      3618,
+      3619,
+      3620,
+      3621,
+      3622,
+      3623
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackSide",
+    "status": "candidate",
+    "frame": 6,
+    "base_sprite_id": 3632,
+    "direct_shapes": [
+      3622,
+      3623,
+      3626,
+      3627,
+      3628,
+      3629,
+      3630,
+      3631
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackAirUpb",
+    "status": "hold",
+    "frame": 4,
+    "base_sprite_id": 3675,
+    "direct_shapes": [
+      3670,
+      3671,
+      3672,
+      3673,
+      3674
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackAirSideb",
+    "status": "candidate",
+    "frame": 4,
+    "base_sprite_id": 3715,
+    "direct_shapes": [
+      3710,
+      3711,
+      3712,
+      3713,
+      3714
+    ]
+  },
+  {
+    "file": "bones/Bones_Sword.swf",
+    "name": "a_Swoosh1HR_AttackAirDown2b",
+    "status": "candidate",
+    "frame": 4,
+    "base_sprite_id": 3729,
+    "direct_shapes": [
+      3726,
+      3727,
+      3728
+    ]
+  }
+]
