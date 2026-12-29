@@ -1,0 +1,330 @@
+{
+  "status": "review_only_no_approval_no_installation",
+  "source": "Mod a faire/Fichier modifier a adapter/dash/SFX_1.swf",
+  "proposed": [
+    {
+      "file": "SFX_1.swf",
+      "name": "a_GravityCancelFX",
+      "sprite_id": 491,
+      "shape_ids": [
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490
+      ],
+      "timeline_frames": 15,
+      "review_frames_with_content": 14,
+      "status": "review",
+      "approval": false,
+      "candidate": "selective",
+      "alternative": "generic"
+    },
+    {
+      "file": "SFX_1.swf",
+      "name": "a_DodgeCooldown",
+      "sprite_id": 500,
+      "shape_ids": [
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499
+      ],
+      "timeline_frames": 8,
+      "review_frames_with_content": 8,
+      "status": "review",
+      "approval": false,
+      "candidate": "selective",
+      "alternative": "generic"
+    },
+    {
+      "file": "SFX_1.swf",
+      "name": "a_DodgeFXV2",
+      "sprite_id": 559,
+      "shape_ids": [
+        553,
+        554,
+        555,
+        556,
+        557,
+        558
+      ],
+      "timeline_frames": 6,
+      "review_frames_with_content": 6,
+      "status": "review",
+      "approval": false,
+      "candidate": "selective",
+      "alternative": "generic"
+    }
+  ],
+  "existing_adaptations_left_untouched": [
+    {
+      "group": "already_adapted",
+      "file": "SFX_1.swf",
+      "name": "a_DashBack",
+      "dash_sprite_id": 466,
+      "base_sprite_id": 466,
+      "dash_frames": 7,
+      "base_frames": 7,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "SFX_1.swf",
+      "name": "a_DashDust01",
+      "dash_sprite_id": 460,
+      "base_sprite_id": 460,
+      "dash_frames": 7,
+      "base_frames": 7,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "SFX_1.swf",
+      "name": "a_DashForward",
+      "dash_sprite_id": 452,
+      "base_sprite_id": 452,
+      "dash_frames": 7,
+      "base_frames": 7,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "SFX_1.swf",
+      "name": "a_JumpDust01",
+      "dash_sprite_id": 419,
+      "base_sprite_id": 419,
+      "dash_frames": 11,
+      "base_frames": 11,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Ahsoka.swf",
+      "name": "a_DodgeFX",
+      "dash_sprite_id": 500,
+      "base_sprite_id": 500,
+      "dash_frames": 6,
+      "base_frames": 6,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Ahsoka.swf",
+      "name": "a_FullSpeedDodgeSFX",
+      "dash_sprite_id": 371,
+      "base_sprite_id": 371,
+      "dash_frames": 7,
+      "base_frames": 7,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Ahsoka.swf",
+      "name": "a_FullSpeedDodgeSFX2",
+      "dash_sprite_id": 363,
+      "base_sprite_id": 363,
+      "dash_frames": 7,
+      "base_frames": 7,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost01",
+      "dash_sprite_id": 30,
+      "base_sprite_id": 24,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost02",
+      "dash_sprite_id": 28,
+      "base_sprite_id": 22,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost03",
+      "dash_sprite_id": 26,
+      "base_sprite_id": 20,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost04",
+      "dash_sprite_id": 24,
+      "base_sprite_id": 18,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost05",
+      "dash_sprite_id": 22,
+      "base_sprite_id": 16,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost06",
+      "dash_sprite_id": 20,
+      "base_sprite_id": 14,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost07",
+      "dash_sprite_id": 18,
+      "base_sprite_id": 12,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost08",
+      "dash_sprite_id": 16,
+      "base_sprite_id": 10,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost09",
+      "dash_sprite_id": 14,
+      "base_sprite_id": 8,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost10",
+      "dash_sprite_id": 12,
+      "base_sprite_id": 6,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost11",
+      "dash_sprite_id": 10,
+      "base_sprite_id": 4,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    },
+    {
+      "group": "already_adapted",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost12",
+      "dash_sprite_id": 8,
+      "base_sprite_id": 2,
+      "dash_frames": 1,
+      "base_frames": 1,
+      "status": "existing dash adaptation; no new recolor proposed"
+    }
+  ],
+  "holds_and_exclusions": [
+    {
+      "group": "holds",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_SwooshHSpin",
+      "status": "unrelated local hammer-spin sprite; excluded"
+    },
+    {
+      "group": "holds",
+      "file": "bones/Bones_Player.swf",
+      "name": "a_GravityCancelFXFrost_Ready",
+      "status": "SymbolClass name has no local DefineSprite in dash or base; excluded"
+    },
+    {
+      "file": "SFX_1.swf",
+      "name": "a_nojumpSweatRain",
+      "reason": "not included in this gold lot"
+    },
+    {
+      "file": "SFX_1.swf",
+      "name": "a_JumpDust02",
+      "reason": "not included in this gold lot"
+    }
+  ],
+  "palette_options": {
+    "selective": {
+      "changed_color_records": 63,
+      "preserved_color_records": 20,
+      "rgb_map": {
+        "166,166,166": "101,48,11",
+        "224,224,224": "217,171,37",
+        "255,255,255": "245,230,137"
+      },
+      "note": "retains neutral/blue halo colors without a safe existing-palette mapping"
+    },
+    "generic": {
+      "changed_color_records": 83,
+      "preserved_color_records": 0,
+      "note": "maps every source color through the generic gold ramp"
+    }
+  },
+  "validation": {
+    "shared_shape_count": 0,
+    "unknown_reference_count": 0,
+    "decode_error_count": 0,
+    "generic_changed_colors": 83,
+    "selective_changed_colors": 63,
+    "all_checks_pass": true
+  },
+  "review_renders": {
+    "initial_manifest": 130,
+    "selective_manifest": 28,
+    "total": 158,
+    "failed": 0,
+    "note": "Ruffle stills only; not gameplay validation"
+  },
+  "empty_frames": [
+    {
+      "group": "gold_trial",
+      "name": "a_GravityCancelFX",
+      "frame": 15,
+      "side": "all",
+      "reason": "empty frame / no bounds"
+    }
+  ]
+}
