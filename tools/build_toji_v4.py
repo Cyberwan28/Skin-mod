@@ -158,7 +158,7 @@ def mouth_filter(contour, fill_rgb, ymin_px, h_px):
 # ----------------------------------------------------------------------
 def transplant_runs(src_path, src_cid, dst_bbox, target_bounds_twips,
                     mode='fill', v_anchor='top', contour_filter=None,
-                    recolor=None):
+                    recolor=None, pad=False):
     _tag, bounds, fills, runs = decode(src_path, src_cid)
     ymin_px = bounds[2] / R.TW
     h_px = (bounds[3] - bounds[2]) / R.TW
@@ -210,7 +210,14 @@ def transplant_runs(src_path, src_cid, dst_bbox, target_bounds_twips,
         return (x * sx + tx + bx, y * sy + ty + by)
 
     seed = [resolve(f) for f in fills]
-    pool = FillPool([c for c in seed if c is not None])
+    if pad:
+        # Le moteur recolore par index certains slots des armes
+        # (gants bleus en jeu) : on pousse les vraies couleurs au-delà
+        # de la zone recolorée avec des fills factices non référencés.
+        pool = FillPool([(0, 0, 0)] + [(1, 1, 1)] * 22
+                        + [c for c in seed if c is not None])
+    else:
+        pool = FillPool([c for c in seed if c is not None])
     out_runs = []
     for r0, r1, c in items:
         i0 = pool.idx(r0) if r0 else None
@@ -240,12 +247,17 @@ def glove_color(rgb):
 
 
 def glove_runs(cid):
-    """Clone structurel du gant de base, couleurs remappées ; contours
-    gardent leurs index de fills d'origine quand la couleur remappée
-    existe déjà dans le tableau, sinon ajout en fin (évite les slots
-    recolorés par le jeu)."""
+    """Clone structurel du gant de base, couleurs remappées.
+
+    Le moteur du jeu recolore par INDEX certains slots de fill des
+    armes/gants (peaux->bleu roi vues capture 17/18 quand la peau
+    tombait dans la zone recolorée). Parade : tableau de fills
+    reconstruit avec 23 fills factices en tête ; les 5 vraies
+    couleurs (noir, peau, ombre, sombre, sangle) sont ajoutées
+    après, index >= 24, hors de portée du schéma de recoloration.
+    Les factices ne sont référencés par aucun contour."""
     _tag, _bounds, fills, runs = decode(BASE, cid)
-    pool = FillPool([resolve(f) for f in fills])
+    pool = FillPool([(1, 1, 1)] * 23)
     out = []
     for f0, f1, _ln, contours in runs:
         r0, r1 = resolve(f0), resolve(f1)
@@ -476,7 +488,7 @@ def main():
                 v_anchor='bottom', contour_filter=mf)
         elif cid in _SWORDS:
             rgbs, runs = transplant_runs(JJK, 212, target_bbox(cid, 'all'), tb,
-                                         mode='fit')
+                                         mode='fit', pad=True)
         elif cid in B.GLOVE_CIDS:
             rgbs, runs = glove_runs(cid)
         else:
