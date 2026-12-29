@@ -1,16 +1,21 @@
-# Toji Fushiguro — Val (skin TechnoNinja)
+# Toji Fushiguro — Val (skin TechnoNinja) — v2 : redessin complet
 
 Adaptation du skin TechnoNinja de Val en **Toji Fushiguro**, d'après
 `inspi toji mod.jpg` (splash de référence).
 
+La v1 ne faisait que recolorer les silhouettes de Val. **La v2 redessine
+toutes les shapes** : visage reconstruit (yeux étroits et paupières
+lourdes façon Toji, mâchoire anguleuse, bouches réautorises avec
+cicatrice), cheveux entièrement nouveaux, torse/costume redessinés —
+dans les mêmes canevas que la base pour garder l'alignement du rig.
+
 ## Fichiers
 
 - `Gfx_TechnoNinja_Toji.swf` (racine du repo) : le skin prêt à installer,
-  construit sur `Gfx_TechnoNinja.swf` de base.
-- `TojiVal/*.svg` : les 80 pièces redessinées/recolorées (mêmes noms et
-  mêmes dimensions que `TechnoNinja/`), générées par
-  `tools/build_toji_val.py`.
-- `mapping.csv` : pièce → partie du rig / catégorie / adaptation.
+  construit sur `Gfx_TechnoNinja.swf` de base (76 shapes, auto-vérifiées).
+- `TojiVal/*.svg` : les 80 pièces redessinées (mêmes noms et mêmes
+  dimensions que `TechnoNinja/`), générées par `tools/build_toji_val.py`.
+- `mapping.csv` : pièce → partie du rig / adaptation.
 
 ## Rebuild
 
@@ -21,33 +26,32 @@ python3 tools/replace_shapes_in_swf.py Gfx_TechnoNinja.swf TojiVal Gfx_TechnoNin
 
 ## Look (conforme au splash)
 
-- **Cheveux** : noirs, masse en désordre, **frange en pointes** couvrant
-  le front jusqu'au-dessus des yeux, mèches latérales (pièce 980
-  redessinée ; 948 recolorée).
-- **Visage** : peau de Val conservée, iris quasi noirs,
-  **cicatrice au coin droit de la bouche** sur les 7 pièces de bouche.
-- **Ver maudit** : violet segmenté autour du cou, petite tête avec œil
-  et cornes reposant à droite (dessiné dans la pièce cheveux 980, juste
-  sous le menton).
-- **Torse** : t-shirt noir (torse, épaules, bras, dos).
-- **Avant-bras** nus + **brassard sombre à clous** (bande sombre des
-  pièces forearm avec rangée de 3 clous laiton).
-- **Pantalon blanc ample** : taille (496, avec ceinture noire + nœud
-  ajoutés), jambe (527) et tibias (305…465) en blanc cassé ;
-  **chaussures noires** (559/609/2485).
-- **Gants → brassards** sombres cuir/métal usé, disque de poignet
-  bordeaux éteint.
-- **Épée** : katana redessiné de zéro — lame courbée acier clair,
-  garde brun sombre, manche sombre à croisillons, **pompon blanc**
-  au pommeau (pièces 1/49/96).
+- **Cheveux** : masse noire en désordre, pointes sur la couronne,
+  frange longue et inégale couvrant le front, mèches latérales (980
+  redessinée + ver dessous, 948 redessinée au dos).
+- **Visage** : mâchoire anguleuse, yeux étroits aux paupières lourdes
+  (6 variantes : calme, angry, regard latéral, vers le bas, plissés
+  KO/Hit), **cicatrice au coin droit de la bouche**.
+- **Ver maudit** : violet segmenté autour du cou, tête à œil et cornes
+  reposant à droite (dans la pièce cheveux 980).
+- **Torse** : t-shirt noir avec plis et ourlets (641/673/705/737/769),
+  bras en manche courte noire + peau (801).
+- **Avant-bras** nus redessinés + **brassard sombre à clous**.
+- **Pantalon blanc ample** : ceinture noire à passants + bouton +
+  poches (496), cuisse (527), tibias en tissu plissé avec ourlet
+  (305…465) ; **chaussures noires** à semelle et lacets (559/609/2485).
+- **Gants → brassards** sombres redessinés : plaque de dos, 3 sangles,
+  disque bordeaux au poignet (silhouettes de pose conservées).
+- **Épée** : katana courbé acier clair, garde brun sombre, manche à
+  croisillons, **pompon blanc** (1/49/96).
 
 ## Notes
 
 - Les mains nues 2513/2514/2547 et la grille FX 2546 sont absentes de
   `Gfx_TechnoNinja.swf` (le jeu les prend dans le fichier de base) :
-  leurs versions recolorées sont fournies dans ce dossier mais le build
-  les ignore sur cette base, comme pour Trunks/Kizaru.
-- La position exacte du ver sous le menton et la longueur de la frange
-  sont calibrées sur les repères de la pièce cheveux (oreille = ligne
-  des yeux) : à valider en jeu, ajustables en quelques lignes dans
-  `tools/build_toji_val.py` (`add_fringe_and_worm`).
+  leurs versions redessinées sont fournies dans ce dossier mais le
+  build les ignore sur cette base, comme pour Trunks/Kizaru.
+- L'alignement fin du visage (yeux/mâchoire/frange) et la position du
+  ver sous le menton se valident en jeu — ajustables dans
+  `tools/build_toji_val.py` (`author_eye`, `author_jaw`,
+  `author_hair_front`, `add_worm`).

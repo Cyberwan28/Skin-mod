@@ -1,6 +1,2 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:ffdec="https://www.free-decompiler.com/flash" ffdec:objectType="shape" height="1.85px" width="13.35px">
-  <g transform="matrix(1.0, 0.0, 0.0, 1.0, 7.5, 13.6)">
-    <path d="M4.25 -13.6 L4.55 -13.55 5.25 -13.35 5.65 -13.25 5.7 -13.2 5.8 -13.2 5.85 -13.05 5.65 -13.0 5.3 -13.0 -0.1 -12.85 -7.2 -11.75 -7.5 -11.85 -7.4 -11.95 -7.5 -12.0 -7.4 -12.1 -7.35 -12.1 -7.35 -12.15 -7.3 -12.15 -7.4 -12.2 -7.35 -12.3 -2.05 -13.0 1.65 -13.4 3.85 -13.6 3.9 -13.6 4.0 -13.6 4.1 -13.6 4.25 -13.6" fill="#000000" fill-rule="evenodd" stroke="none" />
-  </g>
-<path d="M 12.16 0.63 L 14.94 2.26 L 15.08 2.08 L 12.74 -0.13 Z" fill="#8a4f3d" fill-rule="evenodd" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="13.35px" height="1.85px"><path d="M 1.63 1.61 L 3.96 1.07 L 6.99 1.97 L 10.04 1.17 L 12.07 1.61 L 12.33 0.39 L 9.96 -0.07 L 7.01 0.73 L 4.04 -0.17 L 1.37 0.39 Z" fill="#101114" fill-rule="evenodd" /><path d="M 11.65 1.46 L 14.01 2.65 L 14.15 2.47 L 12.35 0.54 Z" fill="#8a4f3d" fill-rule="evenodd" /></svg>
