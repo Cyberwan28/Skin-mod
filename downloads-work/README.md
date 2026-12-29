@@ -4,6 +4,7 @@
 
 ## Archives
 
+- `all-five-mods-COMPLETE-TEST.zip` — **BUNDLE COMPLET DE TEST** : les fichiers finaux de Black Hit, Black Light, Dash, KO Banned et RainbowVal, avec les fichiers partagés dédupliqués et les sons KO. Voir `MANIFEST.json` dans l’archive.
 - `black-hit-dash-gold-combined-TRIALS.zip` — **COMBINÉ POUR TEST** : Black Hit hybride dash + Dash Gold sélectif ou générique. Choisir une seule variante `SFX_1.swf`. Voir `review_black_hit/combined/`.
 - `dash-gold-TRIALS.zip` — deux essais Gold pour `SFX_1.swf` : générique (83 couleurs) et sélectif (63 couleurs, 20 conservés). Voir `review_dash/REVIEW.md`.
 - `black-light-dry-run-TRIAL.zip` — sept dry-run Black Light sur les `Bones` (82 effets, 240 shapes, 712 couleurs). Voir `review_black_light/REVIEW.md`.
@@ -20,4 +21,4 @@
 - Unarmed : `/tmp/Bones_Unarmed.remapped.swf` est seulement un prototype structurel ; il n'est pas inclus comme mod téléchargeable.
 - `banned_ko-effect_07c1f` et ses fichiers sont préservés.
 
-Le PR #17 regroupe les trials de revue. La release de test exclut l'ancien essai `black-hit-provisional-TRIAL.zip`, qui reste marqué **DO NOT INSTALL**.
+Le bundle `all-five-mods-COMPLETE-TEST.zip` rassemble les cinq mods pour test. Les autres archives restent des trials de revue ; l'ancien essai `black-hit-provisional-TRIAL.zip` reste marqué **DO NOT INSTALL**. Aucun bundle ne remplace une validation en jeu.

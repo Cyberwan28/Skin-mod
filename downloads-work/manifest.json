@@ -1,5 +1,5 @@
 {
-  "status": "temporary review artifacts only; no installation, approval, merge, or release",
+  "status": "temporary review artifacts and a complete five-mod test bundle; no gameplay validation or installation",
   "archives": [
     {
       "file": "dash-gold-TRIALS.zip",
@@ -81,6 +81,38 @@
         "preview/selective_black_hit.png",
         "preview/selective_gold.png"
       ]
+    },
+    {
+      "file": "all-five-mods-COMPLETE-TEST.zip",
+      "bytes": 88498640,
+      "sha256": "85683a2c6b8b070ef6ab1a135579c13fb1010a7e418e4b5396e82e3664c78901",
+      "contents": [
+        "MANIFEST.json",
+        "README.txt",
+        "SFX_1.swf",
+        "SFX_Cannon.swf",
+        "SFX_Fists.swf",
+        "SFX_Hammer.swf",
+        "SFX_KO.swf",
+        "SFX_Sword.swf",
+        "SHA256SUMS.txt",
+        "bones/Bones_Ahsoka.swf",
+        "bones/Bones_Axe.swf",
+        "bones/Bones_Bow.swf",
+        "bones/Bones_Cannon.swf",
+        "bones/Bones_Fists.swf",
+        "bones/Bones_GreatSword.swf",
+        "bones/Bones_Hammer.swf",
+        "bones/Bones_Katar.swf",
+        "bones/Bones_Orb.swf",
+        "bones/Bones_Pistols.swf",
+        "bones/Bones_Player.swf",
+        "bones/Bones_Scythe.swf",
+        "bones/Bones_Spear.swf",
+        "bones/Bones_Sword.swf",
+        "bones/Bones_Unarmed.swf",
+        "sounds/Sound.swf"
+      ]
     }
   ],
   "source_and_protected_sha256": {
@@ -99,6 +131,9 @@
     "black-hit-coherent-TRIALS.zip is the selected hybrid review candidate; it is not approved or installed.",
     "Black Hit Dragon is a current-geometry fallback because the old mod has no Dragon sprite.",
     "black-hit-dash-gold-combined-TRIALS.zip is a dash-based combined trial with selective and generic Gold variants; not approved or installed.",
-    "Combined review compares 54 representative frame pairs; it is not gameplay validation."
+    "Combined review compares 54 representative frame pairs; it is not gameplay validation.",
+    "all-five-mods-COMPLETE-TEST.zip is a complete five-mod test bundle using the final files from the five existing releases.",
+    "Shared SFX_1 and Bones_Fists/Bones_Sword final blobs are included once; no new merge was performed for the bundle.",
+    "KO sounds/Sound.swf is included read-only from the preserved banned_ko-effect_07c1f folder."
   ]
 }

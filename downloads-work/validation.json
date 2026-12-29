@@ -586,7 +586,10 @@
     "black_hit_hybrid_all_frames_pixel_identical": true,
     "black_hit_dash_gold_combined_pass": true,
     "black_hit_dash_gold_combined_representative_frames_compared": 54,
-    "black_hit_dash_gold_combined_representative_frames_pixel_identical": true
+    "black_hit_dash_gold_combined_representative_frames_pixel_identical": true,
+    "complete_five_mod_bundle_pass": true,
+    "complete_five_mod_bundle_files": 22,
+    "complete_five_mod_bundle_gameplay_validated": false
   },
   "black_hit_hybrid": {
     "base": {
@@ -1471,5 +1474,54 @@
         }
       ]
     }
+  },
+  "complete_five_mod_bundle": {
+    "archive": {
+      "file": "all-five-mods-COMPLETE-TEST.zip",
+      "bytes": 88498640,
+      "sha256": "85683a2c6b8b070ef6ab1a135579c13fb1010a7e418e4b5396e82e3664c78901",
+      "contents": [
+        "MANIFEST.json",
+        "README.txt",
+        "SFX_1.swf",
+        "SFX_Cannon.swf",
+        "SFX_Fists.swf",
+        "SFX_Hammer.swf",
+        "SFX_KO.swf",
+        "SFX_Sword.swf",
+        "SHA256SUMS.txt",
+        "bones/Bones_Ahsoka.swf",
+        "bones/Bones_Axe.swf",
+        "bones/Bones_Bow.swf",
+        "bones/Bones_Cannon.swf",
+        "bones/Bones_Fists.swf",
+        "bones/Bones_GreatSword.swf",
+        "bones/Bones_Hammer.swf",
+        "bones/Bones_Katar.swf",
+        "bones/Bones_Orb.swf",
+        "bones/Bones_Pistols.swf",
+        "bones/Bones_Player.swf",
+        "bones/Bones_Scythe.swf",
+        "bones/Bones_Spear.swf",
+        "bones/Bones_Sword.swf",
+        "bones/Bones_Unarmed.swf",
+        "sounds/Sound.swf"
+      ]
+    },
+    "source_tag": "mod-blacklight-v1",
+    "source_release_tags": [
+      "mod-blackhit-v1",
+      "mod-blacklight-v1",
+      "mod-dash-v1",
+      "mod-ko-banned-v1",
+      "mod-rainbow-val-v1"
+    ],
+    "final_source_file_count": 24,
+    "unique_final_swf_count": 21,
+    "packaged_swf_count": 22,
+    "all_packaged_swfs_parse": true,
+    "includes_ko_sound": true,
+    "zip_crc_pass": true,
+    "gameplay_validated": false
   }
 }
