@@ -1,53 +1,40 @@
-# Toji Fushiguro — Val (skin TechnoNinja)
+# TojiVal — skin Toji Fushiguro pour Val (TechnoNinja), v3
 
-Adaptation du skin TechnoNinja de Val en **Toji Fushiguro**, d'après
-`inspi toji mod.jpg` (splash de référence).
+## Génération
 
-## Fichiers
-
-- `Gfx_TechnoNinja_Toji.swf` (racine du repo) : le skin prêt à installer,
-  construit sur `Gfx_TechnoNinja.swf` de base.
-- `TojiVal/*.svg` : les 80 pièces redessinées/recolorées (mêmes noms et
-  mêmes dimensions que `TechnoNinja/`), générées par
-  `tools/build_toji_val.py`.
-- `mapping.csv` : pièce → partie du rig / catégorie / adaptation.
-
-## Rebuild
-
-```
-python3 tools/build_toji_val.py
-python3 tools/replace_shapes_in_swf.py Gfx_TechnoNinja.swf TojiVal Gfx_TechnoNinja_Toji.swf
+```bash
+python3 tools/build_toji_v3.py
+python3 tools/replace_shapes_in_swf.py Gfx_TechnoNinja.swf TojiVal \
+    Gfx_TechnoNinja_Toji.swf
 ```
 
-## Look (conforme au splash)
+## Principe (v3)
 
-- **Cheveux** : noirs, masse en désordre, **frange en pointes** couvrant
-  le front jusqu'au-dessus des yeux, mèches latérales (pièce 980
-  redessinée ; 948 recolorée).
-- **Visage** : peau de Val conservée, iris quasi noirs,
-  **cicatrice au coin droit de la bouche** sur les 7 pièces de bouche.
-- **Ver maudit** : violet segmenté autour du cou, petite tête avec œil
-  et cornes reposant à droite (dessiné dans la pièce cheveux 980, juste
-  sous le menton).
-- **Torse** : t-shirt noir (torse, épaules, bras, dos).
-- **Avant-bras** nus + **brassard sombre à clous** (bande sombre des
-  pièces forearm avec rangée de 3 clous laiton).
-- **Pantalon blanc ample** : taille (496, avec ceinture noire + nœud
-  ajoutés), jambe (527) et tibias (305…465) en blanc cassé ;
-  **chaussures noires** (559/609/2485).
-- **Gants → brassards** sombres cuir/métal usé, disque de poignet
-  bordeaux éteint.
-- **Épée** : katana redessiné de zéro — lame courbée acier clair,
-  garde brun sombre, manche sombre à croisillons, **pompon blanc**
-  au pommeau (pièces 1/49/96).
+La v1 (recolorisation) et la v2 (redessin à main levée) ont été rejetées
+après test en jeu. La v3 **transplante l'art d'un vrai skin Toji**
+fourni par l'utilisateur (`Jujutsu Kaisen.bmod`, personnage RageFighter,
+set « Hanbok ») dans les 80 canevas du TechnoNinja de Val. Les sprites
+des deux personnages se correspondent 1:1 (mêmes noms `a_Jaw_`,
+`a_Hair_`, `a_Eyes*_`, `a_Torso1_`, `a_Shin_`, ...).
 
-## Notes
+Pièces sources copiées dans `../TojiSrc/` (extraction par
+`tools/export_swf_shapes_svg.py`) :
 
-- Les mains nues 2513/2514/2547 et la grille FX 2546 sont absentes de
-  `Gfx_TechnoNinja.swf` (le jeu les prend dans le fichier de base) :
-  leurs versions recolorées sont fournies dans ce dossier mais le build
-  les ignore sur cette base, comme pour Trunks/Kizaru.
-- La position exacte du ver sous le menton et la longueur de la frange
-  sont calibrées sur les repères de la pièce cheveux (oreille = ligne
-  des yeux) : à valider en jeu, ajustables en quelques lignes dans
-  `tools/build_toji_val.py` (`add_fringe_and_worm`).
+- **visage** : mâchoire `214`, cheveux `264`/`262`, yeux extraits des
+  pièces `290/288/280/282/284/266` (le visage 3/4 complet est filtré :
+  seuls yeux+sourcils sont gardés, le nez est exclu)
+- **bouches** : sourire dents + cicatrice extraits de `290` (défaut),
+  `280` (KO), `282` (Hit) ; autres bouches depuis le set PrimalHeart
+  `334-346` (même auteur graphique)
+- **corps** : torso `254` (contient le **ver maudit** dessiné !), dos
+  `252`, torso2 `250`/`248` recolorés noir (ceinture à nœud), épaule
+  `256`, manche courte `258`, avant-bras `224/222/220/218` + sangle
+  sombre ajoutée, taille `238`, jambe `240`, tibias `226-236` (pantalon
+  blanc ample, grays recolorés blanc cassé), pieds `244/242/216`
+- **katana** : `212` (a_WeaponGreat_Hanbok) — lame courbe, pompon blanc,
+  manche à losanges dorés, comme la référence `toji inspi mod 2.png`
+- **gants** (WeaponFists de Val, sans équivalent Hanbok) : peau claire
+  + sangle sombre au poignet, silhouette de pose conservée
+
+Les dégradés des sources sont aplatis en couleur au centroïde.
+Détails et pièges documentés dans `tools/build_toji_v3.py`.
