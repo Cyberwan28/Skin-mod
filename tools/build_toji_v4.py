@@ -326,13 +326,27 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     for f0idx, f1idx, contours in runs:
         t0, t1 = f0idx or 0, f1idx or 0
         for segs in contours:
-            # Record A : NewStyles façon Flash IDE (vérifié sur le
-            # flux source 264/212) : TOUS les flags à 1, index 0
-            # partout (lus avec l'ancien nfb), puis les tableaux
-            # byte-alignés et les nouveaux nibbles. Le moteur peint
-            # par frontière NewStyles et parse ce pattern précis ;
-            # les variantes (flags à 0 en v4.2, records combinés en
-            # v4.0) donnaient dents transparentes / noir plein.
+            # Mini-tableau du contour (pattern Flash IDE vérifié sur
+            # le dump source 264/212 : le record suivant le
+            # NewStyles référence TOUJOURS l'index 1 — le tableau du
+            # groupe ne contient que les fills du contour). Un index
+            # > 1 après un NewStyles est mal résolu par le moteur
+            # (noir plein, captures 20/21).
+            mini = []
+            if t0:
+                mini.append(rgbs[t0 - 1])
+            if t1 and (not t0 or rgbs[t1 - 1] != rgbs[t0 - 1]):
+                mini.append(rgbs[t1 - 1])
+            if not mini:
+                mini = [(0, 0, 0)]
+            mi0 = (mini.index(rgbs[t0 - 1]) + 1) if t0 else 0
+            mi1 = (mini.index(rgbs[t1 - 1]) + 1) if t1 else 0
+            nfb_new = max(1, len(mini).bit_length())
+            mini_bytes = R.encode_fill_array(
+                [('solid', (r, g, b, 255)) for r, g, b in mini], use_alpha)
+            # Record A : NewStyles façon Flash IDE : TOUS les flags
+            # à 1, index 0 partout (lus avec l'ancien nfb), puis les
+            # tableaux byte-alignés et les nouveaux nibbles.
             bw.write(0, 1)  # typeFlag
             bw.write(1, 1)  # newStyles
             bw.write(1, 1)  # lineStyle
@@ -343,12 +357,13 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
             bw.write(0, cur_nfb)  # fillStyle1 = 0 (aucun)
             # lineStyle = 0 : nlb toujours 0, rien à écrire
             flush_bits()
-            content += fill_bytes
+            content += mini_bytes
             content.append(0)
-            bw.write(nfb, 4)
+            bw.write(nfb_new, 4)
             bw.write(0, 4)
-            cur_nfb = nfb
-            # Record B : fills du contour + moveTo
+            cur_nfb = nfb_new
+            # Record B : fills du contour (index dans le mini-
+            # tableau) + moveTo
             first = segs[0][1]
             mx, my = int(round(first[0] * R.TW)), int(round(first[1] * R.TW))
             mb = max(R.signed_bits_needed(mx), R.signed_bits_needed(my), 1)
@@ -361,10 +376,10 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
             bw.write(mb, 5)
             bw.write_signed(mx, mb)
             bw.write_signed(my, mb)
-            if t0:
-                bw.write(t0, nfb)
-            if t1:
-                bw.write(t1, nfb)
+            if mi0:
+                bw.write(mi0, nfb_new)
+            if mi1:
+                bw.write(mi1, nfb_new)
             cur = (mx, my)
             for seg in segs[1:]:
                 if seg[0] == 'L':
