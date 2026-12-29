@@ -4,6 +4,7 @@
 
 ## Archives
 
+- `black-hit-dash-gold-combined-TRIALS.zip` — **COMBINÉ POUR TEST** : Black Hit hybride dash + Dash Gold sélectif ou générique. Choisir une seule variante `SFX_1.swf`. Voir `review_black_hit/combined/`.
 - `dash-gold-TRIALS.zip` — deux essais Gold pour `SFX_1.swf` : générique (83 couleurs) et sélectif (63 couleurs, 20 conservés). Voir `review_dash/REVIEW.md`.
 - `black-light-dry-run-TRIAL.zip` — sept dry-run Black Light sur les `Bones` (82 effets, 240 shapes, 712 couleurs). Voir `review_black_light/REVIEW.md`.
 - `black-hit-provisional-TRIAL.zip` — **DO NOT INSTALL** : expérience générique de silhouette, pas une adaptation fidèle de l'ancien mod. Voir `review_black_hit/REVIEW.md` et les planches incluses.
@@ -13,6 +14,7 @@
 
 ## Scopes non terminés
 
+- Le combiné Black Hit + Dash Gold est aussi un trial, basé sur le fichier dash ; choisir sélectif ou générique, pas les deux.
 - Black Hit reste en revue : `black-hit-coherent-TRIALS.zip` est le candidat hybride retenu pour comparaison, mais il n'est ni approuvé ni installé. `Explosion02Dragon` reste un recolorage de la géométrie actuelle, car l'ancien mod ne la contient pas.
 - Black Light reste soumis à approbation individuelle.
 - Unarmed : `/tmp/Bones_Unarmed.remapped.swf` est seulement un prototype structurel ; il n'est pas inclus comme mod téléchargeable.

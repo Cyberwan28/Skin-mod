@@ -64,6 +64,23 @@
         "preview/a_Snowball_Impact.png",
         "validation.json"
       ]
+    },
+    {
+      "file": "black-hit-dash-gold-combined-TRIALS.zip",
+      "bytes": 9213096,
+      "sha256": "9c319b9a6ad0dc0ed7e453b2d0c8652b4b9c58b4ffcfa199aec7560d1f042487",
+      "contents": [
+        "README.txt",
+        "selective/SFX_1.swf",
+        "generic/SFX_1.swf",
+        "validation.json",
+        "pixel-comparison.json",
+        "SHA256SUMS.txt",
+        "preview/generic_black_hit.png",
+        "preview/generic_gold.png",
+        "preview/selective_black_hit.png",
+        "preview/selective_gold.png"
+      ]
     }
   ],
   "source_and_protected_sha256": {
@@ -80,6 +97,8 @@
     "Unarmed prototype is not packaged.",
     "banned_ko-effect_07c1f is preserved.",
     "black-hit-coherent-TRIALS.zip is the selected hybrid review candidate; it is not approved or installed.",
-    "Black Hit Dragon is a current-geometry fallback because the old mod has no Dragon sprite."
+    "Black Hit Dragon is a current-geometry fallback because the old mod has no Dragon sprite.",
+    "black-hit-dash-gold-combined-TRIALS.zip is a dash-based combined trial with selective and generic Gold variants; not approved or installed.",
+    "Combined review compares 54 representative frame pairs; it is not gameplay validation."
   ]
 }
