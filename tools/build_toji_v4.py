@@ -305,15 +305,19 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     R.encode_rect(bw, *bounds)
     content += bw.to_bytes()
     fill_bytes = R.encode_fill_array(fills, use_alpha)
-    content += fill_bytes
+    # En-tête initial VIDE (0 fill, 0 ligne, nibbles 0,0), exactement
+    # comme les shapes Flash IDE du mod source : les tableaux sont
+    # fournis par le premier record NewStyles de chaque contour.
+    content.append(0)
     content.append(0)
     maxidx = 1
     for i0, i1, _c in runs:
         maxidx = max(maxidx, i0 or 0, i1 or 0)
     nfb = max(1, maxidx.bit_length())
     bw = R.BitWriter()
-    bw.write(nfb, 4)
-    bw.write(0, 4)
+    bw.write(0, 4)  # nfb initial
+    bw.write(0, 4)  # nlb initial
+    cur_nfb = 0
 
     def flush_bits():
         content.extend(bw.to_bytes())
@@ -322,24 +326,28 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     for f0idx, f1idx, contours in runs:
         t0, t1 = f0idx or 0, f1idx or 0
         for segs in contours:
-            # Record A : NewStyles PUR (aucun index, aucun moveTo),
-            # comme les shapes Flash IDE du mod source. Le moteur
-            # semble regrouper/peindre par frontière NewStyles et
-            # mal traiter les records combinés NewStyles+index
-            # (dents transparentes dans les cheveux, capture 19) :
-            # on imite donc la structure source à l'identique —
-            # un groupe par contour, état toujours explicite.
+            # Record A : NewStyles façon Flash IDE (vérifié sur le
+            # flux source 264/212) : TOUS les flags à 1, index 0
+            # partout (lus avec l'ancien nfb), puis les tableaux
+            # byte-alignés et les nouveaux nibbles. Le moteur peint
+            # par frontière NewStyles et parse ce pattern précis ;
+            # les variantes (flags à 0 en v4.2, records combinés en
+            # v4.0) donnaient dents transparentes / noir plein.
             bw.write(0, 1)  # typeFlag
             bw.write(1, 1)  # newStyles
-            bw.write(0, 1)  # lineStyle
-            bw.write(0, 1)  # fillStyle1
-            bw.write(0, 1)  # fillStyle0
+            bw.write(1, 1)  # lineStyle
+            bw.write(1, 1)  # fillStyle1
+            bw.write(1, 1)  # fillStyle0
             bw.write(0, 1)  # moveTo
+            bw.write(0, cur_nfb)  # fillStyle0 = 0 (aucun)
+            bw.write(0, cur_nfb)  # fillStyle1 = 0 (aucun)
+            # lineStyle = 0 : nlb toujours 0, rien à écrire
             flush_bits()
             content += fill_bytes
             content.append(0)
             bw.write(nfb, 4)
             bw.write(0, 4)
+            cur_nfb = nfb
             # Record B : fills du contour + moveTo
             first = segs[0][1]
             mx, my = int(round(first[0] * R.TW)), int(round(first[1] * R.TW))
