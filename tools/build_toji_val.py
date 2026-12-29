@@ -365,7 +365,18 @@ def new_root(W, H):
 def fill_union(root, paths, fill, outline_amt=0.7):
     """Remplit l'union de tous les sous-contours noirs de la base
     (la silhouette externe n'est pas toujours le plus gros sous-contour)."""
-    subs = black_subpaths(paths)
+    # union de TOUS les contours peints de la pièce (pas seulement les
+    # noirs : certaines plaques de la base n'ont pas de contour noir et
+    # laisseraient un trou transparent)
+    subs = []
+    for _fill, ss in paths:
+        for s in ss:
+            if len(s) < 3:
+                continue
+            bb0 = bbox_of(s)
+            if (bb0[1] - bb0[0]) * (bb0[3] - bb0[2]) < 2.0:
+                continue
+            subs.append(s)
     if not subs:
         return [], None
     for s in subs:
@@ -418,11 +429,11 @@ def author_eye(root, cx, cy, w, h, lid_frac, slant, iris_dx, iris_dy, brow_slope
     up, lo = almond(cx, cy, w, h, slant)
     outline = expand_poly(up + lo, 1.1)
     add_poly(root, outline, '#000000')
-    add_poly(root, up + lo, '#e9e4d8')                       # sclère
+    add_poly(root, up + lo, '#d9d2c2')                       # sclère
     # iris presque noir
     ix, iy = cx + iris_dx, cy + h * 0.10 + iris_dy
-    add_poly(root, ellipse_poly(ix, iy, w * 0.185, h * 0.36, 14), '#000000')
-    add_poly(root, ellipse_poly(ix, iy, w * 0.155, h * 0.30, 14), '#14161c')
+    add_poly(root, ellipse_poly(ix, iy, w * 0.225, h * 0.45, 14), '#000000')
+    add_poly(root, ellipse_poly(ix, iy, w * 0.20, h * 0.40, 14), '#14161c')
     # paupière lourde : portion de l'amande au-dessus de la ligne de lid
     lid_base_y = cy - h / 2 + lid_frac * h * 0.62
     lid_pts = []
@@ -433,15 +444,15 @@ def author_eye(root, cx, cy, w, h, lid_frac, slant, iris_dx, iris_dy, brow_slope
         lid_pts.append((x, y))
     add_poly(root, up + lid_pts[::-1], '#101114')
     # reflet dans l'iris (sous la paupière)
-    disc(root, ix + w * 0.06, iy + h * 0.10, max(0.7, h * 0.075), '#f4f1ea')
+    disc(root, ix + w * 0.06, iy + h * 0.10, max(0.55, h * 0.06), '#f4f1ea')
     # sourcil
     bx0, bx1 = cx - w * 0.58, cx + w * 0.58
-    by = cy - h * 0.82
+    by = cy - h * 0.62
     if cx < 20:   # œil gauche : l'intérieur est à droite
         brow = [(bx0, by - 0.4), (cx, by - h * 0.08), (bx1, by + brow_slope)]
     else:         # œil droit : l'intérieur est à gauche
         brow = [(bx1, by - 0.4), (cx, by - h * 0.08), (bx0, by + brow_slope)]
-    ribbon(root, brow, 2.1, '#1c1d22')
+    ribbon(root, brow, 1.9, '#1c1d22')
 
 
 def author_eyes_piece(root, W, H, cid, paths):
@@ -459,13 +470,14 @@ def author_eyes_piece(root, W, H, cid, paths):
     if len(centers) < 2:
         centers = [(W * 0.19, H * 0.52), (W * 0.79, H * 0.52)]
     (lx, ly), (rx, ry) = centers[0], centers[-1]
+    lx, rx = lx + 2.2, rx - 2.2   # yeux moins écartés que la base Val
     ly = min(ly, H * 0.55); ry = min(ry, H * 0.55)
     P = {
         # cid: (w,h,lid,slantL,slantR,iris_dx,iris_dy,brow_slope)
-        1151: (13.5, 6.2, 0.55, 0.02, -0.02, 0.0, 0.0, 1.2),    # défaut calme
-        1123: (13.5, 5.6, 0.72, 0.085, -0.085, 0.0, 0.0, 3.4),  # angry
-        1011: (13.5, 6.0, 0.50, 0.01, -0.01, 2.3, 0.0, 1.0),    # turn (regard latéral)
-        1095: (13.5, 5.8, 0.85, 0.0, 0.0, 0.0, 1.3, 0.4),       # down
+        1151: (13.5, 5.4, 0.66, 0.02, -0.02, 0.0, 0.0, 1.2),    # défaut calme tranchant
+        1123: (13.5, 5.2, 0.78, 0.085, -0.085, 0.0, 0.0, 3.4),  # angry
+        1011: (13.5, 5.4, 0.62, 0.01, -0.01, 2.0, 0.0, 1.0),    # turn (regard latéral)
+        1095: (13.5, 5.4, 0.88, 0.0, 0.0, 0.0, 1.2, 0.4),       # down
     }
     if cid in (1039, 1067):
         # yeux plissés >< (KO / Hit)
@@ -561,12 +573,12 @@ def add_worm(root):
         add_poly(root, quad, WORM_DARK)
     tail = [(22, 89.5), (16.5, 92.5), (22, 95.8)]
     outlined(root, tail, WORM_BODY, amt=1.2)
-    head = ellipse_poly(63.5, 93.5, 7.2, 5.6, 18)
+    head = ellipse_poly(64.5, 93.8, 8.6, 6.6, 18)
     outlined(root, head, WORM_HEAD, amt=1.2)
     for horn in [(60, 88.7), (61.6, 86.7), (62.7, 88.9)], \
                 [(64.6, 88.3), (66.1, 86.6), (66.9, 88.7)]:
         add_poly(root, horn, '#6a4394')
-    disc(root, 66.0, 91.9, 1.25, '#150a22')
+    disc(root, 67.4, 92.2, 1.4, '#150a22')
     add_poly(root, [(68.8, 94.8), (70.3, 95.7), (69.7, 96.7), (68.4, 95.9)],
              '#3a2260')
 
@@ -576,10 +588,10 @@ def author_hair_front(root, paths):
     for fill, subs in paths:
         if fill == '#a46251':
             add_subpaths(root, subs, SKIN_SH)
-    main = [(10, 84), (7, 70), (11, 63), (8, 52), (13, 44), (10, 33),
-            (16, 28), (13, 16), (22, 22), (24, 8), (33, 16), (38, 4),
-            (46, 13), (54, 4), (60, 13), (68, 6), (73, 16), (81, 20),
-            (79, 31), (85, 39), (80, 49), (83, 60), (77, 68), (76, 80),
+    main = [(10, 84), (8, 70), (11, 63), (11, 52), (15, 44), (12, 33),
+            (17, 28), (15, 18), (23, 24), (25, 12), (33, 18), (38, 9),
+            (46, 15), (54, 9), (60, 15), (68, 11), (73, 18), (79, 23),
+            (77, 33), (81, 41), (78, 50), (80, 60), (76, 68), (75, 80),
             (72, 87), (68, 72), (66, 52), (60, 60), (55, 50), (49, 61),
             (44, 49), (39, 59), (34, 48), (29, 56), (25, 47), (20, 54),
             (16, 66), (13, 76)]
@@ -642,6 +654,11 @@ def author_torso_panel(root, paths, cid):
     subs, bb = fill_union(root, paths, TEE if cid == 737 else '#1f2026')
     if not subs:
         return
+    dbb = fill_bbox(paths, {'#36f4fe'})
+    if dbb:
+        dcx, dcy = (dbb[0] + dbb[1]) / 2, (dbb[2] + dbb[3]) / 2
+        dr = max((dbb[1] - dbb[0]) / 2, (dbb[3] - dbb[2]) / 2) + 1.8
+        disc(root, dcx, dcy, dr, '#141519' if cid == 737 else '#17181d')
     x0, x1, y0, y1 = bb
     cx = (x0 + x1) / 2
     ribbon(root, [(cx, y0 + 2), (cx - 1, (y0 + y1) / 2), (cx, y1 - 3)], 1.8, SEAM)
@@ -736,21 +753,21 @@ def author_leg(root):
     pts = catmull(outline, 4, closed=True)
     outlined(root, pts, PANT, amt=1.2)
     add_poly(root, ellipse_poly(9.2, 20.5, 4.6, 5.2, 14), '#e0ddd4')  # genou
-    ribbon(root, [(5.5, 3), (5, 26)], 1.4, PANT_S)
-    ribbon(root, [(12, 3), (12.5, 26)], 1.4, PANT_S)
+    ribbon(root, [(6, 6), (5.5, 22)], 1.3, '#e0ddd4')
+    ribbon(root, [(11.5, 6), (12, 22)], 1.3, '#e0ddd4')
     add_poly(root, band_poly(pts, 1, 28.5, 32), '#e6e3da')            # ourlet bas
 
 
 def author_shin(root, paths):
-    subs, bb = fill_union(root, paths, PANT)
+    subs, bb = fill_union(root, paths, PANT, outline_amt=0.3)
     if not subs:
         return
     x0, x1, y0, y1 = bb
     band_union(root, subs, 0, x1 - (x1 - x0) * 0.22, x1 + 1, '#e4e1da')
-    for f in (0.32, 0.55, 0.76):
+    for f in (0.38, 0.60):
         fx = x0 + (x1 - x0) * f
-        ribbon(root, [(fx, y0 + 3), (fx + 1.2, (y0 + y1) / 2), (fx - 0.6, y1 - 8)],
-               1.7, PANT_S)
+        ribbon(root, [(fx, y0 + 7), (fx + 1.0, (y0 + y1) / 2), (fx - 0.5, y1 - 13)],
+               1.5, '#e0ddd4')
     disc_bb = fill_bbox(paths, {'#36f4fe'})
     if disc_bb:
         cxk, cyk = (disc_bb[0] + disc_bb[1]) / 2, (disc_bb[2] + disc_bb[3]) / 2
@@ -758,7 +775,6 @@ def author_shin(root, paths):
     else:
         add_poly(root, ellipse_poly((x0 + x1) / 2, y0 + 5, 4.2, 3.2, 12), '#ddd9cf')
     band_union(root, subs, 1, y1 - 6.5, y1 + 1, '#e6e3da')
-    ribbon(root, [(x0 + 2, y1 - 6.8), (x1 - 2, y1 - 6.8)], 1.4, PANT_D, taper=False)
 
 
 def author_foot(root, paths):
