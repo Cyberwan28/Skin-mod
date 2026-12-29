@@ -656,23 +656,21 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients,
             contours.append(conv)
         polys = [sample_contour(c) for c in contours]
         areas = [signed_area(poly) for poly in polys]
-        # Orientation des contours (winding nonzero de Flash).
-        # Flash additionne les windings de TOUS les contours portant le
-        # même remplissage, y compris ceux d'éléments <path> distincts :
-        # deux contours de sens opposés qui se chevauchent avec le même
-        # remplissage créeraient un trou parasite. On normalise donc le
-        # signe de chaque contour selon la parité de sa profondeur
-        # d'emboîtement DANS son élément : profondeur paire -> sens
-        # positif, impaire (trous) -> sens opposé. La contribution de
-        # chaque élément vaut alors 0 ou 1 et l'union SVG est préservée.
+        # Orientation des contours — v3.2 : TOUS en sens positif.
+        # Notre encodage ne pose que fillStyle1 (1 index par contour) :
+        # en jeu, seuls les contours positifs sont remplis, les négatifs
+        # deviennent transparents (ciel visible à travers frange et
+        # gants en v3.0/v3.1). L'ancienne normalisation par parité de
+        # profondeur retournait les sous-contours emboîtés (pointes de
+        # frange, contours internes des gants) en négatif -> trous.
+        # Forcer le positif partout remplit chaque contour ; les vrais
+        # 'trous' d'un même élément deviennent pleins de la même
+        # couleur (invisible), et les chevauchements se règlent par
+        # l'ordre du flux (les contours suivants repeignent).
         for i, segs in enumerate(contours):
             if len(polys[i]) < 3 or abs(areas[i]) < 1e-9:
                 continue
-            pt = polys[i][0]
-            depth = sum(1 for j in range(len(contours))
-                        if j != i and len(polys[j]) >= 3 and point_in_poly(pt, polys[j]))
-            expected_positive = (depth % 2 == 0)
-            if (areas[i] > 0) != expected_positive:
+            if areas[i] < 0:
                 rev = []
                 for seg in reversed(segs):
                     if seg[0] == "L":
@@ -748,19 +746,13 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients,
             bw.write(0, 1)  # typeFlag = style change
             bw.write(0, 1)  # newStyles
             bw.write(0, 1)  # lineStyle
-            bw.write(1, 1)  # fillStyle0
-            bw.write(1, 1)  # fillStyle1
+            bw.write(1, 1)  # fillStyle1 (1 seul index écrit, cf. v3.0/v3.2)
+            bw.write(0, 1)  # fillStyle0
             bw.write(1, 1)  # moveTo
             bw.write(mb, 5)
             bw.write_signed(mx, mb)
             bw.write_signed(my, mb)
-            # fill0 ET fill1 au même index : le remplissage devient
-            # insensible à l'orientation du contour (et à l'ordre des
-            # flags fill0/fill1, qui diffère entre spec et notre ancien
-            # encodage — il causait des zones transparentes en jeu,
-            # visibles comme le ciel à travers frange/gants/torse).
-            bw.write(fill_idx, nfb)  # fillStyle0
-            bw.write(fill_idx, nfb)  # fillStyle1
+            bw.write(fill_idx, nfb)
             cur = (mx, my)
             for seg in segs:
                 if seg[0] == "L":
