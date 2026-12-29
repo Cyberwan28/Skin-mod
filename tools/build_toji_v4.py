@@ -107,6 +107,40 @@ def xform_pt(p, fn):
     return fn(p[0], p[1])
 
 
+def _signed_area_pts(pts):
+    a = 0.0
+    for i in range(len(pts)):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % len(pts)]
+        a += x0 * y1 - x1 * y0
+    return a / 2
+
+
+def reverse_contour(contour):
+    """Inverse le sens d'un contour fermé (même région, winding
+    opposé) en préservant les courbes quadratiques."""
+    segs = []
+    cur = contour[0][1] if contour else None
+    for seg in contour:
+        if seg[0] == 'M':
+            cur = seg[1]
+        elif seg[0] == 'L':
+            segs.append(('L', cur, seg[2]))
+            cur = seg[2]
+        else:
+            segs.append(('Q', cur, seg[2], seg[3]))
+            cur = seg[3]
+    if not segs:
+        return contour
+    out = [('M', segs[-1][-1])]
+    for s in reversed(segs):
+        if s[0] == 'L':
+            out.append(('L', s[2], s[1]))
+        else:
+            out.append(('Q', s[3], s[2], s[1]))
+    return out
+
+
 def xform_seg(seg, fn):
     if seg[0] == 'M':
         return ('M', fn(seg[1]))
@@ -158,7 +192,7 @@ def mouth_filter(contour, fill_rgb, ymin_px, h_px):
 # ----------------------------------------------------------------------
 def transplant_runs(src_path, src_cid, dst_bbox, target_bounds_twips,
                     mode='fill', v_anchor='top', contour_filter=None,
-                    recolor=None, pad=False):
+                    recolor=None, pad=False, flip_small_positive=False):
     _tag, bounds, fills, runs = decode(src_path, src_cid)
     ymin_px = bounds[2] / R.TW
     h_px = (bounds[3] - bounds[2]) / R.TW
@@ -180,6 +214,22 @@ def transplant_runs(src_path, src_cid, dst_bbox, target_bounds_twips,
         raise RuntimeError(f'transplant {src_cid}: aucun contour gardé')
     pts = [p for _a, _b, c in items for p in sampled_pts(c)]
     sbb = B.bbox_of(pts)
+    if flip_small_positive:
+        # Dents transparentes (captures 15-19) : les petites mèches
+        # détail ont un winding opposé à la masse principale et
+        # s'annulent mutuellement dans le remplissage du moteur.
+        # On inverse leur sens (même région peinte, winding aligné).
+        # L'anneau de contour (grand positif) n'est pas touché.
+        total_area = max(1e-9, (sbb[1] - sbb[0]) * (sbb[3] - sbb[2]))
+        flipped = []
+        for r0, r1, c in items:
+            cpts = sampled_pts(c)
+            if len(cpts) >= 3 and _signed_area_pts(cpts) > 0:
+                cb = B.bbox_of(cpts)
+                if (cb[1] - cb[0]) * (cb[3] - cb[2]) < 0.25 * total_area:
+                    c = reverse_contour(c)
+            flipped.append((r0, r1, c))
+        items = flipped
     sw = max(1e-6, sbb[1] - sbb[0])
     sh = max(1e-6, sbb[3] - sbb[2])
     tw = dst_bbox[1] - dst_bbox[0]
@@ -247,17 +297,12 @@ def glove_color(rgb):
 
 
 def glove_runs(cid):
-    """Clone structurel du gant de base, couleurs remappées.
-
-    Le moteur du jeu recolore par INDEX certains slots de fill des
-    armes/gants (peaux->bleu roi vues capture 17/18 quand la peau
-    tombait dans la zone recolorée). Parade : tableau de fills
-    reconstruit avec 23 fills factices en tête ; les 5 vraies
-    couleurs (noir, peau, ombre, sombre, sangle) sont ajoutées
-    après, index >= 24, hors de portée du schéma de recoloration.
-    Les factices ne sont référencés par aucun contour."""
+    """Clone structurel du gant de base, couleurs remappées ; contours
+    gardent leurs index de fills d'origine quand la couleur remappée
+    existe déjà dans le tableau, sinon ajout en fin (évite les slots
+    recolorés par le jeu)."""
     _tag, _bounds, fills, runs = decode(BASE, cid)
-    pool = FillPool([(1, 1, 1)] * 23)
+    pool = FillPool([resolve(f) for f in fills])
     out = []
     for f0, f1, _ln, contours in runs:
         r0, r1 = resolve(f0), resolve(f1)
@@ -305,19 +350,16 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     R.encode_rect(bw, *bounds)
     content += bw.to_bytes()
     fill_bytes = R.encode_fill_array(fills, use_alpha)
-    # En-tête initial VIDE (0 fill, 0 ligne, nibbles 0,0), exactement
-    # comme les shapes Flash IDE du mod source : les tableaux sont
-    # fournis par le premier record NewStyles de chaque contour.
-    content.append(0)
+    content += fill_bytes
     content.append(0)
     maxidx = 1
     for i0, i1, _c in runs:
         maxidx = max(maxidx, i0 or 0, i1 or 0)
     nfb = max(1, maxidx.bit_length())
     bw = R.BitWriter()
-    bw.write(0, 4)  # nfb initial
-    bw.write(0, 4)  # nlb initial
-    cur_nfb = 0
+    bw.write(nfb, 4)
+    bw.write(0, 4)
+    state0 = state1 = 0
 
     def flush_bits():
         content.extend(bw.to_bytes())
@@ -326,60 +368,32 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
     for f0idx, f1idx, contours in runs:
         t0, t1 = f0idx or 0, f1idx or 0
         for segs in contours:
-            # Mini-tableau du contour (pattern Flash IDE vérifié sur
-            # le dump source 264/212 : le record suivant le
-            # NewStyles référence TOUJOURS l'index 1 — le tableau du
-            # groupe ne contient que les fills du contour). Un index
-            # > 1 après un NewStyles est mal résolu par le moteur
-            # (noir plein, captures 20/21).
-            mini = []
-            if t0:
-                mini.append(rgbs[t0 - 1])
-            if t1 and (not t0 or rgbs[t1 - 1] != rgbs[t0 - 1]):
-                mini.append(rgbs[t1 - 1])
-            if not mini:
-                mini = [(0, 0, 0)]
-            mi0 = (mini.index(rgbs[t0 - 1]) + 1) if t0 else 0
-            mi1 = (mini.index(rgbs[t1 - 1]) + 1) if t1 else 0
-            nfb_new = max(1, len(mini).bit_length())
-            mini_bytes = R.encode_fill_array(
-                [('solid', (r, g, b, 255)) for r, g, b in mini], use_alpha)
-            # Record A : NewStyles façon Flash IDE : TOUS les flags
-            # à 1, index 0 partout (lus avec l'ancien nfb), puis les
-            # tableaux byte-alignés et les nouveaux nibbles.
-            bw.write(0, 1)  # typeFlag
-            bw.write(1, 1)  # newStyles
-            bw.write(1, 1)  # lineStyle
-            bw.write(1, 1)  # fillStyle1
-            bw.write(1, 1)  # fillStyle0
-            bw.write(0, 1)  # moveTo
-            bw.write(0, cur_nfb)  # fillStyle0 = 0 (aucun)
-            bw.write(0, cur_nfb)  # fillStyle1 = 0 (aucun)
-            # lineStyle = 0 : nlb toujours 0, rien à écrire
-            flush_bits()
-            content += mini_bytes
-            content.append(0)
-            bw.write(nfb_new, 4)
-            bw.write(0, 4)
-            cur_nfb = nfb_new
-            # Record B : fills du contour (index dans le mini-
-            # tableau) + moveTo
+            need_reset = (t0 == 0 and state0 != 0) or (t1 == 0 and state1 != 0)
+            set0 = (t0 != 0 and (t0 != state0 or need_reset))
+            set1 = (t1 != 0 and (t1 != state1 or need_reset))
             first = segs[0][1]
             mx, my = int(round(first[0] * R.TW)), int(round(first[1] * R.TW))
             mb = max(R.signed_bits_needed(mx), R.signed_bits_needed(my), 1)
             bw.write(0, 1)  # typeFlag
-            bw.write(0, 1)  # newStyles
+            bw.write(1 if need_reset else 0, 1)  # newStyles
             bw.write(0, 1)  # lineStyle
-            bw.write(1 if t1 else 0, 1)  # fillStyle1 (ordre du fil)
-            bw.write(1 if t0 else 0, 1)  # fillStyle0
+            bw.write(1 if set1 else 0, 1)  # fillStyle1 (ordre du fil)
+            bw.write(1 if set0 else 0, 1)  # fillStyle0
             bw.write(1, 1)  # moveTo
             bw.write(mb, 5)
             bw.write_signed(mx, mb)
             bw.write_signed(my, mb)
-            if mi0:
-                bw.write(mi0, nfb_new)
-            if mi1:
-                bw.write(mi1, nfb_new)
+            if set0:
+                bw.write(t0, nfb)
+            if set1:
+                bw.write(t1, nfb)
+            if need_reset:
+                flush_bits()
+                content += fill_bytes
+                content.append(0)
+                bw.write(nfb, 4)
+                bw.write(0, 4)
+            state0, state1 = t0, t1
             cur = (mx, my)
             for seg in segs[1:]:
                 if seg[0] == 'L':
@@ -418,7 +432,7 @@ def build_shape_stream(cid, orig_bounds_twips, shape_num, rgbs, runs):
 # ----------------------------------------------------------------------
 _SIMPLE = [
     (149, 214, 'fill', {'recolor': JAW_MAP}),
-    (980, 264, 'uniform-w', {'v_anchor': 'top', 'inset': 0.05}),
+    (980, 264, 'uniform-w', {'v_anchor': 'top', 'inset': 0.05, 'flip': True}),
     (948, 262, 'uniform-w', {'v_anchor': 'top'}),
     (737, 254, 'fill', {}),
     (705, 252, 'fill', {}),
@@ -488,7 +502,8 @@ def main():
             rgbs, runs = transplant_runs(
                 JJK, src, bb, tb, mode=mode,
                 v_anchor=opts.get('v_anchor', 'top'),
-                recolor=opts.get('recolor'))
+                recolor=opts.get('recolor'),
+                flip_small_positive=opts.get('flip', False))
             if opts.get('brassard'):
                 # sangle sombre : contours bonus depuis les contours
                 # transplantés (bande découpée sur la silhouette)
@@ -519,11 +534,13 @@ def main():
                 v_anchor='bottom', contour_filter=mf)
         elif cid in _SWORDS:
             rgbs, runs = transplant_runs(JJK, 212, target_bbox(cid, 'all'), tb,
-                                         mode='fit', pad=True)
-        elif cid in B.GLOVE_CIDS or cid in (1530, 1532, 1534):
-            # 1530/1532/1534 : variantes gant sombres oubliees par la
-            # liste historique (capture 19 : gant gauche bleu = shape
-            # non remappee dont les fills sentinel sont recolores).
+                                         mode='fit')
+        elif cid in B.GLOVE_CIDS or cid in (1222, 1530, 1532, 1534,
+                                             2042, 2046, 2074, 2078):
+            # Variantes gant oubliees par la liste historique :
+            # le moteur place des shapes en dehors de GLOVE_CIDS
+            # (gant gauche bleu roi en jeu = palette stock dont les
+            # gris sentinel sont recolorés par le schéma joueur).
             rgbs, runs = glove_runs(cid)
         else:
             continue
