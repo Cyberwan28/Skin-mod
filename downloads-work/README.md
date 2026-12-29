@@ -4,6 +4,7 @@
 
 ## Archives
 
+- `blacklight-sword-fists-unarmed-TEST.zip` — **TEST BLACK LIGHT ISOLÉ** : uniquement Sword, Fists et Unarmed. Unarmed est identique à la base.
 - `all-five-mods-COMPLETE-TEST.zip` — **BUNDLE COMPLET DE TEST** : les fichiers finaux de Black Hit, Black Light, Dash, KO Banned et RainbowVal, avec les fichiers partagés dédupliqués et les sons KO. Voir `MANIFEST.json` dans l’archive.
 - `black-hit-dash-gold-combined-TRIALS.zip` — **COMBINÉ POUR TEST** : Black Hit hybride dash + Dash Gold sélectif ou générique. Choisir une seule variante `SFX_1.swf`. Voir `review_black_hit/combined/`.
 - `dash-gold-TRIALS.zip` — deux essais Gold pour `SFX_1.swf` : générique (83 couleurs) et sélectif (63 couleurs, 20 conservés). Voir `review_dash/REVIEW.md`.

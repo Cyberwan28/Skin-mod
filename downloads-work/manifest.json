@@ -113,6 +113,19 @@
         "bones/Bones_Unarmed.swf",
         "sounds/Sound.swf"
       ]
+    },
+    {
+      "file": "blacklight-sword-fists-unarmed-TEST.zip",
+      "bytes": 16021628,
+      "sha256": "cb6e438fdacceb5218af6ffd87b78f683dd4a74f57988c0ce24fce94a4adf393",
+      "contents": [
+        "MANIFEST.json",
+        "README.txt",
+        "SHA256SUMS.txt",
+        "bones/Bones_Fists.swf",
+        "bones/Bones_Sword.swf",
+        "bones/Bones_Unarmed.swf"
+      ]
     }
   ],
   "source_and_protected_sha256": {
@@ -134,6 +147,7 @@
     "Combined review compares 54 representative frame pairs; it is not gameplay validation.",
     "all-five-mods-COMPLETE-TEST.zip is a complete five-mod test bundle using the final files from the five existing releases.",
     "Shared SFX_1 and Bones_Fists/Bones_Sword final blobs are included once; no new merge was performed for the bundle.",
-    "KO sounds/Sound.swf is included read-only from the preserved banned_ko-effect_07c1f folder."
+    "KO sounds/Sound.swf is included read-only from the preserved banned_ko-effect_07c1f folder.",
+    "blacklight-sword-fists-unarmed-TEST.zip isolates only Black Light Sword, Fists and Unarmed; Unarmed is identical to base."
   ]
 }

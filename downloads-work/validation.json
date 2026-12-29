@@ -589,7 +589,10 @@
     "black_hit_dash_gold_combined_representative_frames_pixel_identical": true,
     "complete_five_mod_bundle_pass": true,
     "complete_five_mod_bundle_files": 22,
-    "complete_five_mod_bundle_gameplay_validated": false
+    "complete_five_mod_bundle_gameplay_validated": false,
+    "blacklight_sword_fists_unarmed_test_pass": true,
+    "blacklight_sword_fists_unarmed_test_files": 3,
+    "blacklight_sword_fists_unarmed_unarmed_identical_to_base": true
   },
   "black_hit_hybrid": {
     "base": {
@@ -1522,6 +1525,76 @@
     "all_packaged_swfs_parse": true,
     "includes_ko_sound": true,
     "zip_crc_pass": true,
+    "gameplay_validated": false
+  },
+  "blacklight_sword_fists_unarmed_test": {
+    "archive": {
+      "file": "blacklight-sword-fists-unarmed-TEST.zip",
+      "bytes": 16021628,
+      "sha256": "cb6e438fdacceb5218af6ffd87b78f683dd4a74f57988c0ce24fce94a4adf393",
+      "contents": [
+        "MANIFEST.json",
+        "README.txt",
+        "SHA256SUMS.txt",
+        "bones/Bones_Fists.swf",
+        "bones/Bones_Sword.swf",
+        "bones/Bones_Unarmed.swf"
+      ]
+    },
+    "source_tag": "mod-blacklight-v1",
+    "files": [
+      {
+        "path": "bones/Bones_Sword.swf",
+        "source_release_path": "Mod a faire/sorties/BlackLight/Bones_Sword.swf",
+        "source_tag": "mod-blacklight-v1",
+        "sha256": "f3fe179c30af1ad503990e6e5fac78b66154100560610bfbc2c8a3d17fad49f5",
+        "bytes": 5912593,
+        "identical_to_base": false
+      },
+      {
+        "path": "bones/Bones_Fists.swf",
+        "source_release_path": "Mod a faire/sorties/BlackLight/Bones_Fists.swf",
+        "source_tag": "mod-blacklight-v1",
+        "sha256": "d48c20a737de6c2b797e584f5711fde23b1952f50918b626a9e44d709442bc95",
+        "bytes": 10087229,
+        "identical_to_base": false
+      },
+      {
+        "path": "bones/Bones_Unarmed.swf",
+        "source_release_path": "Mod a faire/sorties/BlackLight/Bones_Unarmed.swf",
+        "source_tag": "mod-blacklight-v1",
+        "sha256": "cc2a1b16e9ac25eb15815caea40b4c9fcd077e2d7c859c40a85ab7b1f66cfa73",
+        "bytes": 17708,
+        "identical_to_base": true
+      }
+    ],
+    "swf_parse_report": {
+      "Bones_Sword.swf": {
+        "passed": true,
+        "tags": 3042,
+        "shapes": 2405,
+        "bytes": 5912593,
+        "sha256": "f3fe179c30af1ad503990e6e5fac78b66154100560610bfbc2c8a3d17fad49f5",
+        "identical_to_base": false
+      },
+      "Bones_Fists.swf": {
+        "passed": true,
+        "tags": 3260,
+        "shapes": 2426,
+        "bytes": 10087229,
+        "sha256": "d48c20a737de6c2b797e584f5711fde23b1952f50918b626a9e44d709442bc95",
+        "identical_to_base": false
+      },
+      "Bones_Unarmed.swf": {
+        "passed": true,
+        "tags": 7,
+        "shapes": 0,
+        "bytes": 17708,
+        "sha256": "cc2a1b16e9ac25eb15815caea40b4c9fcd077e2d7c859c40a85ab7b1f66cfa73",
+        "identical_to_base": true
+      }
+    },
+    "unarmed_identical_to_base": true,
     "gameplay_validated": false
   }
 }
