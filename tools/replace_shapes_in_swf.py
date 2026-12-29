@@ -748,13 +748,19 @@ def build_shape_content(cid, orig_bounds_twips, shape_num, svg_path, gradients,
             bw.write(0, 1)  # typeFlag = style change
             bw.write(0, 1)  # newStyles
             bw.write(0, 1)  # lineStyle
+            bw.write(1, 1)  # fillStyle0
             bw.write(1, 1)  # fillStyle1
-            bw.write(0, 1)  # fillStyle0
             bw.write(1, 1)  # moveTo
             bw.write(mb, 5)
             bw.write_signed(mx, mb)
             bw.write_signed(my, mb)
-            bw.write(fill_idx, nfb)
+            # fill0 ET fill1 au même index : le remplissage devient
+            # insensible à l'orientation du contour (et à l'ordre des
+            # flags fill0/fill1, qui diffère entre spec et notre ancien
+            # encodage — il causait des zones transparentes en jeu,
+            # visibles comme le ciel à travers frange/gants/torse).
+            bw.write(fill_idx, nfb)  # fillStyle0
+            bw.write(fill_idx, nfb)  # fillStyle1
             cur = (mx, my)
             for seg in segs:
                 if seg[0] == "L":

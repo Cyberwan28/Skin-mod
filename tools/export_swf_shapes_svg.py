@@ -221,6 +221,12 @@ def decode_shape(body, pos, tag_type):
                 nfb = br.read(4)
                 nlb = br.read(4)
                 state = [0, 0, 0]
+            elif ((f0 and new_f0 != state[0]) or (f1 and new_f1 != state[1])
+                  or (ls and new_ls != state[2])):
+                # changement de style : clore le run courant AVANT
+                # d'appliquer le nouveau (sinon tout le shape se retrouve
+                # dans un seul run étiqueté par le dernier style lu)
+                flush_run()
             if f0:
                 state[0] = new_f0
             if f1:

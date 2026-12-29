@@ -242,6 +242,12 @@ def transplant(root, src_cid, dst_bbox, mode='fill', v_anchor='top',
             tx = dst_bbox[1] - sbb[1] * sx
         else:  # center
             tx = (dst_bbox[0] + dst_bbox[1]) / 2 - (sbb[0] + sbb[1]) / 2 * sx
+    elif mode == 'fit':
+        # tient dans la bbox sur les deux axes, ancré bas-centre
+        # (la poignée reste à sa place pour la main)
+        sx = sy = min(tw / sw, th / sh)
+        ty = dst_bbox[3] - sbb[3] * sy
+        tx = (dst_bbox[0] + dst_bbox[1]) / 2 - (sbb[0] + sbb[1]) / 2 * sx
     else:
         raise ValueError(mode)
     # contours noirs d'abord (passes de contour sous les aplats)
@@ -359,8 +365,7 @@ def build_piece(cid):
     elif cid in B.GLOVE_CIDS or cid in (2513, 2514, 2547):
         author_glove3(root, base_paths, W, H)
     elif cid in _SWORDS:
-        transplant(root, 212, target_bbox(cid, 'all'), mode='uniform-h',
-                   h_anchor='center')
+        transplant(root, 212, target_bbox(cid, 'all'), mode='fit')
     else:
         raise RuntimeError(f'cid {cid} non mappé en v3')
     tree = ET.ElementTree(root)
