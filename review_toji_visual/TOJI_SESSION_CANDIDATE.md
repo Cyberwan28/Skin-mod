@@ -6,6 +6,11 @@
 
 **Statut : CANDIDAT DE DIAGNOSTIC — NON VALIDÉ EN JEU — NE PAS INSTALLER.**
 
+> Version précédente rejetée pour l’installation : elle contient une collision
+> entre le shape cloné `2498` et le sprite existant `2498`
+> (`a_Foot1Bent_Mikey`). Voir `TOJI_SESSION_CANDIDATE_FIXED.md` pour la
+> réparation de diagnostic ; celle-ci n’est pas validée en jeu non plus.
+
 Ce fichier est une nouvelle construction distincte de l’ancien Toji v4.6.
 Il ne doit pas être présenté comme une version finale du skin.
 

@@ -1,0 +1,33 @@
+{
+  "status": "CANDIDATE_DIAGNOSTIC_NOT_VALIDATED_DO_NOT_INSTALL",
+  "input": "review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE.swf",
+  "base": "/tmp/toji-work/Gfx_TechnoNinja.swf",
+  "output": "review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_FIXED.swf",
+  "input_sha256": "60cc7b6738731f3bdaa0fdd825db34403ecab249c2a4e06bcef1f31cec49f905",
+  "output_sha256": "a4c161292ce139369b16851973454b9dfd9112e01fc55903e2091e268721e29a",
+  "output_bytes": 1956708,
+  "repair": "reassign cloned shape character ID; preserve sprite and artwork",
+  "old_cloned_shape_id": 2498,
+  "new_cloned_shape_id": 2535,
+  "referencing_sprite_id": 981,
+  "rewritten_placeobject_references": 1,
+  "duplicate_definition_ids_before": [
+    2498
+  ],
+  "duplicate_definition_ids_after": [],
+  "missing_character_references_after": [],
+  "construction": "37 structural sprite clones + 36 permitted v4.6 shape replacements; duplicate character-ID repair",
+  "cloned_shape_count": 37,
+  "v46_replaced_shape_count": 36,
+  "tags": 2542,
+  "shapes": 1318,
+  "artwork_bytes_preserved_after_character_id": true,
+  "ruffle_full_loaded": true,
+  "ruffle_isolated_changed_sprites": {
+    "total": 37,
+    "failed": 0
+  },
+  "structural_reread": true,
+  "in_game_rig_validated": false,
+  "in_game_crash_validated": false
+}
