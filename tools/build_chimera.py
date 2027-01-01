@@ -37,6 +37,40 @@ SRC_DIR = os.path.join(ROOT, "Chimera val")
 OUT_SWF = os.path.join(ROOT, "Gfx_TechnoNinja_Chimera.swf")
 
 # slot TechnoNinja (cible) -> cid Chimera (source)
+#
+# Deux familles de cids coexistent dans le Gfx :
+#  - les cids "sprites" (80 pièces placées par les DefineSprite, exportés
+#    dans TechnoNinja/) : c'est ce que le moteur affiche pour le corps ;
+#  - les cids "engine" (variantes/poses, dont 36 poses de griffes) que le
+#    moteur utilise aussi : le mod Chimera original remplace CETTE famille,
+#    et chaque SVG source correspond EXACTEMENT (bounds+pivot) au cid
+#    éponyme du SWF de base. Ne pas les remplacer laisse des pièces stock
+#    (mitaines blanches capturées en jeu).
+#
+# 1) identité : cid Chimera -> même cid TechnoNinja (76 pièces, exact)
+# 2) MAP : cids "sprites" -> art Chimera par géométrie (vérifié captures)
+# 3) EXTRAS : variants de gants utilisés par le moteur (liste Toji v4.5)
+
+IDENTITY = {
+    47: 47, 94: 94, 141: 141, 175: 175,
+    207: 207, 239: 239, 271: 271, 303: 303,
+    335: 335, 367: 367, 399: 399, 431: 431, 463: 463, 494: 494,
+    524: 524, 557: 557, 589: 589, 607: 607, 639: 639,
+    671: 671, 703: 703, 735: 735, 767: 767, 799: 799, 831: 831,
+    849: 849, 865: 865, 883: 883, 901: 901, 916: 916, 918: 918, 946: 946,
+    978: 978, 1009: 1009,
+    1037: 1037, 1065: 1065, 1093: 1093,
+    1121: 1121, 1149: 1149, 1177: 1177,
+    1238: 1238, 1270: 1270, 1302: 1302, 1334: 1334, 1366: 1366,
+    1398: 1398, 1430: 1430, 1462: 1462, 1494: 1494, 1526: 1526,
+    1558: 1558, 1590: 1590, 1622: 1622, 1654: 1654, 1686: 1686,
+    1718: 1718, 1750: 1750, 1782: 1782, 1814: 1814, 1846: 1846,
+    1878: 1878, 1920: 1920, 1960: 1960, 2001: 2001, 2058: 2058,
+    2090: 2090, 2122: 2122, 2154: 2154, 2186: 2186, 2218: 2218,
+    2250: 2250, 2282: 2282, 2314: 2314, 2346: 2346, 2378: 2378,
+    2422: 2422,
+}
+
 MAP = {
     # épées
     1: 47, 49: 141, 96: 94,
@@ -68,13 +102,28 @@ MAP = {
     1400: 1398, 1432: 1430, 1464: 1462, 1496: 1494, 1528: 1526,
     1560: 1558, 1592: 1590, 1624: 1622, 1656: 1654, 1688: 1686,
     1720: 1718, 1752: 1750, 1784: 1782, 1816: 1814, 1848: 1846,
-    1880: 1878, 1922: 1920, 1962: 1960, 2028: 2001, 2060: 2058,
-    2092: 2090, 2124: 2122, 2156: 2154, 2188: 2186, 2220: 2218,
-    2252: 2250, 2284: 2282, 2316: 2314, 2348: 2346, 2380: 2378,
+    1880: 1878, 1922: 1920, 1962: 2001, 2028: 2058, 2060: 2090,
+    2092: 2122, 2124: 2154, 2156: 2186, 2188: 2218, 2220: 2250,
+    2252: 2282, 2284: 2314, 2316: 2346, 2348: 2378, 2380: 2422,
     1208: 2422,
     # hanches + queue (slot waist ; 2547 n'existe pas dans ce SWF)
     496: 524,
 }
+
+# variants de gants utilisés par le moteur (liste Toji v4.5, prouvée en jeu) :
+# mêmes bounds que leur slot jumeau -> même art que ce slot
+EXTRAS = {
+    1222: 2422,                           # jumeau de 1208
+    1530: 1526, 1532: 1526, 1534: 1526,   # jumeaux de 1528
+    2042: 2058, 2046: 2058,               # jumeaux de 2028
+    2074: 2090, 2078: 2090,               # jumeaux de 2060
+}
+
+# fusion finale (l'identité prime : bounds+pivot exacts)
+FINAL = {}
+FINAL.update(MAP)
+FINAL.update(IDENTITY)
+FINAL.update(EXTRAS)
 
 
 def encode_tag(tag_type, content):
@@ -89,7 +138,7 @@ def main():
     body = info["body"]
 
     parsed = {}
-    for tcid, scid in sorted(MAP.items()):
+    for tcid, scid in sorted(FINAL.items()):
         src = os.path.join(SRC_DIR, f"{scid}.svg")
         if tcid not in info["shapes"]:
             print(f"Ignoré (slot {tcid} absent du SWF de base)")
