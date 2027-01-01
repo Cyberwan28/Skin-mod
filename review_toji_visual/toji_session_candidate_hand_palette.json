@@ -1,0 +1,2061 @@
+{
+  "status": "CANDIDATE_DIAGNOSTIC_NOT_VALIDATED_DO_NOT_INSTALL",
+  "input": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_BASE_HANDS_MOUTH.swf",
+  "input_sha256": "01cdcce1f35526042ed6cab029a0293ea219019384f3a320fff6418e23ab20d1",
+  "output": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_HAND_PALETTE.swf",
+  "output_sha256": "2169178a4d8258ce966e1fd0655a2f0632496cfc741b1d864f4d603afeadf6c0",
+  "output_bytes": 1956704,
+  "construction": "RGB-only palette patch to 36 TechNinja hand/glove shapes",
+  "shape_ids": [
+    1208,
+    1240,
+    1272,
+    1304,
+    1336,
+    1368,
+    1400,
+    1432,
+    1464,
+    1496,
+    1528,
+    1560,
+    1592,
+    1624,
+    1656,
+    1688,
+    1720,
+    1752,
+    1784,
+    1816,
+    1848,
+    1880,
+    1922,
+    1962,
+    2028,
+    2060,
+    2092,
+    2124,
+    2156,
+    2188,
+    2220,
+    2252,
+    2284,
+    2316,
+    2348,
+    2380
+  ],
+  "color_references": 380,
+  "color_patches": 314,
+  "color_map": {
+    "#889c9f": "#f8c394",
+    "#687e82": "#a27974",
+    "#d0dddb": "#eed0b8",
+    "#fefefe": "#eed0b8",
+    "#cccccc": "#a27974",
+    "#151f40": "#26282f",
+    "#3d4772": "#26282f",
+    "#36f4fe": "#26282f",
+    "#b3fbff": "#a27974",
+    "#72736c": "#26282f",
+    "#445861": "#26282f",
+    "#85888f": "#a27974",
+    "#999999": "#a27974",
+    "#e6e6e6": "#eed0b8",
+    "#00ff00": "#26282f",
+    "#ffffff": "#eed0b8",
+    "#0f0f11": "#26282f",
+    "#ff0000": "#a27974"
+  },
+  "changed_tags": [
+    850392,
+    887153,
+    922757,
+    965097,
+    1007482,
+    1054587,
+    1093294,
+    1137412,
+    1172927,
+    1208893,
+    1245491,
+    1283540,
+    1320309,
+    1358710,
+    1397383,
+    1435526,
+    1471896,
+    1507988,
+    1539891,
+    1586217,
+    1635409,
+    1681604,
+    1712768,
+    1737476,
+    1776493,
+    1801757,
+    1826136,
+    1863577,
+    1901700,
+    1938747,
+    1970819,
+    2001200,
+    2029625,
+    2058512,
+    2092492,
+    2120445
+  ],
+  "other_tags_copied_raw": true,
+  "all_sprite_tags_unchanged": true,
+  "restored_forearm_sprite_ids_unchanged": [
+    178,
+    210,
+    242,
+    274
+  ],
+  "mouth_shape_2528_unchanged": true,
+  "geometry_and_non_color_bytes_unchanged": true,
+  "decoded_target_shapes": 36,
+  "tags": 2542,
+  "shapes": 1318,
+  "duplicate_definition_ids": {},
+  "missing_character_references": [],
+  "in_game_rig_validated": false,
+  "in_game_crash_validated": false,
+  "visual_scope": "Recolor of existing geometry; retains the mechanical disk/emblem and is not exact reference artwork.",
+  "changes": [
+    {
+      "shape_id": 1208,
+      "body_offset": 850413,
+      "old": "#72736c",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850417,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850421,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850425,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850429,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850433,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850437,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850441,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850445,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 887174,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 887178,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 887182,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 887186,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 887190,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 888292,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 888296,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 922778,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 922782,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923881,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923885,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923889,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923893,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923897,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923901,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923905,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923909,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 965118,
+      "old": "#ff0000",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 965122,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 965126,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966310,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966314,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966318,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966322,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966326,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966330,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966334,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966338,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966342,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1007503,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1007507,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1008996,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009000,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009004,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009008,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009012,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009016,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009020,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009024,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009028,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1054608,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1054612,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055534,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055538,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055542,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055546,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055550,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055554,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055558,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055562,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055566,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1093315,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1093319,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094521,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094525,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094529,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094533,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094537,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094541,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094545,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094549,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094553,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137433,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137437,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137441,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137445,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137449,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137453,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137457,
+      "old": "#00ff00",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1138314,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1138318,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172948,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172952,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172956,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172960,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172964,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172968,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172972,
+      "old": "#00ff00",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1173829,
+      "old": "#ffffff",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1173833,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1173837,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1208914,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1208918,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1208922,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1208926,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1208930,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1209644,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1209648,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1245512,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1245516,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1245520,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1245524,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1245528,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1246242,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1246246,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1283561,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1283565,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1283569,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1283573,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1283577,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1284291,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1284295,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1320330,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1320334,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1320338,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1320342,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1320346,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1321477,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1321481,
+      "old": "#445861",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1321485,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1321489,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1358731,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1358735,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1358739,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1358743,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1358747,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1359849,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1359853,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1397400,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1397408,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1397412,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1397416,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1397420,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1398522,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1398526,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435543,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435574,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435578,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435582,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435586,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435590,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1436693,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1436697,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471917,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471921,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471925,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471929,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471933,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1472579,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1472583,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508009,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508013,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508017,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508021,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508025,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508671,
+      "old": "#e6e6e6",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508675,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508679,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1539912,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1539916,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541417,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541421,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541425,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541429,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541433,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541437,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541441,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1586238,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1586242,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587929,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587933,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587937,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587941,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587945,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587949,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587953,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1635430,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1635434,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636941,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636945,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636949,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636953,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636957,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636961,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636965,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681625,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681629,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681633,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681637,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681641,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681645,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1880,
+      "body_offset": 1681649,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712785,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712793,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712797,
+      "old": "#0f0f11",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712801,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712805,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712809,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712813,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1922,
+      "body_offset": 1712817,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737493,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737501,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737505,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737509,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737513,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737517,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737521,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 1962,
+      "body_offset": 1737525,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776514,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776518,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776522,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776526,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776530,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776534,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776538,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776542,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801778,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801782,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801786,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801790,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801794,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801798,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801802,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801806,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826157,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826161,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826832,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826836,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826840,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826844,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826848,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826852,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826856,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826860,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1863598,
+      "old": "#999999",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1863602,
+      "old": "#85888f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1863606,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1863610,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864322,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864326,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864330,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864334,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864338,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864342,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864346,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864350,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1901721,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1901725,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902490,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902494,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902498,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902502,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902506,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902510,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902514,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902518,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902522,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1938768,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1938772,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939193,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939197,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939201,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939205,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939209,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939213,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939217,
+      "old": "#cccccc",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939221,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939225,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970840,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970844,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970848,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970852,
+      "old": "#00ff00",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970856,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970860,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970864,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1971727,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1971731,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001221,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001225,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001229,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001233,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001237,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001951,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001955,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2029646,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2029650,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2029654,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2029658,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2029662,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2030764,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2030768,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2058533,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2058537,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2058541,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2058545,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2058549,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2059627,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2059631,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092513,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092517,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092521,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092525,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092529,
+      "old": "#3d4772",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2093184,
+      "old": "#ffffff",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2093188,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2093192,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120466,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120470,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120911,
+      "old": "#889c9f",
+      "new": "#f8c394"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120915,
+      "old": "#687e82",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120919,
+      "old": "#d0dddb",
+      "new": "#eed0b8"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120923,
+      "old": "#151f40",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120927,
+      "old": "#36f4fe",
+      "new": "#26282f"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120931,
+      "old": "#b3fbff",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120935,
+      "old": "#fefefe",
+      "new": "#eed0b8"
+    }
+  ],
+  "ruffle_full_loaded": true,
+  "ruffle_full_error_count": 0,
+  "ruffle_full_visual_note": "Full-file Ruffle load only; the root preview is gray and does not validate the character rig.",
+  "ruffle_isolated_sprites": 38,
+  "ruffle_isolated_loaded_count": 38,
+  "ruffle_isolated_error_count": 0,
+  "ruffle_isolated_loaded": {
+    "hand_1209": true,
+    "hand_1241": true,
+    "hand_1273": true,
+    "hand_1305": true,
+    "hand_1337": true,
+    "hand_1369": true,
+    "hand_1401": true,
+    "hand_1433": true,
+    "hand_1465": true,
+    "hand_1497": true,
+    "hand_1529": true,
+    "hand_1561": true,
+    "hand_1593": true,
+    "hand_1625": true,
+    "hand_1657": true,
+    "hand_1689": true,
+    "hand_1721": true,
+    "hand_1753": true,
+    "hand_1785": true,
+    "hand_1817": true,
+    "hand_1849": true,
+    "hand_1881": true,
+    "hand_2003": true,
+    "hand_1923": true,
+    "hand_1963": true,
+    "hand_2029": true,
+    "hand_2061": true,
+    "hand_2093": true,
+    "hand_2125": true,
+    "hand_2157": true,
+    "hand_2189": true,
+    "hand_2221": true,
+    "hand_2253": true,
+    "hand_2285": true,
+    "hand_2317": true,
+    "hand_2349": true,
+    "hand_2381": true,
+    "mouth_932": true
+  },
+  "mouth_pixel_difference_vs_published": 0,
+  "tested_palette_payload_matches": 36,
+  "preview_sheet": "review_toji_visual/session-previews/hand_palette_gloves.png",
+  "mouth_comparison": "review_toji_visual/session-previews/hand_palette_mouth_unchanged.png"
+}

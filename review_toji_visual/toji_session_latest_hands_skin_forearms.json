@@ -1,0 +1,325 @@
+{
+  "status": "CANDIDATE_DIAGNOSTIC_NOT_VALIDATED_IN_GAME_DO_NOT_INSTALL",
+  "input": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_HAND_PALETTE.swf",
+  "input_sha256": "2169178a4d8258ce966e1fd0655a2f0632496cfc741b1d864f4d603afeadf6c0",
+  "output": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_LATEST_HANDS_SKIN_FOREARMS_DO_NOT_INSTALL.swf",
+  "output_sha256": "9cc19e42dbe0a202f909f1e92bc0b6c61bf3a3b5ec8de5420983cb01d87ae0b4",
+  "output_bytes": 2104099,
+  "reference_candidate": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_REFERENCE_GLOVES_DO_NOT_INSTALL.swf",
+  "reference_candidate_sha256": "68cae173896c87cc39769c565bc974cb2d83899da320918ce115a116f6401502",
+  "base_swf_sha256": "fb8b1f86778a86ed01139a13f6e306ad46a22381c699336c58ad7c286801ac9c",
+  "hand_shape_ids": [
+    1208,
+    1240,
+    1272,
+    1304,
+    1336,
+    1368,
+    1400,
+    1432,
+    1464,
+    1496,
+    1528,
+    1560,
+    1592,
+    1624,
+    1656,
+    1688,
+    1720,
+    1752,
+    1784,
+    1816,
+    1848,
+    2028,
+    2060,
+    2092,
+    2124,
+    2156,
+    2188,
+    2220,
+    2252,
+    2284,
+    2316,
+    2348,
+    2380
+  ],
+  "recolored_base_forearm_shape_ids": [
+    177,
+    209,
+    241,
+    273
+  ],
+  "changed_shape_ids_vs_immediate_input": [
+    177,
+    209,
+    241,
+    273,
+    1208,
+    1240,
+    1272,
+    1304,
+    1336,
+    1368,
+    1400,
+    1432,
+    1464,
+    1496,
+    1528,
+    1560,
+    1592,
+    1624,
+    1656,
+    1688,
+    1720,
+    1752,
+    1784,
+    1816,
+    1848,
+    2028,
+    2060,
+    2092,
+    2124,
+    2156,
+    2188,
+    2220,
+    2252,
+    2284,
+    2316,
+    2348,
+    2380
+  ],
+  "added_bitmap_ids": [
+    60000,
+    60001,
+    60002,
+    60003,
+    60004
+  ],
+  "added_bitmap_count": 5,
+  "hand_shapes_byte_identical_to_reference_candidate": true,
+  "new_bitmaps_byte_identical_to_reference_candidate": true,
+  "all_sprite_timelines_byte_identical_to_immediate_input": true,
+  "forearm_edits_rgb_only": true,
+  "forearm_color_patch_count": 26,
+  "sprites_restored_vs_reference_candidate": [
+    178,
+    210,
+    242,
+    274,
+    1881,
+    1923,
+    1963,
+    2003
+  ],
+  "blank_mask_ids_absent": [
+    2536,
+    2537,
+    2538,
+    2539,
+    2540,
+    2541,
+    2542
+  ],
+  "mouth_shape_2528_unchanged": true,
+  "duplicate_definition_ids": {},
+  "missing_character_references": [],
+  "decoded_target_shapes": 37,
+  "tags": 2547,
+  "shapes": 1318,
+  "in_game_rig_validated": false,
+  "in_game_animation_validated": false,
+  "in_game_crash_validated": false,
+  "visual_scope": "Isolated Ruffle sprite previews only; no full rig, animation, installation, or in-game validation.",
+  "deliverables": {
+    "swf": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_LATEST_HANDS_SKIN_FOREARMS_DO_NOT_INSTALL.swf",
+    "hands_preview": "/home/user/Skin-mod/review_toji_visual/session-previews/latest_hands_skin_forearms_all.png",
+    "forearm_preview": "/home/user/Skin-mod/review_toji_visual/session-previews/latest_hands_skin_forearms.png",
+    "report": "/home/user/Skin-mod/review_toji_visual/toji_session_latest_hands_skin_forearms.json"
+  },
+  "validation": {
+    "isolated_ruffle_previews": {
+      "total": 42,
+      "loaded": 42,
+      "failed": 0,
+      "console_or_page_errors": 0
+    },
+    "hand_and_mouth_pixel_comparisons": [
+      {
+        "sprite": 1209,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1241,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1273,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1305,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1337,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1369,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1401,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1433,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1465,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1497,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1529,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1561,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1593,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1625,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1657,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1689,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1721,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1753,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1785,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1817,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 1849,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2029,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2061,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2093,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2125,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2157,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2189,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2221,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2253,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2285,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2317,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2349,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 2381,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      },
+      {
+        "sprite": 932,
+        "pixel_identical_to_reference_candidate": true,
+        "different_pixels": null
+      }
+    ],
+    "hand_pixel_identical_count": 33,
+    "mouth_pixel_identical_to_reference_candidate": true,
+    "full_swf_ruffle_loaded": true,
+    "full_swf_console_or_page_errors": 0
+  },
+  "scope": "Only the TechNinja hand/glove shapes and their associated forearm color shapes were edited; existing SWFs and other mods were not modified.",
+  "notes": "Ruffle isolated previews and full-SWF loading do not validate the complete rig, animations, installation, or in-game behavior."
+}

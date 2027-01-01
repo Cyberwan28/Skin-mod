@@ -1,0 +1,475 @@
+{
+  "status": "review-only structural trial; not approved, installed, or gameplay validated",
+  "archive": {
+    "file": "downloads-work/black-light-fists-unarmed-current-base-TRIAL.zip",
+    "bytes": 6508200,
+    "sha256": "d5c6ae9afb00b6dd76039c3ec3934f35cbefb8ba788dff9ebf7d1e1c6f676319"
+  },
+  "scope": {
+    "Fists": "19 ordinary base attack effects: 4 local recolors + 15 recreated symbols",
+    "Unarmed": "18 base attack sprites recreated; 3 item/Horn sprites excluded"
+  },
+  "files": [
+    {
+      "label": "Fists",
+      "base": "Mod a faire/Fichiers du jeu de base/bones/Bones_Fists.swf",
+      "old": "Mod a faire/Fichier modifier a adapter/black_light_attacks_v003/black_light_attacks_v0.0.3/bones/Bones_Fists.swf",
+      "base_sha256": "11010d3e04dd83b323ee16de150256d9accb59562eeff6539115618dc9c7caec",
+      "old_sha256": "9ee74e0e39ccb860b34c10af7b767d323bf37428e5e271c0ccc95abe4db2c0f2",
+      "output_sha256": "c5b4d34f1ef79614143b0cbb86e92ef2de40cc4ff0f7c3c1ef9d8289f47a3560",
+      "imported_sprites": 15,
+      "local_sprites": 4,
+      "selected_shapes": 69,
+      "rgb_records_changed": 113,
+      "rgb_records_examined": 193,
+      "tags": {
+        "base": 2867,
+        "output": 2920
+      },
+      "shapes": {
+        "base": 2426,
+        "output": 2464
+      },
+      "sprites": {
+        "base": 429,
+        "output": 444
+      },
+      "shape_id_map": {
+        "2464": 4039,
+        "2465": 4040,
+        "2466": 4041,
+        "2490": 4042,
+        "2491": 4043,
+        "2492": 4044,
+        "2495": 4045,
+        "2496": 4046,
+        "2497": 4047,
+        "2498": 4048,
+        "2500": 4049,
+        "2501": 4050,
+        "2504": 4051,
+        "2507": 4052,
+        "2511": 4053,
+        "2512": 4054,
+        "2514": 4055,
+        "2515": 4056,
+        "2517": 4057,
+        "2518": 4058,
+        "2522": 4059,
+        "2525": 4060,
+        "2526": 4061,
+        "2527": 4062,
+        "2528": 4063,
+        "2530": 4064,
+        "2531": 4065,
+        "2532": 4066,
+        "2533": 4067,
+        "2536": 4068,
+        "2537": 4069,
+        "2538": 4070,
+        "2541": 4071,
+        "2542": 4072,
+        "2544": 4073,
+        "2545": 4074,
+        "2546": 4075,
+        "2547": 4076
+      },
+      "imported_mapping": [
+        {
+          "old_sprite_id": 2467,
+          "target_sprite_id": 3785,
+          "old_name": "a_SwooshFistsAttackUp",
+          "target_name": "a_SwooshFistsAttackUp",
+          "shape_references": 3
+        },
+        {
+          "old_sprite_id": 2493,
+          "target_sprite_id": 3811,
+          "old_name": "a_SwooshFAttackAirDownHeavy2",
+          "target_name": "a_SwooshFAttackAirDownHeavy2",
+          "shape_references": 3
+        },
+        {
+          "old_sprite_id": 2499,
+          "target_sprite_id": 3817,
+          "old_name": "a_FFXAttackDown_Front",
+          "target_name": "a_FFXAttackDown_Front",
+          "shape_references": 4
+        },
+        {
+          "old_sprite_id": 2502,
+          "target_sprite_id": 3820,
+          "old_name": "a_FFXAttackDown_Rear",
+          "target_name": "a_FFXAttackDown_Rear",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 2505,
+          "target_sprite_id": 3823,
+          "old_name": "a_SwooshFMultiFist",
+          "target_name": "a_SwooshFMultiFist",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 2508,
+          "target_sprite_id": 3826,
+          "old_name": "a_SwooshFAttackNeutral",
+          "target_name": "a_SwooshFAttackNeutral",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 2513,
+          "target_sprite_id": 3831,
+          "old_name": "a_SwooshFAttackAir4Hitb",
+          "target_name": "a_SwooshFAttackAir4Hitb",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 2516,
+          "target_sprite_id": 3834,
+          "old_name": "a_SwooshFAttackAir4Hit",
+          "target_name": "a_SwooshFAttackAir4Hit",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 2519,
+          "target_sprite_id": 3837,
+          "old_name": "a_SwooshFickAttackMisc3",
+          "target_name": "a_SwooshFickAttackMisc3",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 2523,
+          "target_sprite_id": 3841,
+          "old_name": "a_SwooshFAttackSideb",
+          "target_name": "a_SwooshFAttackSideb",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 2529,
+          "target_sprite_id": 3847,
+          "old_name": "a__FistsTempAnimation_AirHeavyDownSFX1",
+          "target_name": "a_AirHeavyDownSFX1",
+          "shape_references": 4
+        },
+        {
+          "old_sprite_id": 2534,
+          "target_sprite_id": 3852,
+          "old_name": "a__FistsTempAnimation_AirHeavyDownSFX2",
+          "target_name": "a_AirHeavyDownSFX2",
+          "shape_references": 4
+        },
+        {
+          "old_sprite_id": 2539,
+          "target_sprite_id": 3857,
+          "old_name": "a_SwooshFsomgt",
+          "target_name": "a_SwooshFsomgt",
+          "shape_references": 3
+        },
+        {
+          "old_sprite_id": 2543,
+          "target_sprite_id": 3861,
+          "old_name": "a_SwooshFAttackAirDownHeavyHitGround",
+          "target_name": "a_SwooshFAttackAirDownHeavyHitGround",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 2548,
+          "target_sprite_id": 3866,
+          "old_name": "a_SwooshFickAttackMiscExplosion",
+          "target_name": "a_SwooshFickAttackMiscExplosion",
+          "shape_references": 4
+        }
+      ],
+      "local_mapping": [
+        {
+          "sprite_id": 1832,
+          "name": "a_SwooshFAttackUpSmash",
+          "shape_ids": [
+            1830,
+            1831
+          ]
+        },
+        {
+          "sprite_id": 1868,
+          "name": "a_SwooshFSmashSidebee",
+          "shape_ids": [
+            1857,
+            1858,
+            1859,
+            1860,
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867
+          ]
+        },
+        {
+          "sprite_id": 3794,
+          "name": "a_SwooshFSmashDownb",
+          "shape_ids": [
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793
+          ]
+        },
+        {
+          "sprite_id": 3806,
+          "name": "a_SwooshFSmashDowna",
+          "shape_ids": [
+            3795,
+            3796,
+            3797,
+            3798,
+            3799,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Unarmed",
+      "base": "Mod a faire/Fichiers du jeu de base/bones/Bones_Unarmed.swf",
+      "old": "Mod a faire/Fichier modifier a adapter/black_light_attacks_v003/black_light_attacks_v0.0.3/bones/Bones_Unarmed.swf",
+      "base_sha256": "cc2a1b16e9ac25eb15815caea40b4c9fcd077e2d7c859c40a85ab7b1f66cfa73",
+      "old_sha256": "7202ce7abecb3bc22adbf89a40724ba5c84731e2785c5aa786d35b2291da2213",
+      "output_sha256": "8e245ca811edeadc5004f5e44a045dedfc261a2b6fc8359ac2c5cdea63db018c",
+      "imported_sprites": 18,
+      "local_sprites": 0,
+      "selected_shapes": 49,
+      "rgb_records_changed": 16,
+      "rgb_records_examined": 148,
+      "tags": {
+        "base": 7,
+        "output": 74
+      },
+      "shapes": {
+        "base": 0,
+        "output": 49
+      },
+      "sprites": {
+        "base": 0,
+        "output": 18
+      },
+      "shape_id_map": {
+        "276": 645,
+        "277": 646,
+        "305": 647,
+        "306": 648,
+        "307": 649,
+        "308": 650,
+        "310": 651,
+        "318": 652,
+        "319": 653,
+        "322": 654,
+        "323": 655,
+        "324": 656,
+        "325": 657,
+        "326": 658,
+        "327": 659,
+        "328": 660,
+        "329": 661,
+        "331": 662,
+        "332": 663,
+        "333": 664,
+        "334": 665,
+        "335": 666,
+        "336": 667,
+        "337": 668,
+        "343": 669,
+        "344": 670,
+        "346": 671,
+        "347": 672,
+        "354": 673,
+        "355": 674,
+        "360": 675,
+        "366": 676,
+        "367": 677,
+        "370": 678,
+        "371": 679,
+        "374": 680,
+        "376": 681,
+        "389": 682,
+        "390": 683,
+        "391": 684,
+        "392": 685,
+        "395": 686,
+        "396": 687,
+        "404": 688,
+        "405": 689,
+        "410": 690,
+        "411": 691,
+        "412": 692,
+        "413": 693
+      },
+      "imported_mapping": [
+        {
+          "old_sprite_id": 278,
+          "target_sprite_id": 335,
+          "old_name": "a_SwooshKAttackUpSmash",
+          "target_name": "a_SwooshKAttackUpSmash",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 309,
+          "target_sprite_id": 373,
+          "old_name": "a_SwooshKSmashSideb",
+          "target_name": "a_SwooshKSmashSideb",
+          "shape_references": 4
+        },
+        {
+          "old_sprite_id": 311,
+          "target_sprite_id": 375,
+          "old_name": "a_SwooshKSmashSidea",
+          "target_name": "a_SwooshKSmashSidea",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 320,
+          "target_sprite_id": 384,
+          "old_name": "a_SwooshKAttackSideb",
+          "target_name": "a_SwooshKAttackSideb",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 330,
+          "target_sprite_id": 394,
+          "old_name": "a_SwooshKSmashDowna",
+          "target_name": "a_SwooshKSmashDowna",
+          "shape_references": 8
+        },
+        {
+          "old_sprite_id": 338,
+          "target_sprite_id": 402,
+          "old_name": "a_SwooshKSmashDownb",
+          "target_name": "a_SwooshKSmashDownb",
+          "shape_references": 7
+        },
+        {
+          "old_sprite_id": 345,
+          "target_sprite_id": 409,
+          "old_name": "a_SwooshKCombo4b",
+          "target_name": "a_SwooshKCombo4b",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 348,
+          "target_sprite_id": 412,
+          "old_name": "a_SwooshKCombo4a",
+          "target_name": "a_SwooshKCombo4a",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 356,
+          "target_sprite_id": 420,
+          "old_name": "a_SwooshKCombo3a",
+          "target_name": "a_SwooshKCombo3a",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 361,
+          "target_sprite_id": 425,
+          "old_name": "a_SwooshKCombo3b",
+          "target_name": "a_SwooshKCombo3b",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 368,
+          "target_sprite_id": 432,
+          "old_name": "a_SwooshKCombo2a",
+          "target_name": "a_SwooshKCombo2a",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 372,
+          "target_sprite_id": 436,
+          "old_name": "a_SwooshKCombo2b",
+          "target_name": "a_SwooshKCombo2b",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 375,
+          "target_sprite_id": 439,
+          "old_name": "a_SwooshKCombo1a",
+          "target_name": "a_SwooshKCombo1a",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 377,
+          "target_sprite_id": 441,
+          "old_name": "a_SwooshKCombo1b",
+          "target_name": "a_SwooshKCombo1b",
+          "shape_references": 1
+        },
+        {
+          "old_sprite_id": 393,
+          "target_sprite_id": 457,
+          "old_name": "a_SwooshKAirAttackUp",
+          "target_name": "a_SwooshKAirAttackUp",
+          "shape_references": 4
+        },
+        {
+          "old_sprite_id": 397,
+          "target_sprite_id": 461,
+          "old_name": "a_SwooshKickAttackAirSide2",
+          "target_name": "a_SwooshKickAttackAirSide2",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 406,
+          "target_sprite_id": 470,
+          "old_name": "a_SwooshKAirAttackHit",
+          "target_name": "a_SwooshKAirAttackHit",
+          "shape_references": 2
+        },
+        {
+          "old_sprite_id": 414,
+          "target_sprite_id": 478,
+          "old_name": "a_SwooshKAirAttack",
+          "target_name": "a_SwooshKAirAttack",
+          "shape_references": 4
+        }
+      ],
+      "local_mapping": []
+    }
+  ],
+  "independent_validation": {
+    "passed": true,
+    "checks": [
+      "both output SWFs parsed successfully",
+      "all output shapes decoded successfully",
+      "all output shape color/style records parsed successfully",
+      "non-target original tags preserved byte-for-byte",
+      "selected shape geometry, non-RGB styles, and alpha preserved",
+      "imported sprite placement references remapped and resolved",
+      "base SymbolClass and DefineBinaryData preserved",
+      "ZIP CRC, unique members, and member content verified"
+    ],
+    "all_shape_decode_errors": [],
+    "all_shape_color_parser_errors": [],
+    "non_target_tag_errors": [],
+    "geometry_or_style_errors": [],
+    "alpha_errors": [],
+    "unresolved_imported_shape_references": [],
+    "zip_crc_errors": []
+  },
+  "excluded_scope": [
+    "Fists special effects, character artwork, and external animation-root names without an old local definition",
+    "Unarmed item/Horn sprites: a_SwooshKItemHornb, a_SwooshKItemHorna, a_Horn",
+    "Sword trial and all other mods are separate from this archive"
+  ],
+  "gameplay_validated": false,
+  "installed": false
+}

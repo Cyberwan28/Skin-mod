@@ -1,0 +1,624 @@
+{
+  "status": "CANDIDATE_DIAGNOSTIC_NOT_VALIDATED_DO_NOT_INSTALL",
+  "input": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_HAND_PALETTE.swf",
+  "input_sha256": "2169178a4d8258ce966e1fd0655a2f0632496cfc741b1d864f4d603afeadf6c0",
+  "output": "/home/user/Skin-mod/review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_SKIN_NO_GRAY_FOREARMS.swf",
+  "output_sha256": "412d3526a2c7f42041660689aaab10250ae29e38a7e6773a72911caefde44f12",
+  "output_bytes": 1956709,
+  "construction": "33 hand shapes in skin tones; 7 gray forearm shapes masked with empty definitions",
+  "hand_shape_ids": [
+    1208,
+    1240,
+    1272,
+    1304,
+    1336,
+    1368,
+    1400,
+    1432,
+    1464,
+    1496,
+    1528,
+    1560,
+    1592,
+    1624,
+    1656,
+    1688,
+    1720,
+    1752,
+    1784,
+    1816,
+    1848,
+    2028,
+    2060,
+    2092,
+    2124,
+    2156,
+    2188,
+    2220,
+    2252,
+    2284,
+    2316,
+    2348,
+    2380
+  ],
+  "hand_color_references": 354,
+  "skin_color_patches": 69,
+  "skin_colors": [
+    "#f8c394",
+    "#a27974",
+    "#eed0b8"
+  ],
+  "black_outlines_preserved": true,
+  "hidden_forearm_shape_ids": [
+    177,
+    209,
+    241,
+    273,
+    1880,
+    1922,
+    1962
+  ],
+  "blank_shape_ids": {
+    "177": 2536,
+    "209": 2537,
+    "241": 2538,
+    "273": 2539,
+    "1880": 2540,
+    "1922": 2541,
+    "1962": 2542
+  },
+  "hidden_place_references": 8,
+  "hidden_sprite_ids": [
+    178,
+    210,
+    242,
+    274,
+    1881,
+    1923,
+    1963,
+    2003
+  ],
+  "blank_shape_bounds_preserved": true,
+  "original_definitions_retained": true,
+  "sprite_timelines_retained_except_cid_substitutions": true,
+  "geometry_and_non_color_bytes_unchanged": true,
+  "mouth_shape_2528_unchanged": true,
+  "tags": 2549,
+  "shapes": 1325,
+  "duplicate_definition_ids": {},
+  "missing_character_references": [],
+  "in_game_rig_validated": false,
+  "in_game_crash_validated": false,
+  "visual_scope": "Hands use skin tones; gray forearm shapes are masked, not deleted. This is not exact reference artwork.",
+  "changes": [
+    {
+      "shape_id": 1208,
+      "body_offset": 850413,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850433,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1208,
+      "body_offset": 850441,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1240,
+      "body_offset": 887178,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923889,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923893,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1272,
+      "body_offset": 923901,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966318,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966322,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1304,
+      "body_offset": 966338,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009004,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009008,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1336,
+      "body_offset": 1009024,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055542,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055546,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1368,
+      "body_offset": 1055562,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094529,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094533,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1400,
+      "body_offset": 1094549,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137449,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137453,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1432,
+      "body_offset": 1137457,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172964,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172968,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1464,
+      "body_offset": 1172972,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1496,
+      "body_offset": 1208930,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1528,
+      "body_offset": 1245528,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1560,
+      "body_offset": 1283577,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1320334,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1592,
+      "body_offset": 1321481,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1624,
+      "body_offset": 1358739,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1656,
+      "body_offset": 1397412,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1688,
+      "body_offset": 1435590,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471929,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1720,
+      "body_offset": 1471933,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508021,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1752,
+      "body_offset": 1508025,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541437,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1784,
+      "body_offset": 1541441,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587949,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1816,
+      "body_offset": 1587953,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636961,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 1848,
+      "body_offset": 1636965,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776530,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2028,
+      "body_offset": 1776534,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801794,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2060,
+      "body_offset": 1801802,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826840,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826844,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2092,
+      "body_offset": 1826852,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864322,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864326,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2124,
+      "body_offset": 1864346,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902498,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902502,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2156,
+      "body_offset": 1902518,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939193,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939197,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2188,
+      "body_offset": 1939221,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970848,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970852,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2220,
+      "body_offset": 1970856,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2252,
+      "body_offset": 2001237,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2284,
+      "body_offset": 2029654,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2316,
+      "body_offset": 2058549,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092525,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2348,
+      "body_offset": 2092529,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120923,
+      "old": "#26282f",
+      "new": "#a27974"
+    },
+    {
+      "shape_id": 2380,
+      "body_offset": 2120927,
+      "old": "#26282f",
+      "new": "#a27974"
+    }
+  ],
+  "hidden_references_detail": [
+    {
+      "shape_id": 177,
+      "sprite_id": 178,
+      "tag_offset": 295013
+    },
+    {
+      "shape_id": 209,
+      "sprite_id": 210,
+      "tag_offset": 309477
+    },
+    {
+      "shape_id": 241,
+      "sprite_id": 242,
+      "tag_offset": 324051
+    },
+    {
+      "shape_id": 273,
+      "sprite_id": 274,
+      "tag_offset": 341119
+    },
+    {
+      "shape_id": 1880,
+      "sprite_id": 1881,
+      "tag_offset": 1682748
+    },
+    {
+      "shape_id": 1880,
+      "sprite_id": 2003,
+      "tag_offset": 1767293
+    },
+    {
+      "shape_id": 1922,
+      "sprite_id": 1923,
+      "tag_offset": 1713815
+    },
+    {
+      "shape_id": 1962,
+      "sprite_id": 1963,
+      "tag_offset": 1738716
+    }
+  ],
+  "ruffle_full_loaded": true,
+  "ruffle_full_error_count": 0,
+  "ruffle_full_visual_note": "Full-file Ruffle load only; the root preview does not validate the character rig.",
+  "ruffle_isolated_sprites": 42,
+  "ruffle_isolated_loaded_count": 42,
+  "ruffle_isolated_error_count": 0,
+  "ruffle_isolated_loaded": {
+    "skinnofog_1209": true,
+    "skinnofog_1241": true,
+    "skinnofog_1273": true,
+    "skinnofog_1305": true,
+    "skinnofog_1337": true,
+    "skinnofog_1369": true,
+    "skinnofog_1401": true,
+    "skinnofog_1433": true,
+    "skinnofog_1465": true,
+    "skinnofog_1497": true,
+    "skinnofog_1529": true,
+    "skinnofog_1561": true,
+    "skinnofog_1593": true,
+    "skinnofog_1625": true,
+    "skinnofog_1657": true,
+    "skinnofog_1689": true,
+    "skinnofog_1721": true,
+    "skinnofog_1753": true,
+    "skinnofog_1785": true,
+    "skinnofog_1817": true,
+    "skinnofog_1849": true,
+    "skinnofog_2029": true,
+    "skinnofog_2061": true,
+    "skinnofog_2093": true,
+    "skinnofog_2125": true,
+    "skinnofog_2157": true,
+    "skinnofog_2189": true,
+    "skinnofog_2221": true,
+    "skinnofog_2253": true,
+    "skinnofog_2285": true,
+    "skinnofog_2317": true,
+    "skinnofog_2349": true,
+    "skinnofog_2381": true,
+    "skinnofog_178": true,
+    "skinnofog_210": true,
+    "skinnofog_242": true,
+    "skinnofog_274": true,
+    "skinnofog_1881": true,
+    "skinnofog_2003": true,
+    "skinnofog_1923": true,
+    "skinnofog_1963": true,
+    "skinnofog_932": true
+  },
+  "masked_sprite_ids": [
+    178,
+    210,
+    242,
+    274,
+    1881,
+    2003,
+    1923,
+    1963
+  ],
+  "masked_previews_uniform_background": true,
+  "masked_preview_background_rgb": [
+    128,
+    128,
+    128
+  ],
+  "mouth_pixel_difference_vs_input": 0,
+  "reproducible_output_sha256": true,
+  "preview_sheets": [
+    "review_toji_visual/session-previews/skin_no_gray_hands.png",
+    "review_toji_visual/session-previews/skin_no_gray_masked_forearms.png",
+    "review_toji_visual/session-previews/skin_no_gray_mouth_unchanged.png"
+  ]
+}

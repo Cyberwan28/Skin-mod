@@ -1,0 +1,49 @@
+{
+  "status": "DIAGNOSTIC_NOT_VALIDATED_DO_NOT_INSTALL",
+  "input": "/tmp/toji-work/Gfx_TechnoNinja_Toji_BASE_HANDS.swf",
+  "input_sha256": "363a3b17b8ebf768953d9648ef0d3962b644371869b3d327884265a7ff240075",
+  "output": "review_toji_visual/Gfx_TechnoNinja_Toji_session_CANDIDATE_BASE_HANDS_MOUTH.swf",
+  "output_sha256": "01cdcce1f35526042ed6cab029a0293ea219019384f3a320fff6418e23ab20d1",
+  "output_bytes": 1956716,
+  "shape_id": 2528,
+  "sprite_id": 932,
+  "sprite_name": "a_Mouth_TechNinja",
+  "target": "run 1, contour 1 (small dark mark at the right of the mouth)",
+  "gray_rgb": [
+    55,
+    55,
+    55
+  ],
+  "shift_left_px": 1.0,
+  "shape_payload_bytes_before": 481,
+  "shape_payload_bytes_after": 493,
+  "changed_tags": [
+    88349
+  ],
+  "other_tags_copied_raw": true,
+  "duplicate_definition_ids": {},
+  "in_game_rig_validated": false,
+  "in_game_crash_validated": false,
+  "base_sha256": "fb8b1f86778a86ed01139a13f6e306ad46a22381c699336c58ad7c286801ac9c",
+  "restored_forearm_sprite_ids": [
+    178,
+    210,
+    242,
+    274
+  ],
+  "hand_fist_forearm_sprites_identical_to_base": 672,
+  "decoded_shapes": 1318,
+  "tags": 2542,
+  "missing_character_references_after": [],
+  "ruffle_full_loaded": true,
+  "ruffle_full_error_count": 0,
+  "ruffle_isolated_loaded": {
+    "mouth_932": true,
+    "forearm_274": true,
+    "glove_1209": true
+  },
+  "ruffle_isolated_error_count": 0,
+  "noop_control_pixel_difference": 0,
+  "original_candidate_unchanged_sha256": "60cc7b6738731f3bdaa0fdd825db34403ecab249c2a4e06bcef1f31cec49f905",
+  "fixed_candidate_unchanged_sha256": "a4c161292ce139369b16851973454b9dfd9112e01fc55903e2091e268721e29a"
+}
