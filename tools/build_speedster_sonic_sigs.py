@@ -4,14 +4,25 @@ les fichiers de base Bones_Speedster.swf / SFX_Speedster.swf (sigs de la
 famille de skins Speedster de Thea) dans lesquels l'art Sonic du mod
 « Sonic the Hedgehog V 1.5 » (bmod LVLONE) remplace les FX Mach 25.
 
-Méthode : pour chaque nom d'export présent à la fois dans le fichier de
-base et dans le bmod (54+3 noms pour Bones, 15 pour SFX), le caractère
-bmod correspondant (sous-arbre complet : shapes + sprites internes) est
-copié dans le fichier de base avec des cids neufs, et le sprite exporté
-par le fichier de base est réécrit avec le contenu du sprite bmod (le
-cid EXPORTÉ du fichier de base est conservé). Les 3 exports L/M/S de
-Bones (cids 3/5/7, non définis dans la base) reçoivent les sprites du
-bmod à ces mêmes cids. Tout le reste est recopié octet pour octet.
+v4 : la liste des sprites remplacés vient du MANIFESTE du bmod (tag 77,
+`swfs[<fichier>]["sprites"]`) — 54 noms pour Bones, 15 pour SFX — et
+PAS de l'intersection des tables d'exports. C'est la cause du crash v3 :
+le builder v3 transplantait aussi les exports S/M/L du bmod (situés aux
+cids bmod 547/582/604, des sprites qui placent 546/581/603 = art d'
+impact du fichier BONES base, résolution cross-fichier par cid) :
+  - dans Bones alors que le manifeste ne les demande PAS (il ajoute des
+    sprites aux cids 3/5/7 stock-dangling + collision d'exports définis
+    avec le bmod) ;
+  - dans SFX en remplaçant les sprites stock 3/5/7 par des arbres dont
+    les refs 546/581/603 sont pendantes dans SFX (le jeu n'accepte pas).
+v4 ne touche plus à S/M/L : Bones n'en a pas dans sa liste, et SFX garde
+ses sprites stock 3/5/7 (le jeu résout les exports S/M/L par le bmod
+lui-même, comme dans toutes les configs qui marchent). Chaque nom
+restant (54 Bones, 12 SFX) : le caractère bmod correspondant (sous-arbre
+complet : shapes + sprites internes) est copié dans le fichier de base
+avec des cids neufs, et le sprite exporté par le fichier de base est
+réécrit avec le contenu du sprite bmod (le cid EXPORTÉ du fichier de
+base est conservé). Tout le reste est recopié octet pour octet.
 
 Usage : python3 tools/build_speedster_sonic_sigs.py
 """
@@ -28,10 +39,35 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BMOD_SWF = os.path.join(ROOT, "Sonic The Hedgehog 1.5.bmod")
 JOBS = [
     (os.path.join(ROOT, "Bones_Speedster.swf"),
-     os.path.join(ROOT, "Bones_Speedster_Sonic.swf")),
+     os.path.join(ROOT, "Bones_Speedster_Sonic.swf"),
+     "Bones_Speedster.swf"),
     (os.path.join(ROOT, "SFX_Speedster.swf"),
-     os.path.join(ROOT, "SFX_Speedster_Sonic.swf")),
+     os.path.join(ROOT, "SFX_Speedster_Sonic.swf"),
+     "SFX_Speedster.swf"),
 ]
+
+# Les exports S/M/L ne doivent JAMAIS être transplantés : le manifeste
+# du bmod les remplace au niveau du fichier SFX uniquement, via les
+# exports DU BMOD (cids 547/582/604, arbres qui placent 546/581/603
+# résolus cross-fichier dans Bones). Toutes les configs qui tournent
+# laissent ces exports pendangs (Bones) ou stock (SFX) dans les fichiers.
+NEVER_TOUCH = {"S", "M", "L"}
+
+
+def manifest_sprites(info, swf_name):
+    """Liste authoritaire des sprites remplacés pour `swf_name`,
+    lue dans le manifeste JSON (tag 77) du bmod."""
+    import json
+    body = info["body"]
+    for tag in info["tags"]:
+        if tag["type"] == 77:
+            d = body[tag["pos"]:tag["pos"] + tag["len"]].decode("utf8", "replace")
+            man, _ = json.JSONDecoder().raw_decode(d)
+            entry = man["swfs"].get(swf_name)
+            if entry is None:
+                raise RuntimeError(f"{swf_name} absent du manifeste bmod")
+            return list(entry["sprites"])
+    raise RuntimeError("manifeste tag 77 introuvable dans le bmod")
 
 
 def sprite_cid_of(info):
@@ -65,12 +101,20 @@ def main():
     from build_speedster_sonic import exports_of, sprite_placements, closure
     ex_b = exports_of(bmod)
 
-    for src_path, out_path in JOBS:
+    for src_path, out_path, man_name in JOBS:
         base = R.parse_swf(src_path)
         ex_k = exports_of(base)
-        common = [n for n in ex_k if n in ex_b]
+        # liste authoritaire du manifeste, filtrée par les exports réels
+        # du fichier de base, moins les exports S/M/L (jamais transplantés)
+        man_list = manifest_sprites(bmod, man_name)
+        common = [n for n in man_list if n in ex_k and n not in NEVER_TOUCH]
+        missing = [n for n in man_list if n not in ex_k and n not in NEVER_TOUCH]
+        if missing:
+            raise RuntimeError(f"{man_name}: noms du manifeste absents de la "
+                               f"base : {missing}")
         print(f"\n=== {os.path.basename(src_path)} : {len(ex_k)} exports, "
-              f"{len(common)} à transplanter")
+              f"{len(man_list)} au manifeste, {len(common)} à transplanter "
+              f"(S/M/L exclus)")
 
         # cid le plus élevé des deux fichiers (shapes + sprites + tags cid)
         used = set(base["shapes"]) | set(bmod["shapes"])
@@ -123,12 +167,10 @@ def main():
             if kind_k == "sprite":
                 subtrees.append((bcid, kcid, True))
             elif kind_k is None:
-                # export non défini dans la base (L/M/S de Bones) :
-                # on ajoute le sprite bmod sous ce même cid.
-                if kcid in base_used:
-                    raise RuntimeError(f"{name}: cid base {kcid} déjà pris")
-                subtrees.append((bcid, kcid, False))
-                used.add(kcid)
+                # v4 : on ne transpose PLUS les exports non définis (c'était
+                # le crash v3 — S/M/L doivent rester gérés par le bmod).
+                raise RuntimeError(f"{name}: export non défini dans la base "
+                                   f"(cid {kcid}) — non géré en v4")
             else:
                 raise RuntimeError(f"{name}: le caractère de base est une "
                                    f"shape (non géré)")
@@ -140,9 +182,12 @@ def main():
             deps, external = set(), set()
             walk_deps(bmod, bcid, deps, external)
             if external:
-                # refs externes (ex. 546/581/603 = art d'impact du fichier
-                # base) : conservées telles quelles, le jeu les résout par cid
-                pass
+                # v4 : les sous-arbres transplantés doivent être auto-
+                # contenus. Une ref externe ici créerait un placement
+                # pendant dans le fichier produit = crash du jeu.
+                raise RuntimeError(
+                    f"sous-arbre bmod cid {bcid}: refs externes non "
+                    f"résolubles dans ce fichier : {sorted(external)}")
             cid_map = {}
             for old in sorted(deps):
                 cid_map[old] = forced_cid if old == bcid else next_cid
@@ -245,6 +290,48 @@ def main():
         check = R.parse_swf(out_path)
         assert check["tags"][0]["type"] == 69, \
             "FileAttributes doit rester le premier tag du fichier"
+
+        # vérification v4 : AUCUNE ref pendante dans le fichier produit
+        # (placements top-level et intra-sprites vs cids définis)
+        body_c = check["body"]
+        defined = set()
+        for t in check["tags"]:
+            if t["type"] in (2, 22, 32, 83, 39, 6, 7, 10, 11, 14, 20, 21,
+                             35, 36, 37, 46, 62, 75, 84, 87, 90, 91):
+                defined.add(struct.unpack(
+                    "<H", body_c[t["pos"]:t["pos"] + 2])[0])
+        dangling = []
+
+        def scan(stream, where):
+            pos = 0
+            while pos + 2 <= len(stream):
+                h = struct.unpack("<H", stream[pos:pos + 2])[0]
+                tc, tl = h >> 6, h & 0x3F
+                hdr = 2
+                if tl == 0x3F:
+                    if pos + 6 > len(stream):
+                        break
+                    tl = struct.unpack("<I", stream[pos + 2:pos + 6])[0]
+                    hdr = 6
+                if tc in (26, 27, 70) and tl >= 5:
+                    flags = stream[pos + hdr]
+                    if flags & 0x02:
+                        ref = struct.unpack(
+                            "<H", stream[pos + hdr + 3:pos + hdr + 5])[0]
+                        if ref not in defined:
+                            dangling.append((where, tc, ref))
+                pos += hdr + tl
+
+        scan(body_c[check["header_len"]:], "top")
+        for t in check["tags"]:
+            if t["type"] == 39:
+                sid = struct.unpack("<H", body_c[t["pos"]:t["pos"] + 2])[0]
+                scan(body_c[t["pos"] + 4:t["pos"] + t["len"]], f"sprite{sid}")
+        if dangling:
+            raise RuntimeError(f"refs pendant dans {out_path}: "
+                               f"{dangling[:10]}")
+        print(f"  refs pendant: 0 ({len(defined)} cids définis)")
+
         ex_c = None
         from build_speedster_sonic import exports_of as _e
         ex_c = _e(check)
