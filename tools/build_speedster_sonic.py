@@ -155,7 +155,10 @@ def empty_sprite(cid):
 
 def wrapper_sprite(cid, char_cid):
     """DefineSprite qui affiche simplement `char_cid` (matrice identité)."""
-    place = encode_tag(26, bytes([0x02]) + struct.pack("<HH", 1, char_cid))
+    # PlaceObject2 : flags 0x06 (HasCharacter|HasMatrix), depth 1,
+    # cid, matrice identité (1 octet : scale=0, rotate=0, nbits=0)
+    place = encode_tag(26, bytes([0x06]) + struct.pack("<HH", 1, char_cid)
+                       + b"\x00")
     return encode_tag(39, struct.pack("<HH", cid, 1)
                       + place + encode_tag(1, b"") + encode_tag(0, b""))
 
@@ -250,10 +253,20 @@ def main():
           f"({len(EMPTY_PARTS)} vidés, {len(rewrites) - len(EMPTY_PARTS)} transplantés)")
 
     # --- reconstruction du fichier ---
+    # Les tags transplantés sont insérés AVANT le premier tag caractère
+    # du fichier de base (et donc APRÈS FileAttributes/SetBackgroundColor/
+    # DefineSceneAndFrameLabelData) : un SWF valide doit commencer par
+    # FileAttributes, et tout caractère doit être défini avant usage.
+    insert_idx = next((i for i, t in enumerate(gfx["tags"])
+                       if t["type"] in (2, 22, 32, 83, 39)),
+                      len(gfx["tags"]))
     out = bytearray(gfx["body"][:gfx["header_len"]])
+    base_tags = gfx["tags"]
+    for tag in base_tags[:insert_idx]:
+        out += tag["raw"]
     for ttype, content in new_tags:
         out += encode_tag(ttype, content)
-    for tag in gfx["tags"]:
+    for tag in base_tags[insert_idx:]:
         sid = None
         if tag["type"] == 39:
             sid = struct.unpack("<H", gfx["body"][tag["pos"]:tag["pos"] + 2])[0]
@@ -274,6 +287,11 @@ def main():
 
     # --- vérification ---
     check = R.parse_swf(OUT_SWF)
+    assert check["tags"][0]["type"] == 69, \
+        "FileAttributes doit rester le premier tag du fichier"
+    assert not any(t["type"] in (2, 22, 32, 83, 39)
+                   for t in check["tags"][:3]), \
+        "des tags caractères sont restés avant l'entête"
     ex_c = exports_of(check)
     ok = 0
     for name, char_cid in src.items():

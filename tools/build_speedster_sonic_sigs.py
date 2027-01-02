@@ -203,12 +203,19 @@ def main():
                                    f"{sorted(set(cid_map) - seen)}")
 
         # remplace les sprites de base
+        # Les tags transplantés sont insérés APRÈS les tags d'entête
+        # (FileAttributes d'abord !) et avant le premier tag caractère.
+        insert_idx = next((i for i, t in enumerate(base["tags"])
+                           if t["type"] in (2, 22, 32, 83, 39)),
+                          len(base["tags"]))
         n_rep = 0
         out = bytearray(base["body"][:base["header_len"]])
+        for tag in base["tags"][:insert_idx]:
+            out += tag["raw"]
         for ttype, content in emitted_tags:
             out += encode_tag(ttype, content)
         sprite_tags = sprite_cid_of(base)
-        for tag in base["tags"]:
+        for tag in base["tags"][insert_idx:]:
             replaced = False
             if tag["type"] == 39:
                 cid = struct.unpack(
@@ -236,6 +243,8 @@ def main():
 
         # vérification : chaque nom transplanté pointe vers le nouvel art
         check = R.parse_swf(out_path)
+        assert check["tags"][0]["type"] == 69, \
+            "FileAttributes doit rester le premier tag du fichier"
         ex_c = None
         from build_speedster_sonic import exports_of as _e
         ex_c = _e(check)
